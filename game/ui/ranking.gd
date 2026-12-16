@@ -1,6 +1,11 @@
 extends Control
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		Router.go("home")
+
+
 func _ready() -> void:
 	var column := Kit.backdrop(self, "bg-home", 0.45)
 	var title := Kit.row(column)

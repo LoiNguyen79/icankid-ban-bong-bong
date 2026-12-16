@@ -6,17 +6,23 @@ const BADGES := {
 }
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		Router.go("home")
+
+
 func _ready() -> void:
 	var result := Session.last_result
 	if result.is_empty():
 		Router.go("home")
 		return
 	var column := Kit.backdrop(self, "bg-spell", 0.3)
+	column.add_theme_constant_override("separation", 14)
 	var good: bool = result["stars"] > 0
 	Assets.speak({"audio": "great-job" if good else "try-again", "text": "Great job!" if good else "Try again!"})
 	column.add_child(Kit.label("Giỏi lắm!" if good else "Cố lên nhé!", 64, Kit.YELLOW))
 	column.add_child(Kit.stars(result["stars"], 130))
-	column.add_child(Kit.centered(Mascot.create("hippo" if good else "fox", 270)))
+	column.add_child(Kit.centered(Mascot.create("hippo" if good else "fox", 210)))
 
 	var card := Kit.panel(40)
 	card.custom_minimum_size.x = 620

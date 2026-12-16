@@ -5,23 +5,36 @@ const LEVELS := ["Lớp 1–2", "Lớp 3–5"]
 
 var _page: Control
 var _mascot := "fox"
+var _on_main := false
+var _new_level := 1
 
 
 func _ready() -> void:
 	Assets.play_music()
 	if Session.profile_id.is_empty() and not SaveStore.profiles().is_empty():
-		_choose(SaveStore.profiles()[0])
+		var last := SaveStore.profile(SaveStore.last_profile)
+		_choose(last if not last.is_empty() else SaveStore.profiles()[0])
 	_show_main()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if _on_main or SaveStore.profiles().is_empty():
+			get_tree().quit()
+		else:
+			_show_main()
 
 
 func _choose(profile: Dictionary) -> void:
 	Session.profile_id = profile["id"]
 	Session.level = profile["level"]
+	SaveStore.choose(profile["id"])
 
 
 func _new_page(dim: float) -> VBoxContainer:
 	if _page:
 		_page.queue_free()
+	_on_main = false
 	_page = Control.new()
 	add_child(_page)
 	return Kit.backdrop(_page, "bg-home", dim)
@@ -43,6 +56,7 @@ func _show_main() -> void:
 		_show_new_profile()
 		return
 	var column := _new_page(0.0)
+	_on_main = true
 	column.add_theme_constant_override("separation", 14)
 	column.add_child(Kit.picture(Assets.icon("logo"), Vector2(190, 66)))
 	column.add_child(Kit.picture(Assets.theme_texture("title"), Vector2(600, 250)))
@@ -62,7 +76,7 @@ func _show_main() -> void:
 	who.alignment = BoxContainer.ALIGNMENT_CENTER
 	who.add_theme_constant_override("separation", 14)
 	who.add_child(Kit.avatar(profile["mascot"], 68))
-	who.add_child(Kit.label(profile["nick"], 34, Kit.INK))
+	who.add_child(Kit.nick(profile["nick"], 34, 170))
 	var best: Dictionary = profile["best"].get("%s|%d" % [Session.pack_id, Session.level], {})
 	who.add_child(Kit.stars(best.get("stars", 0), 40))
 	column.add_child(Kit.centered(Kit.card(who, _show_profiles, Vector2(430, 98))))
@@ -90,7 +104,7 @@ func _show_profiles() -> void:
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override("separation", 20)
 		line.add_child(Kit.avatar(profile["mascot"], 84))
-		line.add_child(Kit.label(profile["nick"], 38, Kit.INK))
+		line.add_child(Kit.nick(profile["nick"], 38, 340))
 		column.add_child(Kit.card(line, func() -> void:
 			_choose(profile)
 			_show_main(), Vector2(500, 116), profile["id"] == Session.profile_id))
@@ -123,9 +137,10 @@ func _show_new_profile() -> void:
 	_fill_mascots(choices)
 	column.add_child(Kit.label("Bé học lớp mấy?", 34, Kit.YELLOW))
 	var levels := Kit.row(column)
-	_fill_levels(levels)
+	_new_level = Session.level
+	_fill_levels(levels, _new_level, func(level: int) -> void: _new_level = level)
 	var done := Kit.button("Xong", Kit.GREEN, func() -> void:
-		_choose(SaveStore.profile(SaveStore.add_profile(nick.text, _mascot, Session.level)))
+		_choose(SaveStore.profile(SaveStore.add_profile(nick.text, _mascot, _new_level)))
 		_show_main(), 44, "play")
 	done.custom_minimum_size = Vector2(300, 104)
 	column.add_child(Kit.centered(done))
@@ -142,19 +157,21 @@ func _fill_mascots(parent: Control) -> void:
 			_fill_mascots(parent), Vector2(124, 130), id == _mascot))
 
 
-func _fill_levels(parent: Control) -> void:
+func _fill_levels(parent: Control, current: int, picked: Callable) -> void:
 	for child in parent.get_children():
 		child.queue_free()
 	for level: int in [1, 2]:
 		parent.add_child(Kit.card(Kit.label(LEVELS[level - 1], 34, Kit.INK), func() -> void:
-			Session.level = level
-			_fill_levels(parent), Vector2(240, 100), Session.level == level))
+			picked.call(level)
+			_fill_levels(parent, level, picked), Vector2(240, 100), level == current))
 
 
 func _show_lessons() -> void:
 	var column := _new_page(0.55)
 	column.add_child(Kit.label("Chọn bài", 54, Kit.YELLOW))
-	_fill_levels(Kit.row(column))
+	_fill_levels(Kit.row(column), Session.level, func(level: int) -> void:
+		Session.level = level
+		SaveStore.set_level(Session.profile_id, level))
 	for pack: Dictionary in PackLoader.list_packs():
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override("separation", 20)

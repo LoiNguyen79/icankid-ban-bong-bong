@@ -97,20 +97,37 @@ func _check_input(t) -> void:
 		_mouse(view * Vector2(xs[lane], 800), false)
 		await t.get_tree().process_frame
 		t.check(runner.lane == lane, "chạm vào làn %d, thuyền ở làn %d" % [lane, runner.lane])
-	for swipe: Array in [[-120.0, 0], [120.0, 1], [120.0, 2]]:
+	for swipe: Array in [[-250.0, 0], [250.0, 1], [120.0, 2]]:
 		var from := Vector2(360, 800)
 		_mouse(view * from, true)
-		var drag := InputEventMouseMotion.new()
-		drag.button_mask = MOUSE_BUTTON_MASK_LEFT
-		drag.position = view * (from + Vector2(swipe[0], 0))
-		drag.global_position = drag.position
-		Input.parse_input_event(drag)
-		_mouse(drag.position, false)
+		# Máy thật gửi cú vuốt thành nhiều nhịp nhỏ, và bé hay vuốt dài.
+		for i in 10:
+			var drag := InputEventMouseMotion.new()
+			drag.button_mask = MOUSE_BUTTON_MASK_LEFT
+			drag.position = view * (from + Vector2(swipe[0] * (i + 1) / 10.0, 0))
+			drag.global_position = drag.position
+			Input.parse_input_event(drag)
+		_mouse(view * (from + Vector2(swipe[0], 0)), false)
 		await t.get_tree().process_frame
 		t.check(runner.lane == swipe[1], "vuốt %d phải tới làn %d, thuyền ở làn %d" % [swipe[0], swipe[1], runner.lane])
+	# Ngón 0 tựa trên màn, ngón 1 vẫn lái được.
+	_touch(view * Vector2(xs[2], 900), 0, true)
+	_touch(view * Vector2(xs[0], 800), 1, true)
+	_touch(view * Vector2(xs[0], 800), 1, false)
+	await t.get_tree().process_frame
+	t.check(runner.lane == 0, "ngón thứ hai lái được, thuyền ở làn %d" % runner.lane)
+	_touch(view * Vector2(xs[2], 900), 0, false)
 	scene.queue_free()
 	await t.get_tree().process_frame
 	Session.level = old_level
+
+
+func _touch(at: Vector2, index: int, pressed: bool) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = index
+	event.position = at
+	event.pressed = pressed
+	Input.parse_input_event(event)
 
 
 func _mouse(at: Vector2, pressed: bool) -> void:

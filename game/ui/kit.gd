@@ -184,6 +184,24 @@ static func backdrop(parent: Control, background := "bg-home", dim := 0.0) -> VB
 	return column
 
 
+## Tên bé, thu nhỏ khi dài để không tràn thẻ.
+static func nick(text: String, size: int, max_width: float) -> Label:
+	var font: Font = preload("res://ui/fonts/Baloo2-Bold.ttf")
+	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	return label(text, int(size * minf(1.0, max_width / maxf(width, 1.0))), INK)
+
+
+## Phần trên màn hình bị tai thỏ hoặc camera che, theo đơn vị khung 720.
+static func safe_top(node: Node) -> float:
+	if not OS.has_feature("mobile"):
+		return 0.0
+	var window := DisplayServer.window_get_size()
+	if window.x <= 0:
+		return 0.0
+	var view := node.get_viewport().get_visible_rect().size
+	return maxf(0.0, DisplayServer.get_display_safe_area().position.y * view.x / window.x)
+
+
 static func row(parent: Control, gap := 16) -> HBoxContainer:
 	var node := HBoxContainer.new()
 	node.alignment = BoxContainer.ALIGNMENT_CENTER

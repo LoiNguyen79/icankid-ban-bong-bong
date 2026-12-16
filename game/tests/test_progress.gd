@@ -17,6 +17,7 @@ func run(t: Node) -> void:
 	_test_streak_reset(t)
 	_test_save_and_best(t)
 	_test_badges(t)
+	_test_keep(t)
 	_test_corrupt(t)
 	_test_leaderboard(t)
 
@@ -130,6 +131,19 @@ func _test_badges(t: Node) -> void:
 	t.check(r2["new_badges"].is_empty(), "huy hiệu không trao lại")
 	t.check(SaveStore.profile(id)["badges"].size() == 5, "hồ sơ giữ đúng 5 huy hiệu")
 	Session.profile_id = ""
+
+
+func _test_keep(t: Node) -> void:
+	var id := SaveStore.add_profile("Na", "owl", 2)
+	SaveStore.save_result(id, {"pack_id": "k", "level": 1, "score": 7500, "stars": 3, "accuracy": 0.95})
+	SaveStore.save_result(id, {"pack_id": "k", "level": 1, "score": 9800, "stars": 2, "accuracy": 0.92})
+	var best: Dictionary = SaveStore.profile(id)["best"]["k|1"]
+	t.check(best["score"] == 9800 and best["stars"] == 3, "kỷ lục điểm mới không làm mất sao cũ")
+	SaveStore.choose(id)
+	SaveStore.set_level(id, 1)
+	SaveStore.reload()
+	t.check(SaveStore.last_profile == id, "nhớ bé chơi gần nhất")
+	t.check(SaveStore.profile(id)["level"] == 1, "nhớ mức của bé")
 
 
 func _test_corrupt(t: Node) -> void:

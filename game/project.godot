@@ -6,6 +6,12 @@ config/name="Thuyền Bay"
 config/description="Đón năm mới - May mắn đong đầy"
 run/main_scene="res://ui/home.tscn"
 config/icon="res://icon.png"
+config/version="0.1.0"
+config/quit_on_go_back=false
+boot_splash/bg_color=Color(0.0314, 0.1098, 0.251, 1)
+boot_splash/image="res://ui/icons/splash.png"
+boot_splash/use_filter=true
+boot_splash/stretch_mode=0
 config/features=PackedStringArray("4.7", "Mobile")
 
 [audio]
@@ -42,4 +48,5 @@ pointing/emulate_touch_from_mouse=true
 [rendering]
 
 renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true

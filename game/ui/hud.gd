@@ -23,11 +23,12 @@ var _question: Question
 
 
 func _ready() -> void:
+	var safe := Kit.safe_top(self)
 	add_child(_root)
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var left := VBoxContainer.new()
-	left.position = Vector2(24, 12)
+	left.position = Vector2(24, 12 + safe)
 	left.add_theme_constant_override("separation", -8)
 	left.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(left)
@@ -43,7 +44,7 @@ func _ready() -> void:
 	_root.add_child(top)
 	top.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	top.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	top.offset_top = 142
+	top.offset_top = 142 + safe
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", Kit.paper())
 	panel.custom_minimum_size = Vector2(664, 148)
@@ -58,7 +59,7 @@ func _ready() -> void:
 	right.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	right.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	right.offset_right = -24
-	right.offset_top = 16
+	right.offset_top = 16 + safe
 	_skip = Kit.button("Bỏ qua", Kit.BLUE, skip_pressed.emit, 26)
 	right.add_child(_skip)
 	var stop := Kit.button("", Kit.BLUE, pause, 40, "pause")
@@ -68,7 +69,7 @@ func _ready() -> void:
 	var title := Kit.row(_root, 8)
 	title.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	title.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	title.offset_top = 74
+	title.offset_top = 74 + safe
 	title.add_child(_monkey)
 	title.add_child(_stage)
 
@@ -77,10 +78,10 @@ func _ready() -> void:
 	Events.question_shown.connect(_on_question)
 
 
-func _on_score(score: int, streak: int, multiplier: int) -> void:
+func _on_score(score: int, _streak_count: int, multiplier: int) -> void:
 	_score.text = str(score)
-	_fire.visible = streak >= 2
-	_streak.text = "x%d" % multiplier if streak >= 2 else ""
+	_fire.visible = multiplier > 1
+	_streak.text = "x%d" % multiplier if multiplier > 1 else ""
 
 
 func _on_stage(stage: int) -> void:
@@ -134,6 +135,20 @@ func show_finish() -> void:
 	_say([Mascot.create("hippo", 112), Kit.label("Về đích rồi!\nChúc mừng năm mới!", 34, Kit.INK)])
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if is_instance_valid(_pause):
+			_resume()
+		else:
+			pause()
+
+
+func _resume() -> void:
+	get_tree().paused = false
+	_pause.queue_free()
+	_pause = null
+
+
 func pause() -> void:
 	if is_instance_valid(_pause):
 		return
@@ -144,9 +159,7 @@ func pause() -> void:
 	var column := Kit.backdrop(_pause, "", 0.78)
 	column.add_child(Kit.centered(Mascot.create("fox", 260)))
 	column.add_child(Kit.label("Tạm dừng", 56, Kit.YELLOW))
-	column.add_child(Kit.button("Chơi tiếp", Kit.GREEN, func() -> void:
-		get_tree().paused = false
-		_pause.queue_free(), 44, "play"))
+	column.add_child(Kit.button("Chơi tiếp", Kit.GREEN, _resume, 44, "play"))
 	column.add_child(Kit.button("Về màn chính", Kit.BLUE, quit_pressed.emit, 32, "home"))
 
 

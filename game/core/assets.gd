@@ -6,6 +6,7 @@ const MUSIC_DUCKED_DB := -25.0
 const SFX_DB := -5.0
 
 var _voice := ""
+var _next_word := {}
 var _player := AudioStreamPlayer.new()
 var _music := AudioStreamPlayer.new()
 var _sfx: Array[AudioStreamPlayer] = []
@@ -19,6 +20,9 @@ func _ready() -> void:
 	AudioServer.add_bus_effect(0, AudioEffectHardLimiter.new())
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_player)
+	_player.finished.connect(func() -> void:
+		if not _next_word.is_empty():
+			speak(_next_word))
 	add_child(_music)
 	_music.volume_db = MUSIC_DB
 	for i in 4:
@@ -53,7 +57,12 @@ func has_voice(item: Dictionary) -> bool:
 	return _voice != "" or _load(_voice_path(item)) != null
 
 
-func speak(item: Dictionary) -> void:
+## wait: đang đọc dở từ trước thì đọc xong rồi mới tới từ này.
+func speak(item: Dictionary, wait := false) -> void:
+	if wait and _player.playing:
+		_next_word = item
+		return
+	_next_word = {}
 	var stream := _load(_voice_path(item)) as AudioStream
 	if stream:
 		_player.stream = stream
@@ -61,6 +70,12 @@ func speak(item: Dictionary) -> void:
 	elif _voice != "":
 		DisplayServer.tts_stop()
 		DisplayServer.tts_speak(item.get("text", ""), _voice, 80, 1.0, 0.85)
+
+
+## Ngừng đọc, dùng khi chuyển màn.
+func hush() -> void:
+	_next_word = {}
+	_player.stop()
 
 
 ## sound: "correct", "wrong", "candy", "tap", "finish".

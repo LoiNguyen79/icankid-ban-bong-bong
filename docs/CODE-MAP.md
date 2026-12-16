@@ -22,6 +22,7 @@ Mỗi đường dẫn chỉ có một người giữ. Không ai sửa đường 
 | `game/ui/` | Menu, chọn bài, HUD, kết quả, xếp hạng | Sonnet | 3c |
 | `game/audio/` | Tiếng đọc, hiệu ứng, nhạc, bộ phát | Haiku (ElevenLabs) | 3d |
 | `web/`, `xuat-web.sh`, `CHOI-WEB.bat` | Trang bọc khung dọc, lệnh xuất và lệnh mở bản web (kết quả ở `build/web/`) | Opus | 4 |
+| `xuat-android.sh`, `game/android_icon/` | Lệnh xuất APK chơi thử, ký khóa debug (kết quả ở `build/android/`; thêm `cai` để cài lên máy đang cắm), và biểu tượng app | Opus | 4 |
 | `game/tests/test_<phần>.gd` | Kiểm tra của từng phần | Người giữ phần đó | cùng bước |
 
 ## 2. Ai được gọi ai
@@ -118,6 +119,7 @@ Hai kiểu đầu có 1 cổng. Kiểu ghép có nhiều cổng.
 ```json
 {
   "version": 1,
+  "last_profile": "p1",
   "profiles": [{
     "id": "p1", "nick": "Bin", "mascot": "fox", "level": 1,
     "best": {"demo-new-year|1": {"score": 9800, "stars": 3, "accuracy": 0.95}},
@@ -127,7 +129,9 @@ Hai kiểu đầu có 1 cổng. Kiểu ghép có nhiều cổng.
 }
 ```
 
-Ghi ra file tạm rồi mới thay file chính, để tắt máy giữa chừng không mất dữ liệu. Không lưu họ tên, trường, ảnh.
+`best` giữ mức cao nhất của từng trường riêng, nên phá kỷ lục điểm không làm mất sao. `last_profile` là bé chơi gần nhất, được chọn sẵn khi mở app.
+
+Ghi ra file tạm rồi mới thay file chính, để tắt máy giữa chừng không mất dữ liệu. Ghi lỗi (máy đầy) thì giữ nguyên bản cũ. Không lưu họ tên, trường, ảnh.
 
 ## 6. Con số cân bằng
 

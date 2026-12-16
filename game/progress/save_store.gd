@@ -7,6 +7,8 @@ const NICK_DEFAULT := "Bé"
 
 ## Đổi được để test dùng file riêng; sau khi đổi gọi reload().
 var path := "user://save.json"
+## Bé chơi gần nhất, để mở lại app không nhầm bé.
+var last_profile := ""
 var _profiles: Array[Dictionary] = []
 
 
@@ -17,6 +19,7 @@ func _ready() -> void:
 ## Đọc lại từ `path`. File hỏng: đổi tên sang .corrupt, thử .bak, không được thì rỗng.
 func reload() -> void:
 	_profiles = []
+	last_profile = ""
 	var loaded: Variant = _read(path)
 	if loaded == null and FileAccess.file_exists(path):
 		DirAccess.rename_absolute(path, path + ".corrupt")
@@ -42,16 +45,30 @@ func add_profile(nick: String, mascot: String, level: int) -> String:
 	return id
 
 
+func choose(id: String) -> void:
+	if last_profile != id:
+		last_profile = id
+		_write()
+
+
+func set_level(id: String, level: int) -> void:
+	var p := _find(id)
+	if not p.is_empty() and p["level"] != level:
+		p["level"] = level
+		_write()
+
+
 func save_result(profile_id: String, result: Dictionary) -> void:
 	var p := _find(profile_id)
 	if p.is_empty():
 		return
 	var key := "%s|%d" % [result.get("pack_id", ""), int(result.get("level", 1))]
-	var score := int(result.get("score", 0))
 	var best: Dictionary = p["best"]
-	if not best.has(key) or score > int(best[key]["score"]):
-		best[key] = {"score": score, "stars": int(result.get("stars", 0)),
-			"accuracy": float(result.get("accuracy", 0.0))}
+	var old: Dictionary = best.get(key, {"score": 0, "stars": 0, "accuracy": 0.0})
+	# Giữ mức cao nhất của từng thứ: phá kỷ lục điểm không được làm mất sao.
+	best[key] = {"score": maxi(old["score"], int(result.get("score", 0))),
+		"stars": maxi(old["stars"], int(result.get("stars", 0))),
+		"accuracy": maxf(old["accuracy"], float(result.get("accuracy", 0.0)))}
 	var wrong: Array = result.get("weak", [])
 	var weak: Dictionary = p["weak"]
 	var asked: Array = result.get("asked", [])
@@ -98,6 +115,7 @@ func _read(file_path: String) -> Variant:
 		if not raw is Dictionary or str(raw.get("id", "")) == "":
 			return null
 		out.append(_clean_profile(raw))
+	last_profile = str(data.get("last_profile", ""))
 	return out
 
 
@@ -135,8 +153,13 @@ func _write() -> void:
 	if file == null:
 		push_warning("Không ghi được " + tmp)
 		return
-	file.store_string(JSON.stringify({"version": VERSION, "profiles": _profiles}, "\t"))
+	file.store_string(JSON.stringify({"version": VERSION, "last_profile": last_profile, "profiles": _profiles}, "\t"))
+	file.flush()
+	var failed := file.get_error() != OK
 	file.close()
+	if failed:
+		push_warning("Ghi dở " + tmp + ", giữ nguyên bản lưu cũ")
+		return
 	if FileAccess.file_exists(path):
 		DirAccess.copy_absolute(path, path + ".bak")
 	DirAccess.rename_absolute(tmp, path)

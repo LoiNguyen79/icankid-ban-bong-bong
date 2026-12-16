@@ -5,6 +5,7 @@ extends Node2D
 const GATE_START_Y := 420.0
 const BOAT_FROM_BOTTOM := 170.0
 const SWIPE := 45.0
+const TAP_MS := 700
 
 var _gates: Array[Gate] = []
 var _candies := {}
@@ -12,8 +13,9 @@ var _movers: Array[Dictionary] = []
 var _lane_xs: Array[float] = []
 var _items := {}
 var _card: Control
-var _touch_start := Vector2.ZERO
-var _swiped := false
+## Ngón đang chạm: chỉ số -> vị trí đầu, lúc chạm, đã vuốt chưa.
+var _fingers := {}
+var _gate_start_y := GATE_START_Y
 
 @onready var _runner: StageRunner = $Runner
 @onready var _sky: NightSky = $Sky
@@ -23,6 +25,7 @@ var _swiped := false
 
 
 func _ready() -> void:
+	_gate_start_y += Kit.safe_top(self)
 	var pack := PackLoader.load_pack(Session.pack_id)
 	if pack.is_empty():
 		Router.go("home")
@@ -65,18 +68,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		_set_lane(_runner.lane - 1)
 	elif event.is_action_pressed("ui_right"):
 		_set_lane(_runner.lane + 1)
-	elif event is InputEventScreenTouch and event.index == 0:
+	elif event is InputEventScreenTouch:
 		if event.pressed:
-			_touch_start = event.position
-			_swiped = false
-		elif not _swiped:
-			_set_lane(_nearest_lane(event.position.x))
-	elif event is InputEventScreenDrag and event.index == 0:
-		var moved: float = event.position.x - _touch_start.x
-		if absf(moved) >= SWIPE:
+			_fingers[event.index] = {"x": event.position.x, "at": Time.get_ticks_msec(), "done": false}
+		else:
+			var finger: Dictionary = _fingers.get(event.index, {"done": true})
+			_fingers.erase(event.index)
+			# Ngón tựa lâu trên màn (tay cầm máy) nhấc ra thì không tính là chạm.
+			if not finger["done"] and Time.get_ticks_msec() - finger["at"] < TAP_MS:
+				_set_lane(_nearest_lane(event.position.x))
+	elif event is InputEventScreenDrag and _fingers.has(event.index):
+		var finger: Dictionary = _fingers[event.index]
+		var moved: float = event.position.x - finger["x"]
+		# Mỗi lần vuốt chỉ đổi một làn, dù bé vuốt dài.
+		if not finger["done"] and absf(moved) >= SWIPE:
+			finger["done"] = true
 			_set_lane(_runner.lane + (1 if moved > 0 else -1))
-			_touch_start = event.position
-			_swiped = true
 
 
 func _set_lane(lane: int) -> void:
@@ -104,7 +111,7 @@ func _layout() -> void:
 
 
 func _spawn(node: Node2D, lane: int, travel: float) -> void:
-	node.position = Vector2(_lane_xs[lane], GATE_START_Y)
+	node.position = Vector2(_lane_xs[lane], _gate_start_y)
 	_world.add_child(node)
 	_movers.append({"node": node, "speed": _speed(travel)})
 
@@ -114,7 +121,7 @@ func _boat_y() -> float:
 
 
 func _speed(travel: float) -> float:
-	return (_boat_y() - GATE_START_Y) / travel
+	return (_boat_y() - _gate_start_y) / travel
 
 
 func _on_stage_started(stage: int) -> void:
@@ -130,7 +137,7 @@ func _on_learn_shown(item: Dictionary, _seconds: float) -> void:
 
 func _on_question_shown(question: Question) -> void:
 	if question.kind == Question.Kind.LISTEN_PICTURE or question.is_building():
-		Assets.speak(question.item)
+		Assets.speak(question.item, true)
 
 
 func _on_step_started(question: Question, step: int, travel: float) -> void:

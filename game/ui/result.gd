@@ -110,8 +110,8 @@ func _celebrate(result: Dictionary, column: Control, score: Label, good: bool) -
 	add_child(shield)
 	shield.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	column.modulate.a = 0.0
-	await get_tree().process_frame
-	await get_tree().process_frame
+	# Chờ bố cục xếp xong mới biết chỗ của banner và sao.
+	await _wait(0.05)
 
 	var middle := size / 2 - Vector2(0, 60)
 	Assets.sfx("celebrate")
@@ -196,5 +196,8 @@ func _center(node: Control) -> Vector2:
 	return node.global_position + node.size * node.scale / 2 - global_position
 
 
+## Đếm giờ bằng tween của chính màn này, nên rời màn thì phần diễn còn lại dừng theo.
 func _wait(seconds: float) -> Signal:
-	return get_tree().create_timer(seconds, false).timeout
+	var tween := create_tween()
+	tween.tween_interval(seconds)
+	return tween.finished

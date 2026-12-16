@@ -16,6 +16,8 @@ Kịch bản: `docs/KICH-BAN-GAME.md`. Bản đồ code: `docs/CODE-MAP.md` (có
 5. Âm thanh: dùng **ElevenLabs**.
 6. Mỗi thư mục một người làm, không chồng chéo.
 
+Màn hình **dọc**, khung gốc 720×1280. Mọi thiết kế, nền và bố cục theo khung này.
+
 ## Giao việc cho Codex
 
 Viết lời giao vào `design/briefs/<mã-việc>.md`. Chỉ ghi những gì cần để làm xong việc: làm gì, kích thước, nền trong suốt hay không, ảnh mẫu đính kèm, nơi lưu file. Không kể bối cảnh dự án, lý do, quy trình duyệt, tên model khác, lời chào hay lời khen. Một lời giao là một việc.

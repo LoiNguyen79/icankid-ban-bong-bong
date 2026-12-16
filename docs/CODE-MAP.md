@@ -2,7 +2,7 @@
 
 Trạng thái: **ĐÃ DUYỆT 16/12/2026 (Cổng 1)**. Theo kịch bản `docs/KICH-BAN-GAME.md` đã duyệt ngày 16/12/2026.
 
-Godot 4.7.2, GDScript, 2D, màn hình ngang, khung gốc 1280×720, tự giãn theo máy.
+Godot 4.7.2, GDScript, 2D, màn hình dọc, khung gốc 720×1280, tự giãn theo máy.
 
 ## 1. Thư mục và người giữ
 
@@ -181,4 +181,4 @@ Leaderboard.top(pack_id: String, level: int, limit: int = 10) -> Array   # [{"ni
 
 `packs/index.json`: `{"packs": [{"id","grade","unit","lesson","title","title_vi"}]}`
 
-Kết quả trong `result_ready`: `{"pack_id","level","score","correct","total","accuracy","stars","candies","weak": Array[String], "is_best": bool, "new_badges": Array[String]}`
+Kết quả trong `result_ready`: `{"pack_id","level","score","correct","total","accuracy","stars","candies","weak": Array[String], "asked": Array[String], "is_best": bool, "new_badges": Array[String]}`

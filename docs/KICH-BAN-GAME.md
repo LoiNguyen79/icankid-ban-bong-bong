@@ -1,12 +1,12 @@
 # Chuyến Xe Năm Mới: kịch bản game đề xuất
 
-Trạng thái: **ĐÃ DUYỆT 16/12/2026**, bản 2 (đổi từ Giáng sinh sang Tết, từ vựng theo giáo trình). Chưa có code, chưa tạo hình hay âm thanh.
+Trạng thái: **ĐÃ DUYỆT 16/12/2026**, đổi sang màn hình dọc cùng ngày theo yêu cầu, bản 2 (đổi từ Giáng sinh sang Tết, từ vựng theo giáo trình). Chưa có code, chưa tạo hình hay âm thanh.
 
 ## 1. Ý tưởng
 
-Cáo lái thuyền rồng bay qua bầu trời đêm giao thừa. Trời có 3 làn. Cú đọc một từ hoặc cụm từ tiếng Anh, các bao lì xì mang hình bay tới, bé vuốt lên hoặc xuống để lái thuyền vào bao lì xì đúng. Gom đủ lì xì thì kịp về dự tiệc năm mới và pháo hoa nổ.
+Cáo lái thuyền rồng bay qua bầu trời đêm giao thừa. Trời có 3 làn. Cú đọc một từ hoặc cụm từ tiếng Anh, các bao lì xì mang hình bay tới, bé vuốt trái hoặc phải để lái thuyền vào bao lì xì đúng. Gom đủ lì xì thì kịp về dự tiệc năm mới và pháo hoa nổ.
 
-- Thể loại: chạy né theo làn, nhìn ngang, 2D, màn hình ngang.
+- Thể loại: chạy né theo làn, 2D, **màn hình dọc**. Thuyền ở phía dưới, bao lì xì bay từ trên xuống.
 - Người chơi: học sinh lớp 1 đến lớp 5.
 - Một lượt: khoảng 5 phút, học 10 từ hoặc cụm từ của một bài.
 - Điều khiển: một ngón tay, vuốt hoặc chạm vào làn.

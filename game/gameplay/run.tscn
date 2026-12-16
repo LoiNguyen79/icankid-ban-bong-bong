@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://gameplay/run.gd" id="1"]
+[ext_resource type="Script" path="res://gameplay/stage_runner.gd" id="2"]
+[ext_resource type="Script" path="res://gameplay/sky.gd" id="3"]
+[ext_resource type="Script" path="res://gameplay/boat.gd" id="4"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="5"]
+
+[node name="Run" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Runner" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Sky" type="Node2D" parent="."]
+script = ExtResource("3")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Boat" type="Node2D" parent="."]
+script = ExtResource("4")
+
+[node name="Hud" parent="." instance=ExtResource("5")]

@@ -1,0 +1,17 @@
+{
+  "id": "demo-new-year",
+  "grade": 0, "unit": 0, "lesson": 1,
+  "title": "New Year", "title_vi": "Năm mới",
+  "items": [
+    {"id": "gift", "text": "gift", "vi": "món quà", "image": "gift", "audio": "gift", "spell": "gift"},
+    {"id": "cake", "text": "cake", "vi": "bánh kem", "image": "cake", "audio": "cake", "spell": "cake"},
+    {"id": "party", "text": "party", "vi": "bữa tiệc", "image": "party", "audio": "party", "spell": "party"},
+    {"id": "family", "text": "family", "vi": "gia đình", "image": "family", "audio": "family", "spell": "family"},
+    {"id": "lantern", "text": "lantern", "vi": "đèn lồng", "image": "lantern", "audio": "lantern", "spell": null},
+    {"id": "fireworks", "text": "fireworks", "vi": "pháo hoa", "image": "fireworks", "audio": "fireworks", "spell": null},
+    {"id": "lion-dance", "text": "lion dance", "vi": "múa lân", "image": "lion-dance", "audio": "lion-dance", "spell": "lion"},
+    {"id": "lucky-money", "text": "lucky money", "vi": "tiền lì xì", "image": "lucky-money", "audio": "lucky-money", "spell": "lucky"},
+    {"id": "peach-blossom", "text": "peach blossom", "vi": "hoa đào", "image": "peach-blossom", "audio": "peach-blossom", "spell": "peach"},
+    {"id": "happy-new-year", "text": "Happy New Year", "vi": "Chúc mừng năm mới", "image": "happy-new-year", "audio": "happy-new-year", "spell": "*"}
+  ]
+}

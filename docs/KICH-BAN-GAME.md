@@ -1,6 +1,8 @@
-# Chuyến Xe Năm Mới: kịch bản game đề xuất
+# Thuyền Bay: kịch bản game
 
-Trạng thái: **ĐÃ DUYỆT 16/12/2026**, đổi sang màn hình dọc cùng ngày theo yêu cầu, bản 2 (đổi từ Giáng sinh sang Tết, từ vựng theo giáo trình). Chưa có code, chưa tạo hình hay âm thanh.
+Dòng phụ: **Đón năm mới - May mắn đong đầy** (tên do người dùng đặt 16/12/2026).
+
+Trạng thái: **ĐÃ DUYỆT 16/12/2026**, đổi sang màn hình dọc cùng ngày theo yêu cầu, bản 2 (đổi từ Giáng sinh sang Tết, từ vựng theo giáo trình). Đã có bản chơi thử trên web.
 
 ## 1. Ý tưởng
 

@@ -1,4 +1,4 @@
-# Bản đồ code: Chuyến Xe Năm Mới
+# Bản đồ code: Thuyền Bay
 
 Trạng thái: **ĐÃ DUYỆT 16/12/2026 (Cổng 1)**. Theo kịch bản `docs/KICH-BAN-GAME.md` đã duyệt ngày 16/12/2026.
 
@@ -21,6 +21,7 @@ Mỗi đường dẫn chỉ có một người giữ. Không ai sửa đường 
 | `game/themes/` | Hình đã duyệt, màu, danh mục theme | Opus chép vào sau khi duyệt | 3b |
 | `game/ui/` | Menu, chọn bài, HUD, kết quả, xếp hạng | Sonnet | 3c |
 | `game/audio/` | Tiếng đọc, hiệu ứng, nhạc, bộ phát | Haiku (ElevenLabs) | 3d |
+| `web/`, `xuat-web.sh`, `CHOI-WEB.bat` | Trang bọc khung dọc, lệnh xuất và lệnh mở bản web (kết quả ở `build/web/`) | Opus | 4 |
 | `game/tests/test_<phần>.gd` | Kiểm tra của từng phần | Người giữ phần đó | cùng bước |
 
 ## 2. Ai được gọi ai
@@ -56,7 +57,14 @@ learning   gameplay    progress      ui
 | `progress/score_keeper.gd` | Tính điểm, chuỗi đúng, sao |
 | `progress/save_store.gd` | Lưu và đọc dữ liệu trên máy |
 | `progress/leaderboard.gd` | Xếp hạng; thay được bằng bản nối máy chủ sau này |
-| `ui/home.tscn`, `profile.tscn`, `lesson_picker.tscn`, `hud.tscn`, `result.tscn`, `ranking.tscn` | Các màn giao diện |
+| `gameplay/sky.gd` | Nền theo chặng, cánh hoa bay |
+| `mascots/mascot.gd` | Phát chuyển động mascot từ tấm lưới khung hình |
+| `ui/kit.gd` | Nút, thẻ, chữ, biểu tượng dùng chung |
+| `ui/home.tscn` | Màn chính, chọn bé, thêm bé, chọn bài |
+| `ui/hud.tscn`, `result.tscn`, `ranking.tscn` | Thanh trên khi chơi, kết quả, xếp hạng |
+| `tools/chep_hinh.py` | Chép hình đã duyệt từ `design/out/` sang game |
+| `tools/mascot/xuat.py`, `dong_goi.py` | Xuất mascot từ Spine (cú phải bật skin mũ), gom thành tấm lưới |
+| `tools/audio/cat_giong.py` | Cắt giọng đọc thành từng từ và kiểm tra lại |
 
 ## 4. Tín hiệu chung
 
@@ -155,7 +163,7 @@ Opus chạy toàn bộ kiểm tra trước mỗi cổng duyệt.
 1. **Bước 1 (Opus):** tạo dự án Godot và `core/`. Sau bước này phần chung bị khóa; muốn đổi phải qua Opus.
 2. **Bước 2 (song song):** gameplay, learning, progress, công cụ và dữ liệu gói từ. Opus ghép lại thành bản hình khối chơi được trên máy tính. **Cổng 2: bạn chơi thử.**
 3. **Bước 3:** mascot, thiết kế của Codex, âm thanh song song. **Cổng 3: bạn duyệt hình và giọng mẫu**, sau đó mới code giao diện thật.
-4. **Bước 4:** ghép, chạy trên điện thoại Android. **Bước 5:** Opus phiên riêng review. **Cổng 4.**
+4. **Bước 4:** ghép, xuất **bản web cho người dùng chơi thử trước** (`sh xuat-web.sh`, rồi mở `CHOI-WEB.bat`), sau đó mới tới điện thoại Android. **Bước 5:** Opus phiên riêng review. **Cổng 4.**
 
 Đề xuất bật git cục bộ trong thư mục dự án từ bước 1, để kiểm tra được mỗi model chỉ sửa đúng phần của mình và quay lại bản cũ khi cần. Không đẩy lên mạng.
 

@@ -2,8 +2,10 @@ config_version=5
 
 [application]
 
-config/name="Chuyến Xe Năm Mới"
+config/name="Thuyền Bay"
+config/description="Đón năm mới - May mắn đong đầy"
 run/main_scene="res://ui/home.tscn"
+config/icon="res://icon.png"
 config/features=PackedStringArray("4.7", "Mobile")
 
 [audio]
@@ -28,6 +30,10 @@ window/stretch/aspect="expand"
 window/handheld/orientation=1
 window/size/window_width_override=450
 window/size/window_height_override=800
+
+[gui]
+
+theme/custom_font="res://ui/fonts/Baloo2-Bold.ttf"
 
 [input_devices]
 

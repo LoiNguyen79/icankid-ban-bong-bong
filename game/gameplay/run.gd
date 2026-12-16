@@ -2,8 +2,8 @@ extends Node2D
 ## Màn chơi: nối nhịp của StageRunner với hình ảnh và thao tác của bé.
 
 ## Lì xì hiện ra ngay dưới khung câu hỏi rồi bay xuống thuyền.
-const GATE_START_Y := 390.0
-const BOAT_FROM_BOTTOM := 190.0
+const GATE_START_Y := 420.0
+const BOAT_FROM_BOTTOM := 170.0
 const SWIPE := 45.0
 
 var _gates: Array[Gate] = []
@@ -138,7 +138,7 @@ func _on_step_started(question: Question, step: int, travel: float) -> void:
 	var choices: Array = question.steps[step]["choices"]
 	for lane in choices.size():
 		var gate := Gate.new()
-		gate.setup(_gate_content(question, choices[lane]))
+		gate.setup(_gate_content(question, choices[lane]), choices.size())
 		_spawn(gate, lane, travel)
 		_gates.append(gate)
 	_hud.show_step(question, step)
@@ -149,12 +149,26 @@ func _gate_content(question: Question, choice: String) -> Control:
 		Question.Kind.LISTEN_PICTURE:
 			return Placeholder.picture(_items[choice], 110)
 		Question.Kind.PICTURE_TEXT:
-			var label := Placeholder.text(_items[choice]["text"], 32)
-			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			return label
+			return _word(_items[choice]["text"])
 		Question.Kind.SPELL_LETTERS:
-			return Placeholder.text(choice, 72)
-	return Placeholder.text(choice, 40)
+			return Placeholder.text(choice, 84)
+	return _word(choice)
+
+
+## Chữ trong bao lì xì: nhiều nhất hai dòng, thu nhỏ vừa ô kem.
+func _word(text: String) -> Label:
+	var words := text.split(" ")
+	if words.size() > 2:
+		var half := ceili(words.size() / 2.0)
+		words = PackedStringArray([" ".join(words.slice(0, half)), " ".join(words.slice(half))])
+	var longest := 0
+	for word in words:
+		longest = maxi(longest, word.length())
+	var room := Gate.size_for(_runner.lanes) * Gate.PAPER.size
+	var size := minf(52.0, minf(room.x / (longest * 0.56), room.y / (words.size() * 1.15)))
+	var label := Placeholder.text("\n".join(words), int(size))
+	label.add_theme_constant_override("line_spacing", -int(size * 0.65))
+	return label
 
 
 func _on_step_resolved(question: Question, step: int, lane: int, correct: bool) -> void:
@@ -163,7 +177,8 @@ func _on_step_resolved(question: Question, step: int, lane: int, correct: bool) 
 		_movers = _movers.filter(func(m: Dictionary) -> bool: return m["node"] != _gates[i])
 		_gates[i].mark(i == answer)
 	_gates.clear()
-	_boat.react(correct and lane == answer)
+	_boat.react(correct)
+	Assets.sfx("correct" if correct else "wrong")
 	_hud.show_answer(question, step, correct)
 	if step == question.steps.size() - 1 and (question.kind != Question.Kind.LISTEN_PICTURE or not correct):
 		Assets.speak(question.item)
@@ -183,6 +198,8 @@ func _on_candy_passed(id: int, collected: bool) -> void:
 	_candies.erase(id)
 	_movers = _movers.filter(func(m: Dictionary) -> bool: return m["node"] != candy)
 	candy.pass_by(collected)
+	if collected:
+		Assets.sfx("candy")
 
 
 func _skip() -> void:
@@ -192,6 +209,7 @@ func _skip() -> void:
 
 func _on_outro() -> void:
 	_hud.show_finish()
+	Assets.sfx("finish")
 	await get_tree().create_timer(5.0, false).timeout
 	Router.go("result")
 

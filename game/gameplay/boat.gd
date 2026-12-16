@@ -1,6 +1,8 @@
 class_name Boat
 extends Node2D
-## Thuyền rồng do Cáo lái. Bản tạm vẽ bằng hình khối.
+## Thuyền rồng do Cáo lái.
+
+const WIDTH := 216.0
 
 var _tween: Tween
 var _time := 0.0
@@ -9,26 +11,11 @@ var _body := Node2D.new()
 
 func _ready() -> void:
 	add_child(_body)
-	var texture := Assets.theme_texture("boat")
-	if texture:
-		var sprite := Sprite2D.new()
-		sprite.texture = texture
-		_body.add_child(sprite)
-		return
-	var hull := Polygon2D.new()
-	hull.polygon = PackedVector2Array([
-		Vector2(-104, -30), Vector2(-76, 5), Vector2(76, 5), Vector2(104, -30),
-		Vector2(96, 20), Vector2(58, 62), Vector2(-58, 62), Vector2(-96, 20)])
-	hull.color = Color("#e13b8e")
-	_body.add_child(hull)
-	var stripe := Polygon2D.new()
-	stripe.polygon = PackedVector2Array([
-		Vector2(-76, 5), Vector2(76, 5), Vector2(90, 22), Vector2(-90, 22)])
-	stripe.color = Color("#fbb315")
-	_body.add_child(stripe)
-	var fox := Placeholder.text("🦊", 76)
-	fox.position = Vector2(-52, -92)
-	_body.add_child(fox)
+	var sprite := Sprite2D.new()
+	sprite.texture = Assets.theme_texture("boat")
+	if sprite.texture:
+		sprite.scale = Vector2.ONE * WIDTH / sprite.texture.get_width()
+	_body.add_child(sprite)
 
 
 func _process(delta: float) -> void:

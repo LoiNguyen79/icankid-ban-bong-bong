@@ -1,21 +1,48 @@
 extends Node
-## Lấy hình và tiếng theo tên. Thiếu file thì trả null hoặc dùng giọng máy, không báo lỗi.
+## Lấy hình và phát tiếng theo tên. Thiếu file thì trả null, dùng giọng máy hoặc im lặng, không báo lỗi.
+
+const MUSIC_DB := -15.0
+const MUSIC_DUCKED_DB := -25.0
+const SFX_DB := -5.0
 
 var _voice := ""
 var _player := AudioStreamPlayer.new()
+var _music := AudioStreamPlayer.new()
+var _sfx: Array[AudioStreamPlayer] = []
+var _next_sfx := 0
 var _cache := {}
 
 
 func _ready() -> void:
+	# Giọng, hiệu ứng và nhạc cộng lại vượt ngưỡng sẽ rè.
+	AudioServer.set_bus_volume_db(0, -4.0)
+	AudioServer.add_bus_effect(0, AudioEffectHardLimiter.new())
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_player)
+	add_child(_music)
+	_music.volume_db = MUSIC_DB
+	for i in 4:
+		var player := AudioStreamPlayer.new()
+		player.volume_db = SFX_DB
+		add_child(player)
+		_sfx.append(player)
 	var voices := DisplayServer.tts_get_voices_for_language("en")
 	if not voices.is_empty():
 		_voice = voices[0]
 
 
-## name: "boat", "envelope", "background"... trong theme hiện tại.
+func _process(delta: float) -> void:
+	var target := MUSIC_DUCKED_DB if _player.playing else MUSIC_DB
+	_music.volume_db = move_toward(_music.volume_db, target, delta * 50.0)
+
+
+## Hình trong theme hiện tại: "boat", "envelope", "bg-home"...
 func theme_texture(texture_name: String) -> Texture2D:
 	return _load("res://themes/%s/%s.png" % [Session.theme_id, texture_name]) as Texture2D
+
+
+func icon(icon_name: String) -> Texture2D:
+	return _load("res://ui/icons/%s.png" % icon_name) as Texture2D
 
 
 func word_texture(item: Dictionary) -> Texture2D:
@@ -34,6 +61,25 @@ func speak(item: Dictionary) -> void:
 	elif _voice != "":
 		DisplayServer.tts_stop()
 		DisplayServer.tts_speak(item.get("text", ""), _voice, 80, 1.0, 0.85)
+
+
+## sound: "correct", "wrong", "candy", "tap", "finish".
+func sfx(sound: String) -> void:
+	var stream := _load("res://audio/sfx/%s.mp3" % sound) as AudioStream
+	if stream:
+		_sfx[_next_sfx].stream = stream
+		_sfx[_next_sfx].play()
+		_next_sfx = (_next_sfx + 1) % _sfx.size()
+
+
+func play_music() -> void:
+	if _music.playing:
+		return
+	var stream := _load("res://audio/music.mp3") as AudioStreamMP3
+	if stream:
+		stream.loop = true
+		_music.stream = stream
+		_music.play()
 
 
 func _voice_path(item: Dictionary) -> String:

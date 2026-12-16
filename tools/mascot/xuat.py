@@ -41,7 +41,9 @@ LE = 3.0  # lề (đơn vị thế giới) khi tính khung vẽ
 
 def nap(con, nguon):
     thu_muc_con, ten, _, _ = CON[con]
-    return Skeleton(Path(nguon) / thu_muc_con / "export", ten)
+    # Cú của iCanKid luôn đội mũ; mũ nằm ở skin riêng nên phải bật.
+    them = ("non/skin0_non",) if con == "cu" else ()
+    return Skeleton(Path(nguon) / thu_muc_con / "export", ten, skins=them + ("skin_default", "default"))
 
 
 def loc_bong(muc, sk, bong):

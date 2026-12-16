@@ -61,6 +61,7 @@ Không đạt: giao Codex sửa, tối đa 2 lần. Sau đó vẫn không đạt
 
 - SVG: `C:\Users\ADMIN\Desktop\ICK\animation\svg marcot` (`Cáo.svg` ở đây là bộ phận rời).
 - Spine có animation: `E:\Ican kid\anim_*`.
+- Cú luôn đội mũ nâu có lông vũ: trong Spine, mũ nằm ở skin `non/skin0_non`, phải bật khi xuất.
 - Luôn đính kèm hình gốc khi giao việc có mascot. Không vẽ lại nhân vật từ mô tả. Không sửa file gốc.
 
 ## Âm thanh bằng ElevenLabs

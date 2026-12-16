@@ -1,10 +1,14 @@
 class_name Candy
 extends Node2D
 
+const SIZE := 76.0
+
 
 func _ready() -> void:
-	var face := Placeholder.text("🍬", 44)
-	face.position = Vector2(-30, -34)
+	var face := Sprite2D.new()
+	face.texture = Assets.theme_texture("candy-%d" % randi_range(1, 4))
+	if face.texture:
+		face.scale = Vector2.ONE * SIZE / face.texture.get_width()
 	add_child(face)
 	scale = Vector2.ZERO
 	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT) \

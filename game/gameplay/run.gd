@@ -13,6 +13,8 @@ var _movers: Array[Dictionary] = []
 var _lane_xs: Array[float] = []
 var _items := {}
 var _card: Control
+## Lớp hiệu ứng, nằm trên thuyền và lì xì, dưới khung câu hỏi.
+var _effects := Node2D.new()
 ## Ngón đang chạm: chỉ số -> vị trí đầu, lúc chạm, đã vuốt chưa.
 var _fingers := {}
 var _gate_start_y := GATE_START_Y
@@ -26,6 +28,7 @@ var _gate_start_y := GATE_START_Y
 
 func _ready() -> void:
 	_gate_start_y += Kit.safe_top(self)
+	add_child(_effects)
 	var pack := PackLoader.load_pack(Session.pack_id)
 	if pack.is_empty():
 		Router.go("home")
@@ -34,6 +37,7 @@ func _ready() -> void:
 		_items[item["id"]] = item
 	Events.stage_started.connect(_on_stage_started)
 	Events.question_shown.connect(_on_question_shown)
+	Events.question_answered.connect(_on_answered)
 	_runner.learn_shown.connect(_on_learn_shown)
 	_runner.step_started.connect(_on_step_started)
 	_runner.step_resolved.connect(_on_step_resolved)
@@ -185,10 +189,29 @@ func _on_step_resolved(question: Question, step: int, lane: int, correct: bool) 
 		_gates[i].mark(i == answer)
 	_gates.clear()
 	_boat.react(correct)
-	Assets.sfx("correct" if correct else "wrong")
+	if correct:
+		_celebrate(Vector2(_lane_xs[answer], _boat_y() - 30))
+	else:
+		Assets.sfx("wrong")
 	_hud.show_answer(question, step, correct)
 	if step == question.steps.size() - 1 and (question.kind != Question.Kind.LISTEN_PICTURE or not correct):
 		Assets.speak(question.item)
+
+
+## Ánh sáng, sao và cánh hoa bung ra ở bao lì xì đúng. Chuỗi càng dài tiếng càng cao, sao càng nhiều.
+func _celebrate(at: Vector2) -> void:
+	var heat := Balance.multiplier(ScoreKeeper.streak + 1) - 1
+	Assets.sfx("correct", 1.0 + heat * 0.06)
+	Fx.flash(_effects, at, 620.0)
+	Fx.burst(_effects, "big-star", at, 9 + heat * 4, 62.0, 620.0)
+	Fx.burst(_effects, "sparkle", at, 12, 46.0, 460.0, 0.65)
+	Fx.burst(_effects, "petal", at, 8, 40.0, 380.0, 0.9)
+
+
+func _on_answered(_question: Question, correct: bool) -> void:
+	if correct:
+		var gained := Balance.POINTS_CORRECT * Balance.multiplier(ScoreKeeper.streak)
+		Fx.points(_effects, "+%d" % gained, Vector2(_boat.position.x, _boat_y() - 190))
 
 
 func _on_candy_spawned(id: int, lane: int, travel: float) -> void:

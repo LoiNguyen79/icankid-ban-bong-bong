@@ -78,11 +78,12 @@ func hush() -> void:
 	_player.stop()
 
 
-## sound: "correct", "wrong", "candy", "tap", "finish".
-func sfx(sound: String) -> void:
+## sound: "correct", "wrong", "candy", "tap", "finish", "star", "celebrate". pitch lớn hơn 1 là cao hơn.
+func sfx(sound: String, pitch := 1.0) -> void:
 	var stream := _load("res://audio/sfx/%s.mp3" % sound) as AudioStream
 	if stream:
 		_sfx[_next_sfx].stream = stream
+		_sfx[_next_sfx].pitch_scale = pitch
 		_sfx[_next_sfx].play()
 		_next_sfx = (_next_sfx + 1) % _sfx.size()
 

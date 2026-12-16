@@ -20,6 +20,7 @@ Mỗi đường dẫn chỉ có một người giữ. Không ai sửa đường 
 | `design/out/` | Hình do Codex làm, chờ duyệt | Codex | 3b |
 | `game/themes/` | Hình đã duyệt, màu, danh mục theme | Opus chép vào sau khi duyệt | 3b |
 | `game/ui/` | Menu, chọn bài, HUD, kết quả, xếp hạng | Sonnet | 3c |
+| `game/ui/fx.gd`, `game/ui/shine.gdshader` | Hiệu ứng dùng chung: lóe sáng, sao và cánh hoa bung, chữ điểm cộng, vệt sáng quét banner. Hình lấy từ theme: `big-star`, `rays`, `glow`, `sparkle`, `petal`, `banner` | Opus | 4 |
 | `game/audio/` | Tiếng đọc, hiệu ứng, nhạc, bộ phát | Haiku (ElevenLabs) | 3d |
 | `web/`, `xuat-web.sh`, `CHOI-WEB.bat` | Trang bọc khung dọc, lệnh xuất và lệnh mở bản web (kết quả ở `build/web/`) | Opus | 4 |
 | `xuat-android.sh`, `game/android_icon/` | Lệnh xuất APK chơi thử, ký khóa debug (kết quả ở `build/android/`; thêm `cai` để cài lên máy đang cắm), và biểu tượng app | Opus | 4 |

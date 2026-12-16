@@ -8,3 +8,7 @@ for s in ['ten-game/title','ten-game/boat-all','do-choi/envelope','do-choi/boat'
     Image.open(f'{O}{s}.png').convert('RGBA').save(T+s.split('/')[1]+'.png', optimize=True)
 for f in os.listdir(O+'bieu-tuong'):
     if f.endswith('.png'): Image.open(O+'bieu-tuong/'+f).convert('RGBA').save(I+f, optimize=True)
+for s, w in [('banner/banner', 1280), ('hieu-ung/big-star', 512), ('hieu-ung/rays', 1024), ('hieu-ung/glow', 512), ('hieu-ung/sparkle', 128), ('hieu-ung/petal', 128)]:
+    i = Image.open(f'{O}{s}.png').convert('RGBA')
+    i.thumbnail((w, w), Image.LANCZOS)
+    i.save(T+s.split('/')[1]+'.png', optimize=True)

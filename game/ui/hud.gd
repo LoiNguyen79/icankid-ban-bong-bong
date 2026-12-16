@@ -17,6 +17,7 @@ var _fire := Kit.icon("fire", 42)
 var _stage := Kit.label("", 30)
 var _monkey := Kit.avatar("monkey", 62)
 var _prompt := HBoxContainer.new()
+var _panel := PanelContainer.new()
 var _skip: Button
 var _pause: Control
 var _question: Question
@@ -45,7 +46,7 @@ func _ready() -> void:
 	top.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	top.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	top.offset_top = 142 + safe
-	var panel := PanelContainer.new()
+	var panel := _panel
 	panel.add_theme_stylebox_override("panel", Kit.paper())
 	panel.custom_minimum_size = Vector2(664, 148)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -79,6 +80,8 @@ func _ready() -> void:
 
 
 func _on_score(score: int, _streak_count: int, multiplier: int) -> void:
+	if score > int(_score.text):
+		Fx.bounce(_score, 1.3)
 	_score.text = str(score)
 	_fire.visible = multiplier > 1
 	_streak.text = "x%d" % multiplier if multiplier > 1 else ""
@@ -127,6 +130,8 @@ func show_step(question: Question, step: int) -> void:
 
 func show_answer(question: Question, step: int, correct: bool) -> void:
 	var mark := "check" if correct else "next"
+	if correct:
+		Fx.bounce(_panel, 1.06)
 	_say(_prompt_for(question, step + 1, mark) if question.is_building()
 		else [_mark(mark), Placeholder.picture(question.item, 106), Kit.label(question.item["text"], 46, Kit.BLUE)])
 

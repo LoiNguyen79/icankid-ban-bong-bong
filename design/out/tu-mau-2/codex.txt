@@ -1,0 +1,10 @@
+Đã sửa đủ 4 hình theo yêu cầu, giữ nguyên các chi tiết còn lại và chép nguyên bản 6 hình khác.
+
+- 10 PNG 512×512 px, nền trong suốt.
+- Các bàn tay đã đủ 5 ngón.
+- Đã xóa tam giác đỏ ở đuôi lân và đổi tờ tiền sang đỏ hồng nhạt.
+- Sheet 5×2, nền `#FFF5DC`.
+
+Đã kiểm tra từng pixel ngoài vùng chỉnh sửa, tất cả đều giữ nguyên.
+
+[**Mở thư mục kết quả**](<D:/Claude code/ican kid/design/out/tu-mau-2/>) · [**Xem sheet.png**](<D:/Claude code/ican kid/design/out/tu-mau-2/sheet.png>)

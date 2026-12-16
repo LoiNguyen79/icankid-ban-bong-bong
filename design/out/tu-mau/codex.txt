@@ -1,0 +1,11 @@
+Đã hoàn thành **10 hình minh họa từ vựng** theo phong cách ảnh mẫu.
+
+- PNG 512×512 px, nền trong suốt, không chữ.
+- Đã kiểm tra độ rõ khi thu nhỏ còn 100 px.
+- Sheet 5×2, kích thước 2560×1024 px, nền kem `#FFF5DC`.
+
+Mình vẽ bằng vector và xuất PNG trực tiếp trên ổ D:.
+
+[**Mở thư mục 10 hình**](<D:/Claude code/ican kid/design/out/tu-mau/>) · [**Xem sheet.png**](<D:/Claude code/ican kid/design/out/tu-mau/sheet.png>)
+
+![Bộ 10 hình minh họa từ vựng](<D:/Claude code/ican kid/design/out/tu-mau/sheet.png>)

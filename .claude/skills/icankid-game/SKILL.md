@@ -68,6 +68,6 @@ Không đạt: giao Codex sửa, tối đa 2 lần. Sau đó vẫn không đạt
 - Dùng các tool `mcp__ElevenLabs__*`: `text_to_speech` (đọc từ, cụm từ), `text_to_sound_effects` (hiệu ứng), `compose_music` (nhạc nền).
 - Làm mẫu 1 giọng đọc, 1 hiệu ứng, 1 đoạn nhạc cho người dùng nghe và chọn trước. Duyệt xong mới làm hàng loạt, vì mỗi lần tạo đều tốn credit.
 - Một giọng cố định cho toàn bộ từ vựng, đọc rõ và chậm vừa. Ghi `voice_id` đã chọn vào file này.
-- Giọng đã chọn: chưa có.
+- Giọng đã chọn (người dùng duyệt 16/12/2026): **Flicker**, `voice_id` `piI8Kku0DcvcL6TTSeQt`, speed 0.85, stability 0.6. Thu từng từ thành file riêng.
 - Lưu vào `design/out/audio/` rồi mới chép sang `game/audio/`, không để ở Desktop hay ổ C.
 - Nghe lại bằng `speech_to_text` để đối chiếu từng từ. Opus duyệt danh sách lệch.

@@ -1,0 +1,37 @@
+config_version=5
+
+[application]
+
+config/name="Chuyến Xe Năm Mới"
+run/main_scene="res://ui/home.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+
+[audio]
+
+general/text_to_speech=true
+
+[autoload]
+
+Events="*res://core/events.gd"
+Session="*res://core/session.gd"
+Router="*res://core/router.gd"
+Assets="*res://core/assets.gd"
+SaveStore="*res://progress/save_store.gd"
+ScoreKeeper="*res://progress/score_keeper.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

@@ -2,6 +2,8 @@ extends Node
 ## Lấy hình, phát giọng đọc và âm thanh theo tên (autoload Assets).
 ## Thiếu file sẽ tự rơi về giọng đọc máy (TTS) hoặc im lặng, không bao giờ lỗi.
 
+signal word_texture_ready(img_key: String)
+
 const MUSIC_DB := -14.0
 const MUSIC_DUCKED_DB := -24.0
 const SFX_DB := -4.0
@@ -13,6 +15,8 @@ var _music := AudioStreamPlayer.new()
 var _sfx: Array[AudioStreamPlayer] = []
 var _next_sfx := 0
 var _cache := {}
+var _ext_textures := {}
+var _pending_images := {}
 
 
 func _ready() -> void:
@@ -54,10 +58,127 @@ func icon(icon_name: String) -> Texture2D:
 
 
 func word_texture(item: Dictionary) -> Texture2D:
-	var img_name := str(item.get("image", ""))
-	if img_name.is_empty():
+	var img_val := str(item.get("image", "")).strip_edges()
+	if img_val.is_empty():
 		return null
-	return _load("res://packs/images/%s.png" % img_name) as Texture2D
+	if _ext_textures.has(img_val):
+		return _ext_textures[img_val] as Texture2D
+
+	# 1. Ảnh nhúng trực tiếp trong 1 file ngan-hang-tu.json (data:image/png;base64,...)
+	if img_val.begins_with("data:image/"):
+		var tex := _decode_data_uri(img_val)
+		if tex:
+			_ext_textures[img_val] = tex
+		return tex
+
+	# 2. Ảnh đóng gói sẵn trong game (res://packs/images/<name>.png)
+	if not img_val.begins_with("http://") and not img_val.begins_with("https://") and not img_val.contains("/"):
+		var base_name := img_val.get_basename() if img_val.contains(".") else img_val
+		var builtin := _load("res://packs/images/%s.png" % base_name) as Texture2D
+		if builtin:
+			return builtin
+
+	# 3. Ảnh ngoài (URL https://..., đường dẫn tương đối images/ten.png, hoặc file trên máy)
+	_request_external_image(img_val)
+	return null
+
+
+func preload_pack_images(pack: Dictionary) -> void:
+	for raw: Variant in pack.get("items", []):
+		if raw is Dictionary:
+			word_texture(raw as Dictionary)
+
+
+func _decode_data_uri(uri: String) -> Texture2D:
+	var comma := uri.find(",")
+	if comma == -1:
+		return null
+	var header := uri.substr(0, comma).to_lower()
+	var b64 := uri.substr(comma + 1).strip_edges()
+	var bytes := Marshalls.base64_to_raw(b64)
+	if bytes.is_empty():
+		return null
+	return _bytes_to_texture(bytes, header)
+
+
+func _bytes_to_texture(bytes: PackedByteArray, hint := "") -> Texture2D:
+	var img := Image.new()
+	var err := ERR_INVALID_DATA
+	var h := hint.to_lower()
+	if h.contains("png") or (bytes.size() >= 4 and bytes[0] == 0x89 and bytes[1] == 0x50):
+		err = img.load_png_from_buffer(bytes)
+	elif h.contains("webp") or (bytes.size() >= 12 and bytes[8] == 0x57 and bytes[9] == 0x45):
+		err = img.load_webp_from_buffer(bytes)
+	elif h.contains("jpg") or h.contains("jpeg") or (bytes.size() >= 2 and bytes[0] == 0xFF and bytes[1] == 0xD8):
+		err = img.load_jpg_from_buffer(bytes)
+	else:
+		err = img.load_png_from_buffer(bytes)
+		if err != OK:
+			err = img.load_jpg_from_buffer(bytes)
+		if err != OK:
+			err = img.load_webp_from_buffer(bytes)
+	if err != OK:
+		return null
+	return ImageTexture.create_from_image(img)
+
+
+func _request_external_image(img_val: String) -> void:
+	if _pending_images.has(img_val) or _ext_textures.has(img_val):
+		return
+	_pending_images[img_val] = true
+
+	if OS.has_feature("web"):
+		var url := img_val
+		if not url.begins_with("http://") and not url.begins_with("https://"):
+			var rel := url if (url.contains("/") or url.contains(".")) else ("images/%s.png" % url)
+			var document := JavaScriptBridge.get_interface("document")
+			var resolved: JavaScriptObject = JavaScriptBridge.create_object("URL", rel, document.baseURI)
+			url = str(resolved.href)
+		var http := HTTPRequest.new()
+		add_child(http)
+		http.request_completed.connect(func(res: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+			_pending_images.erase(img_val)
+			if res == HTTPRequest.RESULT_SUCCESS and code == 200 and not body.is_empty():
+				var tex := _bytes_to_texture(body, img_val)
+				if tex:
+					_ext_textures[img_val] = tex
+					word_texture_ready.emit(img_val)
+			http.queue_free())
+		if http.request(url) != OK:
+			_pending_images.erase(img_val)
+			http.queue_free()
+	else:
+		if img_val.begins_with("http://") or img_val.begins_with("https://"):
+			var http := HTTPRequest.new()
+			add_child(http)
+			http.request_completed.connect(func(res: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+				_pending_images.erase(img_val)
+				if res == HTTPRequest.RESULT_SUCCESS and code == 200 and not body.is_empty():
+					var tex := _bytes_to_texture(body, img_val)
+					if tex:
+						_ext_textures[img_val] = tex
+						word_texture_ready.emit(img_val)
+				http.queue_free())
+			if http.request(img_val) != OK:
+				_pending_images.erase(img_val)
+				http.queue_free()
+			return
+		var rel := img_val if (img_val.contains("/") or img_val.contains(".")) else ("images/%s.png" % img_val)
+		var candidates := [
+			img_val,
+			ProjectSettings.globalize_path("res://../web-bong-bong").path_join(rel),
+			ProjectSettings.globalize_path("res://../build/web-bong-bong").path_join(rel),
+			OS.get_executable_path().get_base_dir().path_join(rel),
+		]
+		for p: String in candidates:
+			if FileAccess.file_exists(p):
+				var bytes := FileAccess.get_file_as_bytes(p)
+				var tex := _bytes_to_texture(bytes, p)
+				if tex:
+					_ext_textures[img_val] = tex
+					word_texture_ready.emit(img_val)
+				break
+		_pending_images.erase(img_val)
 
 
 func speak(item: Dictionary, wait := false) -> void:

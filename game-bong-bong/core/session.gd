@@ -79,6 +79,9 @@ func _apply_external_bundle_text(json_text: String) -> void:
 	if count > 0:
 		if not custom_pack_order.is_empty() and not custom_packs.has(pack_id):
 			pack_id = custom_pack_order[0]
+		for pid: String in custom_pack_order:
+			if custom_packs.has(pid):
+				Assets.preload_pack_images(custom_packs[pid] as Dictionary)
 		external_packs_loaded.emit()
 
 

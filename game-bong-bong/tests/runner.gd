@@ -9,6 +9,7 @@ func _ready() -> void:
 	_test_packs()
 	_test_director()
 	_test_progress()
+	_test_school_progress()
 	if _fails.is_empty():
 		print("PASS: Tat ca kiem tra Bong Bong Giai Cuu deu dat!")
 		get_tree().quit(0)
@@ -90,7 +91,8 @@ func _test_progress() -> void:
 	var got_result := {}
 	var cb := func(r: Dictionary) -> void: got_result.merge(r, true)
 	Events.result_ready.connect(cb, CONNECT_ONE_SHOT)
-	Events.run_started.emit("demo-new-year", 1)
+	var director := RoundDirector.new().setup(PackLoader.load_pack("demo-new-year"), 1)
+	Events.run_started.emit("demo-new-year", 1, director.question_count(), director.round_count())
 	var dummy_q := Question.new()
 	dummy_q.item = {"id": "gift"}
 	for _i in Balance.TOTAL_QUESTIONS:
@@ -100,3 +102,34 @@ func _test_progress() -> void:
 	Events.run_finished.emit()
 	_check(int(got_result.get("score", 0)) == Balance.MAX_SCORE, "Diem tuyet doi phai la %d, dang la %d" % [Balance.MAX_SCORE, int(got_result.get("score", 0))])
 	_check(int(got_result.get("stars", 0)) == 3, "Diem tuyet doi phai duoc 3 sao")
+
+
+func _test_school_progress() -> void:
+	var pack_id := "demo-school-fun"
+	var director := RoundDirector.new().setup(PackLoader.load_pack(pack_id), 1, {}, 42)
+	var got_result := {}
+	var capture_result := func(result: Dictionary) -> void: got_result.merge(result, true)
+	_check(director.question_count() == 22, "Happy Classroom phai co 22 cau")
+	Events.result_ready.connect(capture_result)
+	Events.run_started.emit(pack_id, 1, director.question_count(), director.round_count())
+	for r in director.round_count():
+		var cfg := director.round_config(r)
+		for _i in int(cfg["count"]):
+			Events.question_answered.emit(director.next_question(r), true)
+		Events.mascot_rescued.emit(r, str(cfg["mascot"]), true)
+	Events.run_finished.emit()
+	_check(int(got_result.get("correct", 0)) == 22 and int(got_result.get("total", 0)) == 22, "Happy Classroom phai hien 22/22")
+	_check(is_equal_approx(float(got_result.get("accuracy", 0.0)), 1.0), "22/22 phai dat 100%")
+	_check(int(got_result.get("stars", 0)) == 3, "22/22 phai duoc 3 sao")
+	_check(int(got_result.get("score", 0)) == 6550, "22 cau dung va 4 giai cuu hoan hao phai duoc 6550 diem")
+	var badges: Array = got_result.get("new_badges", [])
+	_check(badges.has("perfect"), "22/22 phai co huy hieu hoan hao")
+
+	got_result.clear()
+	Events.run_started.emit(pack_id, 1, director.question_count(), director.round_count())
+	Events.question_answered.emit(director.next_question(0), true)
+	Events.run_finished.emit()
+	_check(int(got_result.get("correct", 0)) == 1 and int(got_result.get("total", 0)) == 22, "Luot chua hoan thanh phai hien 1/22")
+	badges = got_result.get("new_badges", [])
+	_check(not badges.has("perfect"), "Luot chua hoan thanh khong duoc huy hieu hoan hao")
+	Events.result_ready.disconnect(capture_result)

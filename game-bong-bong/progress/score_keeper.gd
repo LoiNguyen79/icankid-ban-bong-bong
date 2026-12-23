@@ -18,6 +18,8 @@ var _weak: Array[String] = []
 var _asked: Array[String] = []
 var _pack_id := ""
 var _level := 1
+var _question_count := Balance.TOTAL_QUESTIONS
+var _round_count := Balance.TOTAL_ROUNDS
 var _finished := false
 
 
@@ -28,7 +30,7 @@ func _ready() -> void:
 	Events.run_finished.connect(_on_finished)
 
 
-func _on_run_started(pack_id: String, level: int) -> void:
+func _on_run_started(pack_id: String, level: int, question_count: int, round_count: int) -> void:
 	score = 0
 	streak = 0
 	correct_count = 0
@@ -40,6 +42,8 @@ func _on_run_started(pack_id: String, level: int) -> void:
 	_asked.clear()
 	_pack_id = pack_id
 	_level = level
+	_question_count = question_count
+	_round_count = round_count
 	_finished = false
 	_emit_score()
 
@@ -77,8 +81,8 @@ func _on_finished() -> void:
 	if _finished:
 		return
 	_finished = true
-	var denom := maxi(total_answered, Balance.TOTAL_QUESTIONS)
-	var accuracy := float(correct_count) / float(denom)
+	var denom := maxi(total_answered, _question_count)
+	var accuracy := float(correct_count) / float(denom) if denom > 0 else 0.0
 	var stars := Balance.stars(accuracy)
 	var owned: Array = []
 	var old_best := -1
@@ -93,9 +97,9 @@ func _on_finished() -> void:
 	var earned: Array[String] = [BADGE_FIRST_RESCUE]
 	if stars == 3:
 		earned.append(BADGE_THREE_STARS)
-	if perfect_rescues >= Balance.TOTAL_ROUNDS:
+	if _round_count > 0 and perfect_rescues >= _round_count:
 		earned.append(BADGE_HERO)
-	if correct_count >= denom:
+	if denom > 0 and correct_count == denom:
 		earned.append(BADGE_PERFECT)
 	if _best_streak >= 10:
 		earned.append(BADGE_STREAK_10)

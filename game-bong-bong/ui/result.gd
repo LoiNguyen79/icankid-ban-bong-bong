@@ -8,8 +8,6 @@ var _fox: Control
 
 func _ready() -> void:
 	var res := Router.last_result
-	if res.is_empty():
-		res = {"pack_id": Session.pack_id, "level": Session.level, "score": 0, "correct": 0, "total": Balance.TOTAL_QUESTIONS, "accuracy": 0.0, "stars": 1, "rescued": 4, "weak": []}
 	_build_ui(res)
 	_apply_responsive_layout()
 	Session.layout_changed.connect(func(_p: bool, _s: Vector2) -> void: _apply_responsive_layout())
@@ -63,8 +61,10 @@ func _build_ui(res: Dictionary) -> void:
 		star_row.add_child(st)
 	body.add_child(star_row)
 
+	var correct := int(res.get("correct", 0))
+	var total := int(res.get("total", 0))
 	var score_lbl := UiKit.make_label("Điểm số: %d  ·  Đúng: %d/%d  ·  Cứu: %d mascot" % [
-		int(res.get("score", 0)), int(res.get("correct", 0)), int(res.get("total", 28)), int(res.get("rescued", 4))
+		int(res.get("score", 0)), correct, total, int(res.get("rescued", 0))
 	], 21, UiKit.DARK_NAVY, true)
 	score_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	score_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -83,10 +83,11 @@ func _build_ui(res: Dictionary) -> void:
 		if raw is Dictionary:
 			items_map[str((raw as Dictionary).get("id", ""))] = raw
 
-	var weak_lbl := UiKit.make_label("Từ bé cần ôn thêm (bấm loa để nghe lại):" if not weak.is_empty() else "Tuyệt vời! Bé bắn chính xác tất cả các từ!", 19, UiKit.NAVY, true)
-	weak_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	weak_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(weak_lbl)
+	if not weak.is_empty() or (total > 0 and correct == total):
+		var weak_lbl := UiKit.make_label("Từ bé cần ôn thêm (bấm loa để nghe lại):" if not weak.is_empty() else "Tuyệt vời! Bé bắn chính xác tất cả các từ!", 19, UiKit.NAVY, true)
+		weak_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		weak_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		body.add_child(weak_lbl)
 
 	if not weak.is_empty():
 		var flow := HFlowContainer.new()

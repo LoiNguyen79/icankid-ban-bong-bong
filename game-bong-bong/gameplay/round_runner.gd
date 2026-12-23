@@ -68,7 +68,7 @@ func _ready() -> void:
 	_director = RoundDirector.new().setup(_pack, Session.level, weak)
 
 	Assets.play_music()
-	Events.run_started.emit(Session.pack_id, Session.level)
+	Events.run_started.emit(Session.pack_id, Session.level, _director.question_count(), _director.round_count())
 
 	if Session.skip_learn:
 		_start_round(0)

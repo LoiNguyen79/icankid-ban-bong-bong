@@ -79,7 +79,7 @@ flowchart TD
 
 | Tín hiệu | Bên phát | Bên nghe |
 |---|---|---|
-| `run_started(pack_id: String, level: int)` | gameplay | progress, ui, audio |
+| `run_started(pack_id: String, level: int, question_count: int, round_count: int)` | gameplay | progress, ui |
 | `round_started(round_index: int, mascot_id: String, mode: int)` | gameplay | ui, audio |
 | `question_shown(question: Question)` | gameplay | ui, audio |
 | `question_answered(question: Question, correct: bool)` | gameplay | progress, ui, audio |
@@ -157,7 +157,7 @@ flowchart TD
   - Chuỗi 6–9: `×2` (`200`)
   - Chuỗi 10+: `×3` (`300`)
 - **Thưởng giải cứu hoàn hảo (không cần Cú đỡ):** `+300` điểm / vòng (4 vòng = `1.200`).
-- **Điểm tối đa cố định:** `200 + 450 + 800 + 5.700 + 1.200 = 8.350` điểm.
+- Bài Năm mới có 28 câu và đạt tối đa 8.350 điểm. Bài Lớp học vui vẻ có 22 câu và đạt tối đa 6.550 điểm. Số sao dựa trên tỉ lệ câu đúng của bài đang chơi.
 - **Mốc sao:** 1 sao ≥ `60%`, 2 sao ≥ `80%`, 3 sao ≥ `95%`.
 - **Độ cao mascot (`0.0` = mặt đất, `1.0` = đám mây cảnh báo):**
   - Bắt đầu vòng ở `0.55`.

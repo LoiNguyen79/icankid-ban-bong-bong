@@ -36,6 +36,13 @@ func round_count() -> int:
 	return _rounds.size()
 
 
+func question_count() -> int:
+	var count := 0
+	for round_cfg in _rounds:
+		count += int(round_cfg["count"])
+	return count
+
+
 func round_config(round_index: int) -> Dictionary:
 	if round_index < 0 or round_index >= _rounds.size():
 		return {}
@@ -110,7 +117,7 @@ func _resolve_rounds(pack: Dictionary) -> Array[Dictionary]:
 				"round_id": int(d.get("round_id", i + 1)),
 				"mascot": str(d.get("mascot", fallback["mascot"])),
 				"mode": mode_val,
-				"count": int(d.get("count", d.get("question_count", fallback["count"]))),
+				"count": maxi(0, int(d.get("count", d.get("question_count", fallback["count"])))),
 				"title": str(d.get("title", fallback["title"])),
 				"hint": str(d.get("hint", fallback["hint"])),
 			})

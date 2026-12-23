@@ -15,6 +15,8 @@ var _score_lbl: Label
 var _combo_lbl: Label
 var _round_pill: PanelContainer
 var _round_lbl: Label
+var _current_round_num := 1
+var _round_count := Balance.TOTAL_ROUNDS
 var _top_left: HBoxContainer
 var _top_right: HBoxContainer
 var _alt_panel: PanelContainer
@@ -45,6 +47,7 @@ func _ready() -> void:
 	_apply_responsive_layout()
 	Session.layout_changed.connect(func(_p: bool, _s: Vector2) -> void: _apply_responsive_layout())
 	Events.score_changed.connect(_on_score_changed)
+	Events.run_started.connect(_on_run_started)
 	Events.round_started.connect(_on_round_started)
 	Events.mascot_altitude_changed.connect(_on_altitude_changed)
 
@@ -345,7 +348,7 @@ func set_question(q: Question, step_idx: int, q_num: int, q_total: int) -> void:
 	_clear_hint()
 	_hint_card.visible = true
 	_replay_wrap.visible = true
-	_round_lbl.text = "Vòng %d/4 · %d/%d" % [maxi(1, _current_round_num), q_num, q_total]
+	_round_lbl.text = "Vòng %d/%d · %d/%d" % [_current_round_num, _round_count, q_num, q_total]
 
 	# === PHÍA TRÊN: Thẻ câu hỏi gọn đẹp ===
 	var owl_av := TextureRect.new()
@@ -453,12 +456,14 @@ func show_banner(title: String, sub: String, duration := 1.5) -> void:
 		_banner_center.visible = false)
 
 
-var _current_round_num := 1
+func _on_run_started(_pack_id: String, _level: int, _question_count: int, round_count: int) -> void:
+	_round_count = round_count
+
 
 func _on_round_started(round_index: int, mascot_id: String, _mode: int, total_q: int) -> void:
 	_current_round_num = round_index + 1
 	_accent_bar.color = ROUND_AWNING_COLORS[round_index % ROUND_AWNING_COLORS.size()]
-	_round_lbl.text = "Vòng %d/4 · 1/%d" % [_current_round_num, total_q]
+	_round_lbl.text = "Vòng %d/%d · %d/%d" % [_current_round_num, _round_count, mini(1, total_q), total_q]
 	_alt_marker.texture = Assets.icon("avatar-%s" % mascot_id)
 
 

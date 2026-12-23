@@ -48,8 +48,10 @@ func load_external_word_bank() -> void:
 		_http = HTTPRequest.new()
 		add_child(_http)
 		_http.request_completed.connect(_on_web_bank_loaded)
-		var url := "ngan-hang-tu.json?t=%d" % Time.get_unix_time_from_system()
-		var err := _http.request(url)
+		var document := JavaScriptBridge.get_interface("document")
+		var file := "ngan-hang-tu.json?t=%d" % Time.get_unix_time_from_system()
+		var bank_url: JavaScriptObject = JavaScriptBridge.create_object("URL", file, document.baseURI)
+		var err := _http.request(str(bank_url.href))
 		if err != OK:
 			_http.queue_free()
 	else:

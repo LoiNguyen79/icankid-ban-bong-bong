@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "huong_dan": "File ngân hàng từ ngoài cho giáo viên tự cập nhật. Sửa trực tiếp file này (hoặc sửa Excel rồi chạy cap-nhat-tu-excel.bat) và F5 trình duyệt để game tự nạp từ mới mà không cần build lại.",
+  "packs": [
+    {
+      "id": "demo-new-year",
+      "grade": 1,
+      "unit": 1,
+      "lesson": 1,
+      "title": "New Year Festival",
+      "title_vi": "Năm mới",
+      "items": [
+        {"id": "gift", "text": "gift", "vi": "món quà", "image": "gift", "audio": "gift", "spell": "gift", "rounds": [1, 2, 3, 4]},
+        {"id": "cake", "text": "cake", "vi": "bánh kem", "image": "cake", "audio": "cake", "spell": "cake", "rounds": [1, 2, 3, 4]},
+        {"id": "party", "text": "party", "vi": "bữa tiệc", "image": "party", "audio": "party", "spell": "party", "rounds": [1, 2, 3, 4]},
+        {"id": "family", "text": "family", "vi": "gia đình", "image": "family", "audio": "family", "spell": "family", "rounds": [1, 2, 3, 4]},
+        {"id": "lantern", "text": "lantern", "vi": "đèn lồng", "image": "lantern", "audio": "lantern", "spell": null, "rounds": [1, 2, 4]},
+        {"id": "fireworks", "text": "fireworks", "vi": "pháo hoa", "image": "fireworks", "audio": "fireworks", "spell": null, "rounds": [1, 2, 4]},
+        {"id": "lion-dance", "text": "lion dance", "vi": "múa lân", "image": "lion-dance", "audio": "lion-dance", "spell": "lion", "rounds": [1, 2, 3, 4]},
+        {"id": "lucky-money", "text": "lucky money", "vi": "lì xì", "image": "lucky-money", "audio": "lucky-money", "spell": "lucky", "rounds": [1, 2, 3, 4]},
+        {"id": "peach-blossom", "text": "peach blossom", "vi": "hoa đào", "image": "peach-blossom", "audio": "peach-blossom", "spell": "peach", "rounds": [1, 2, 3, 4]},
+        {"id": "happy-new-year", "text": "Happy New Year", "vi": "Chúc mừng năm mới", "image": "happy-new-year", "audio": "happy-new-year", "spell": "*", "rounds": [1, 2, 4]}
+      ],
+      "rounds": [
+        {"round_id": 1, "mascot": "hedgehog", "mode": "LISTEN_IMAGE", "count": 8, "title": "Vòng 1: Giải cứu Nhím", "hint": "Nghe từ và bắn bong bóng có hình đúng!"},
+        {"round_id": 2, "mascot": "fox", "mode": "IMAGE_WORD", "count": 8, "title": "Vòng 2: Giải cứu Cáo", "hint": "Nhìn hình và bắn bong bóng có từ đúng!"},
+        {"round_id": 3, "mascot": "hippo", "mode": "SPELL_LETTERS", "count": 4, "title": "Vòng 3: Giải cứu Hà Mã", "hint": "Bắn đúng chữ cái còn thiếu để ghép từ!"},
+        {"round_id": 4, "mascot": "monkey", "mode": "MIXED_ORDER", "count": 8, "title": "Vòng 4: Giải cứu Khỉ", "hint": "Thử thách tổng hợp & ghép cụm từ!"}
+      ]
+    },
+    {
+      "id": "demo-school-fun",
+      "grade": 2,
+      "unit": 2,
+      "lesson": 1,
+      "title": "Happy Classroom",
+      "title_vi": "Lớp học vui vẻ",
+      "items": [
+        {"id": "book", "text": "book", "vi": "quyển sách", "image": "book", "audio": "book", "spell": "book", "rounds": [1, 2, 3, 4]},
+        {"id": "pen", "text": "pen", "vi": "cây bút mực", "image": "pen", "audio": "pen", "spell": "pen", "rounds": [1, 2, 3, 4]},
+        {"id": "ruler", "text": "ruler", "vi": "cây thước", "image": "ruler", "audio": "ruler", "spell": "ruler", "rounds": [1, 2, 3, 4]},
+        {"id": "bag", "text": "bag", "vi": "cặp sách", "image": "bag", "audio": "bag", "spell": "bag", "rounds": [1, 2, 3, 4]},
+        {"id": "desk", "text": "desk", "vi": "bàn học", "image": "desk", "audio": "desk", "spell": "desk", "rounds": [1, 2, 3, 4]},
+        {"id": "chair", "text": "chair", "vi": "cái ghế", "image": "chair", "audio": "chair", "spell": "chair", "rounds": [1, 2, 3, 4]},
+        {"id": "pencil", "text": "pencil", "vi": "bút chì", "image": "pencil", "audio": "pencil", "spell": "pencil", "rounds": [1, 2, 3, 4]},
+        {"id": "my-red-bag", "text": "my red bag", "vi": "cặp đỏ của em", "image": "bag", "audio": "my-red-bag", "spell": "*", "rounds": [2, 4]}
+      ],
+      "rounds": [
+        {"round_id": 1, "mascot": "hedgehog", "mode": "LISTEN_IMAGE", "count": 6, "title": "Vòng 1: Giải cứu Nhím", "hint": "Nghe từ và bắn bong bóng đúng!"},
+        {"round_id": 2, "mascot": "fox", "mode": "IMAGE_WORD", "count": 6, "title": "Vòng 2: Giải cứu Cáo", "hint": "Xem nghĩa và bắn từ tiếng Anh đúng!"},
+        {"round_id": 3, "mascot": "hippo", "mode": "SPELL_LETTERS", "count": 4, "title": "Vòng 3: Giải cứu Hà Mã", "hint": "Bắn đúng chữ cái còn thiếu!"},
+        {"round_id": 4, "mascot": "monkey", "mode": "MIXED_ORDER", "count": 6, "title": "Vòng 4: Giải cứu Khỉ", "hint": "Ôn tập tổng hợp & ghép cụm từ!"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "packs": [
+    {
+      "id": "demo-new-year",
+      "grade": 1,
+      "unit": 1,
+      "lesson": 1,
+      "title": "New Year Festival",
+      "title_vi": "Lễ hội Năm mới"
+    },
+    {
+      "id": "demo-school-fun",
+      "grade": 2,
+      "unit": 2,
+      "lesson": 1,
+      "title": "Happy Classroom",
+      "title_vi": "Lớp học vui vẻ"
+    }
+  ]
+}

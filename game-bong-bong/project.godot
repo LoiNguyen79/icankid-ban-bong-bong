@@ -1,0 +1,53 @@
+config_version=5
+
+[application]
+
+config/name="Bắn Bong Bóng"
+config/description="Vườn Trên Mây ICANKid - Bắn bong bóng giải cứu mascot và học từ vựng"
+run/main_scene="res://ui/home.tscn"
+config/icon="res://icon.png"
+config/version="0.2.0"
+config/quit_on_go_back=false
+boot_splash/bg_color=Color(0.2314, 0.7098, 0.9843, 1)
+boot_splash/show_image=false
+boot_splash/use_filter=true
+boot_splash/stretch_mode=0
+config/features=PackedStringArray("4.7", "Mobile")
+
+[audio]
+
+general/text_to_speech=true
+
+[autoload]
+
+Events="*res://core/events.gd"
+Session="*res://core/session.gd"
+Router="*res://core/router.gd"
+Assets="*res://core/assets.gd"
+SaveStore="*res://progress/save_store.gd"
+ScoreKeeper="*res://progress/score_keeper.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/stretch/scale_mode="fractional"
+window/handheld/orientation=0
+window/size/window_width_override=1280
+window/size/window_height_override=720
+
+[gui]
+
+theme/custom_font="res://ui/fonts/Baloo2-Bold.ttf"
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

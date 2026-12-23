@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ban-bong-bong-icankid
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: web-bong-bong
+    headers:
+      - path: /ngan-hang-tu.json
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /game.html
+        name: Cache-Control
+        value: no-cache

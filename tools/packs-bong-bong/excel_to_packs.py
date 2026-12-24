@@ -2,6 +2,8 @@
 Cách dùng:
   python excel_to_packs.py <file.xlsx> <file_ra.json>
 """
+import base64
+import io
 import json
 import re
 import sys
@@ -11,9 +13,38 @@ from pathlib import Path
 MIN_ITEMS = 6
 STOP = {"a", "an", "the"}
 COLS = ["Khối", "Unit", "Bài", "Tên bài (Anh)", "Tên bài (Việt)", "Từ/cụm từ", "Nghĩa tiếng Việt"]
+IMAGE_COL = "Hình ảnh"
 SPELL_COL = "Từ để ghép chữ"
 ROUNDS_COL = "Vòng chơi"
 DISTRACT_COL = "Đáp án nhiễu"
+
+
+def resolve_image(val, xlsx_dir: Path, default_id: str) -> str:
+    s = cell(val)
+    if not s:
+        return default_id
+    if s.startswith(("http://", "https://", "data:image/")):
+        return s
+    # Nếu là đường dẫn ảnh cục bộ (tuyệt đối hoặc tương đối cạnh file Excel) -> nén gọn 220x220 PNG & nhúng base64 trực tiếp vào JSON!
+    p = Path(s)
+    if not p.is_absolute():
+        cand = xlsx_dir / p
+        if cand.exists():
+            p = cand
+    if p.exists() and p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
+        try:
+            from PIL import Image
+            im = Image.open(p).convert("RGBA")
+            im.thumbnail((220, 220), Image.Resampling.LANCZOS)
+            buf = io.BytesIO()
+            im.save(buf, format="PNG", optimize=True)
+            b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+            return f"data:image/png;base64,{b64}"
+        except Exception:
+            raw = p.read_bytes()
+            mime = "image/png" if p.suffix.lower() == ".png" else ("image/webp" if p.suffix.lower() == ".webp" else "image/jpeg")
+            return f"data:{mime};base64,{base64.b64encode(raw).decode('ascii')}"
+    return s
 
 
 def slug(text):
@@ -69,8 +100,9 @@ def convert(xlsx, out_target):
         if name not in head:
             return [f'Không thấy cột "{name}" ở hàng tiêu đề.']
         idx[name] = head.index(name)
-    for opt in (SPELL_COL, ROUNDS_COL, DISTRACT_COL):
+    for opt in (IMAGE_COL, SPELL_COL, ROUNDS_COL, DISTRACT_COL):
         idx[opt] = next((i for i, h in enumerate(head) if h.startswith(opt)), None)
+    xlsx_dir = Path(xlsx).resolve().parent
 
     lessons, errors = {}, []
     for n, r in enumerate(rows[1:], start=2):
@@ -96,8 +128,9 @@ def convert(xlsx, out_target):
                 continue
             seen[iid] = n
             sp = cell(r[SPELL_COL]) or auto_spell(text)
+            img_ref = resolve_image(r.get(IMAGE_COL), xlsx_dir, iid)
             item = {
-                "id": iid, "text": text, "vi": vi, "image": iid, "audio": iid,
+                "id": iid, "text": text, "vi": vi, "image": img_ref, "audio": iid,
                 "spell": sp, "rounds": parse_rounds(r[ROUNDS_COL]),
             }
             dists = parse_distractors(r[DISTRACT_COL])

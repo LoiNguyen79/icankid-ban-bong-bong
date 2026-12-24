@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "huong_dan": "File ngân hàng từ ngoài cho giáo viên tự cập nhật. Sửa trực tiếp file này (hoặc sửa Excel rồi chạy cap-nhat-tu-excel.bat) và F5 trình duyệt để game tự nạp từ mới mà không cần build lại.",
+  "version": 2,
+  "huong_dan": "1 FILE DUY NHAT cap nhat ca tu vung (Anh - Viet) va hinh anh! Truong 'image' ho tro: (1) link anh truc tiep https://..., (2) anh nhung data:image/png;base64,..., (3) duong dan anh 'images/ten-anh.png' trong thu muc web-bong-bong/images/, hoac (4) ten anh co san (gift, cake, lantern...). Sua file nay (hoac sua Excel mau-tu-vung-bong-bong.xlsx roi chay CAP-NHAT-TU-VUNG.bat), sau do git push la Render tu dong cap nhat ma KHONG can build lai Godot!",
   "packs": [
     {
       "id": "demo-new-year",

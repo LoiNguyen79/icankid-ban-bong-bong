@@ -8,8 +8,6 @@ var _fox: Control
 
 func _ready() -> void:
 	var res := Router.last_result
-	if res.is_empty():
-		res = {"pack_id": Session.pack_id, "level": Session.level, "score": 0, "correct": 0, "total": Balance.TOTAL_QUESTIONS, "accuracy": 0.0, "stars": 1, "rescued": 4, "weak": []}
 	_build_ui(res)
 	_apply_responsive_layout()
 	Session.layout_changed.connect(func(_p: bool, _s: Vector2) -> void: _apply_responsive_layout())
@@ -30,7 +28,9 @@ func _build_ui(res: Dictionary) -> void:
 
 	_card = PanelContainer.new()
 	_card.custom_minimum_size = Vector2(640, 560)
-	var sb := UiKit.pill_box(Color.WHITE, 28, Color("#E3F2FD"), 3, 6)
+	var paper := UiKit.TET_PAPER if Session.is_tet else Color.WHITE
+	var rim := UiKit.TET_GOLD if Session.is_tet else Color("#E3F2FD")
+	var sb := UiKit.pill_box(paper, 28, rim, 3, 6)
 	sb.content_margin_left = 28
 	sb.content_margin_right = 28
 	sb.content_margin_top = 18
@@ -42,7 +42,7 @@ func _build_ui(res: Dictionary) -> void:
 	body.alignment = BoxContainer.ALIGNMENT_CENTER
 	body.add_theme_constant_override("separation", 14)
 	_card.add_child(body)
-	body.add_child(UiKit.make_accent_bar(UiKit.PINK, 130.0, 6.0))
+	body.add_child(UiKit.make_accent_bar(UiKit.TET_RED if Session.is_tet else UiKit.PINK, 130.0, 6.0))
 
 	var title := UiKit.make_label("HOÀN THÀNH GIẢI CỨU!", 34, UiKit.NAVY, true)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -63,8 +63,10 @@ func _build_ui(res: Dictionary) -> void:
 		star_row.add_child(st)
 	body.add_child(star_row)
 
+	var correct := int(res.get("correct", 0))
+	var total := int(res.get("total", 0))
 	var score_lbl := UiKit.make_label("Điểm số: %d  ·  Đúng: %d/%d  ·  Cứu: %d mascot" % [
-		int(res.get("score", 0)), int(res.get("correct", 0)), int(res.get("total", 28)), int(res.get("rescued", 4))
+		int(res.get("score", 0)), correct, total, int(res.get("rescued", 0))
 	], 21, UiKit.DARK_NAVY, true)
 	score_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	score_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -83,10 +85,11 @@ func _build_ui(res: Dictionary) -> void:
 		if raw is Dictionary:
 			items_map[str((raw as Dictionary).get("id", ""))] = raw
 
-	var weak_lbl := UiKit.make_label("Từ bé cần ôn thêm (bấm loa để nghe lại):" if not weak.is_empty() else "Tuyệt vời! Bé bắn chính xác tất cả các từ!", 19, UiKit.NAVY, true)
-	weak_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	weak_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(weak_lbl)
+	if not weak.is_empty() or (total > 0 and correct == total):
+		var weak_lbl := UiKit.make_label("Từ bé cần ôn thêm (bấm loa để nghe lại):" if not weak.is_empty() else "Tuyệt vời! Bé bắn chính xác tất cả các từ!", 19, UiKit.NAVY, true)
+		weak_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		weak_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		body.add_child(weak_lbl)
 
 	if not weak.is_empty():
 		var flow := HFlowContainer.new()
@@ -106,7 +109,7 @@ func _build_ui(res: Dictionary) -> void:
 	var btn_row := HBoxContainer.new()
 	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	btn_row.add_theme_constant_override("separation", 12)
-	var replay := UiKit.make_button("Chơi lại", UiKit.GREEN, Color.WHITE, 21, 24, 5)
+	var replay := UiKit.make_button("Chơi lại", UiKit.TET_RED if Session.is_tet else UiKit.GREEN, Color.WHITE, 21, 24, 5)
 	replay.pressed.connect(func() -> void: Router.go("run"))
 	var rank := UiKit.make_button("Xếp hạng", UiKit.PINK, Color.WHITE, 21, 24, 5)
 	rank.pressed.connect(func() -> void: Router.go("ranking"))
@@ -116,6 +119,7 @@ func _build_ui(res: Dictionary) -> void:
 	btn_row.add_child(rank)
 	btn_row.add_child(home)
 	body.add_child(btn_row)
+	UiKit.add_tet_frame_flowers(_card)
 
 
 func _apply_responsive_layout() -> void:

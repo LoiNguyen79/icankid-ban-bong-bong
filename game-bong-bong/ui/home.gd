@@ -5,6 +5,7 @@ extends Control
 var _mute_btn: Button
 var _logo_tab: PanelContainer
 var _title_img: TextureRect
+var _tet_greeting: PanelContainer
 var _stack: VBoxContainer
 var _lesson_btn: Button
 var _c_nhim: FloatingMascotCluster
@@ -108,6 +109,14 @@ func _build_ui() -> void:
 		_mute_btn.modulate = Color(1, 1, 1, 0.55) if Session.muted else Color.WHITE)
 	add_child(_mute_btn)
 
+	var switch_theme := UiKit.make_button(
+		"Giao diện thường" if Session.is_tet else "Giao diện Tết",
+		UiKit.CREAM, UiKit.DARK_NAVY, 22, 24, 4)
+	switch_theme.position = Vector2(16, 16)
+	switch_theme.custom_minimum_size = Vector2(188, 56)
+	switch_theme.pressed.connect(_switch_theme)
+	add_child(switch_theme)
+
 	# 4. Logo mới "Bắn Bong Bóng" căn CHÍNH GIỮA TUYỆT ĐỐI theo trục tâm màn hình (anchor 0.5)
 	_title_img = TextureRect.new()
 	_title_img.texture = Assets.theme_texture("title-ban-bong-bong")
@@ -121,6 +130,25 @@ func _build_ui() -> void:
 	_title_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_title_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_title_img)
+
+	if Session.is_tet:
+		_tet_greeting = PanelContainer.new()
+		_tet_greeting.anchor_left = 0.5
+		_tet_greeting.anchor_right = 0.5
+		_tet_greeting.offset_left = -112.0
+		_tet_greeting.offset_right = 112.0
+		_tet_greeting.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var seal := UiKit.pill_box(UiKit.TET_RED_DARK, 18, UiKit.TET_GOLD, 2, 0)
+		seal.content_margin_top = 0
+		seal.content_margin_bottom = 0
+		_tet_greeting.add_theme_stylebox_override("panel", seal)
+		var greeting := UiKit.make_label("Chúc Mừng Năm Mới", 20, UiKit.TET_PAPER)
+		greeting.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		greeting.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_tet_greeting.add_child(greeting)
+		add_child(_tet_greeting)
+		UiKit.add_tet_ornament(_tet_greeting, UiKit.TET_MAI, Vector2(0, 0.5), Vector2(-18, 0), 66)
+		UiKit.add_tet_ornament(_tet_greeting, UiKit.TET_DAO, Vector2(1, 0.5), Vector2(18, 0), 66, true)
 
 	# 5. Đúng 4 nút Soft-3D xếp dọc căn CHÍNH GIỮA TUYỆT ĐỐI theo trục tâm màn hình (anchor 0.5)
 	_stack = VBoxContainer.new()
@@ -136,7 +164,7 @@ func _build_ui() -> void:
 
 	# --- Nút 1: Thẻ hồ sơ bé (Soft-3D Cream pill) ---
 	var prof_wrap := CenterContainer.new()
-	var prof_btn := UiKit.GlossyPillButton.new(UiKit.CREAM, UiKit.CREAM_DARK)
+	var prof_btn := UiKit.GlossyPillButton.new(UiKit.TET_PAPER if Session.is_tet else UiKit.CREAM, UiKit.CREAM_DARK)
 	prof_btn.lip_height = 6.0
 	prof_btn.custom_minimum_size = Vector2(280, 62)
 	prof_btn.pressed.connect(_open_profile_modal)
@@ -168,7 +196,7 @@ func _build_ui() -> void:
 	_stack.add_child(prof_wrap)
 
 	# --- Nút 2: Thẻ chọn bài học (Soft-3D Cream pill + nút mũi tên tròn xanh dương) ---
-	_lesson_btn = UiKit.GlossyPillButton.new(UiKit.CREAM, UiKit.CREAM_DARK)
+	_lesson_btn = UiKit.GlossyPillButton.new(UiKit.TET_PAPER if Session.is_tet else UiKit.CREAM, UiKit.CREAM_DARK)
 	_lesson_btn.lip_height = 6.0
 	_lesson_btn.custom_minimum_size = Vector2(500, 66)
 	_lesson_btn.pressed.connect(_open_lesson_modal)
@@ -190,7 +218,7 @@ func _build_ui() -> void:
 	var arrow_bg := PanelContainer.new()
 	arrow_bg.custom_minimum_size = Vector2(40, 40)
 	arrow_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	arrow_bg.add_theme_stylebox_override("panel", UiKit.pill_box(UiKit.BLUE, 20, Color.TRANSPARENT, 0, 3))
+	arrow_bg.add_theme_stylebox_override("panel", UiKit.pill_box(UiKit.TET_RED if Session.is_tet else UiKit.BLUE, 20, Color.TRANSPARENT, 0, 3))
 	var arrow_lbl := UiKit.make_label("›", 26, Color.WHITE, true)
 	arrow_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	arrow_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -198,11 +226,15 @@ func _build_ui() -> void:
 	l_row.add_child(arrow_bg)
 	l_pad.add_child(l_row)
 	_lesson_btn.add_child(l_pad)
+	UiKit.add_tet_ornament(_lesson_btn, UiKit.TET_DAO, Vector2.ZERO, Vector2(43, 7), 54)
+	UiKit.add_tet_ornament(_lesson_btn, UiKit.TET_MAI, Vector2.RIGHT, Vector2(-43, 7), 54, true)
 	_stack.add_child(_lesson_btn)
 
 	# --- Nút 3: Nút Chơi lớn màu xanh lá Soft-3D chuẩn UI Kit ---
 	var play_wrap := CenterContainer.new()
-	var play_btn := UiKit.GlossyPillButton.new(UiKit.GREEN, UiKit.GREEN_DARK)
+	var play_btn := UiKit.GlossyPillButton.new(
+		UiKit.TET_RED if Session.is_tet else UiKit.GREEN,
+		UiKit.TET_RED_DARK if Session.is_tet else UiKit.GREEN_DARK)
 	play_btn.lip_height = 8.0
 	play_btn.custom_minimum_size = Vector2(360, 82)
 	play_btn.pressed.connect(func() -> void: Router.go("run"))
@@ -215,12 +247,16 @@ func _build_ui() -> void:
 	p_row.add_child(UiKit.make_icon_tex("play", 32))
 	p_row.add_child(UiKit.make_label("Chơi", 38, Color.WHITE, true))
 	play_btn.add_child(p_row)
+	UiKit.add_tet_ornament(play_btn, UiKit.TET_MAI, Vector2(0, 0.5), Vector2(56, -5), 92)
+	UiKit.add_tet_ornament(play_btn, UiKit.TET_LIXI, Vector2(1, 0.5), Vector2(-51, -6), 67)
 	play_wrap.add_child(play_btn)
 	_stack.add_child(play_wrap)
 
 	# --- Nút 4: Nút Xếp hạng màu xanh dương Soft-3D chuẩn UI Kit ---
 	var rank_wrap := CenterContainer.new()
-	var rank_btn := UiKit.GlossyPillButton.new(UiKit.BLUE, UiKit.BLUE_DARK)
+	var rank_btn := UiKit.GlossyPillButton.new(
+		UiKit.TET_GOLD if Session.is_tet else UiKit.BLUE,
+		Color("#D89947") if Session.is_tet else UiKit.BLUE_DARK)
 	rank_btn.lip_height = 7.0
 	rank_btn.custom_minimum_size = Vector2(260, 64)
 	rank_btn.pressed.connect(func() -> void: Router.go("ranking"))
@@ -231,13 +267,24 @@ func _build_ui() -> void:
 	r_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	r_row.add_theme_constant_override("separation", 10)
 	r_row.add_child(UiKit.make_icon_tex("trophy", 28))
-	r_row.add_child(UiKit.make_label("Xếp hạng", 25, Color.WHITE, true))
+	r_row.add_child(UiKit.make_label("Xếp hạng", 25, UiKit.TET_RED_DARK if Session.is_tet else Color.WHITE, true))
 	rank_btn.add_child(r_row)
+	UiKit.add_tet_ornament(rank_btn, UiKit.TET_BANH_CHUNG, Vector2(0, 0.5), Vector2(31, -5), 50)
+	UiKit.add_tet_ornament(rank_btn, UiKit.TET_DAO, Vector2(1, 0.5), Vector2(-32, -4), 50, true)
 	rank_wrap.add_child(rank_btn)
 	_stack.add_child(rank_wrap)
 
 	_build_lesson_modal()
 	_build_profile_modal()
+
+
+func _switch_theme() -> void:
+	Session.is_tet = not Session.is_tet
+	if OS.has_feature("web"):
+		var window := JavaScriptBridge.get_interface("window")
+		var message := "icankid-theme-tet" if Session.is_tet else "icankid-theme-normal"
+		window.parent.postMessage(message, window.location.origin)
+	get_tree().reload_current_scene()
 
 
 func _apply_responsive_layout() -> void:
@@ -281,6 +328,12 @@ func _apply_responsive_layout() -> void:
 		_stack.add_theme_constant_override("separation", 14)
 		_lesson_btn.custom_minimum_size = Vector2(500, 66)
 
+	if _tet_greeting:
+		_tet_greeting.offset_top = _title_img.offset_bottom
+		_tet_greeting.offset_bottom = _tet_greeting.offset_top + 34.0
+		if not portrait:
+			_stack.offset_top = _tet_greeting.offset_bottom + 4.0
+
 	var modal_w := minf(vp.x - 48.0, 540.0)
 	if _lesson_card:
 		_lesson_card.custom_minimum_size = Vector2(modal_w, 460.0)
@@ -301,7 +354,8 @@ func _build_lesson_modal() -> void:
 
 	_lesson_card = PanelContainer.new()
 	_lesson_card.custom_minimum_size = Vector2(540, 460)
-	var sb := UiKit.pill_box(Color.WHITE, 28, Color("#E3F2FD"), 3, 6)
+	var sb := UiKit.pill_box(UiKit.TET_PAPER if Session.is_tet else Color.WHITE,
+		28, UiKit.TET_GOLD if Session.is_tet else Color("#E3F2FD"), 3, 6)
 	sb.content_margin_left = 24
 	sb.content_margin_right = 24
 	sb.content_margin_top = 18
@@ -330,6 +384,7 @@ func _build_lesson_modal() -> void:
 	close_btn.custom_minimum_size = Vector2(0, 48)
 	close_btn.pressed.connect(func() -> void: _lesson_modal.visible = false)
 	body.add_child(close_btn)
+	UiKit.add_tet_frame_flowers(_lesson_card)
 
 
 func _build_profile_modal() -> void:
@@ -345,7 +400,8 @@ func _build_profile_modal() -> void:
 
 	_profile_card = PanelContainer.new()
 	_profile_card.custom_minimum_size = Vector2(520, 460)
-	var sb := UiKit.pill_box(Color.WHITE, 28, Color("#E3F2FD"), 3, 6)
+	var sb := UiKit.pill_box(UiKit.TET_PAPER if Session.is_tet else Color.WHITE,
+		28, UiKit.TET_GOLD if Session.is_tet else Color("#E3F2FD"), 3, 6)
 	sb.content_margin_left = 24
 	sb.content_margin_right = 24
 	sb.content_margin_top = 18
@@ -356,7 +412,7 @@ func _build_profile_modal() -> void:
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 12)
 	_profile_card.add_child(body)
-	body.add_child(UiKit.make_accent_bar(UiKit.BLUE, 110.0, 6.0))
+	body.add_child(UiKit.make_accent_bar(UiKit.TET_RED if Session.is_tet else UiKit.BLUE, 110.0, 6.0))
 
 	var title := UiKit.make_label("Hồ sơ & Mức độ", 28, UiKit.NAVY, true)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -416,6 +472,7 @@ func _build_profile_modal() -> void:
 	act_row.add_child(save_b)
 	act_row.add_child(close_b)
 	body.add_child(act_row)
+	UiKit.add_tet_frame_flowers(_profile_card)
 
 
 func _open_lesson_modal() -> void:

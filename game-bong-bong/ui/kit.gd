@@ -19,6 +19,14 @@ const CREAM := Color("#FFF7E4")
 const CREAM_DARK := Color("#DFC8A0")
 const WHITE := Color("#FFFFFF")
 const SOFT_BLUE := Color("#EAF6FF")
+const TET_RED := Color("#C52B48")
+const TET_RED_DARK := Color("#931D3B")
+const TET_PAPER := Color("#FFFAEE")
+const TET_GOLD := Color("#FFD07B")
+const TET_MAI := preload("res://ui/icons/tet-mai.svg")
+const TET_DAO := preload("res://ui/icons/tet-dao.svg")
+const TET_LIXI := preload("res://ui/icons/tet-lixi.svg")
+const TET_BANH_CHUNG := preload("res://ui/icons/tet-banh-chung.svg")
 
 
 static func font_bold() -> Font:
@@ -206,6 +214,27 @@ static func make_icon_tex(icon_name: String, size_px := 28) -> TextureRect:
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return tr
+
+
+## Tọa độ theo khung, tránh ảnh hưởng tới khoảng trống của chữ và vùng bấm.
+static func add_tet_ornament(host: Control, art: Texture2D, anchor: Vector2, offset: Vector2,
+		width: float, flip := false) -> void:
+	if not Session.is_tet:
+		return
+	var ornament := Sprite2D.new()
+	ornament.texture = art
+	ornament.scale = Vector2.ONE * (width / art.get_width())
+	ornament.flip_h = flip
+	host.add_child(ornament)
+	var update_position := func() -> void:
+		ornament.position = host.size * anchor + offset
+	update_position.call()
+	host.resized.connect(update_position)
+
+
+static func add_tet_frame_flowers(host: Control) -> void:
+	add_tet_ornament(host, TET_MAI, Vector2.ZERO, Vector2(34, 10), 86)
+	add_tet_ornament(host, TET_DAO, Vector2.RIGHT, Vector2(-34, 10), 86, true)
 
 
 static func make_circle_button(label_txt: String, bg: Color = AMBER, text_col: Color = DARK_NAVY, size_px := 54) -> Button:

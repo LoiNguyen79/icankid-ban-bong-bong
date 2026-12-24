@@ -36,6 +36,7 @@ func _ready() -> void:
 		_font_extra = ThemeDB.fallback_font
 
 	_sky = SkyBg.new()
+	_sky.gameplay = true
 	add_child(_sky)
 
 	_mascot = TetheredMascot.new()
@@ -66,9 +67,11 @@ func _ready() -> void:
 
 	var weak: Dictionary = SaveStore.profile(Session.profile_id).get("weak", {})
 	_director = RoundDirector.new().setup(_pack, Session.level, weak)
+	Assets.preload_pack_images(_pack)
+	Assets.word_texture_ready.connect(_on_word_texture_ready)
 
 	Assets.play_music()
-	Events.run_started.emit(Session.pack_id, Session.level)
+	Events.run_started.emit(Session.pack_id, Session.level, _director.question_count(), _director.round_count())
 
 	if Session.skip_learn:
 		_start_round(0)
@@ -450,6 +453,28 @@ func _on_result_ready(result: Dictionary) -> void:
 func _on_replay_audio() -> void:
 	if _phase == Phase.PLAYING and _current_q:
 		Assets.speak(_current_q.item)
+
+
+func _on_word_texture_ready(_img_key: String) -> void:
+	# Nếu ảnh ngoài tải xong sau khi bong bóng/thẻ gợi ý đã vẽ, cập nhật trực tiếp ngay lập tức
+	if _phase == Phase.PLAYING and _current_q:
+		if _hud and _hud.has_method("set_question"):
+			_hud.set_question(_current_q, _current_step, _question_in_round + 1, _round_total_questions)
+		for b in _bubbles:
+			if not b.popped and b.content_mode == BubbleItem.ContentMode.IMAGE:
+				var it := _director.item_by_id(b.choice_value)
+				var tex := Assets.word_texture(it)
+				if tex:
+					b.picture = tex
+					b.queue_redraw()
+	elif _phase == Phase.LEARN:
+		for lb in _learn_bubbles:
+			if not lb.popped:
+				var it := _director.item_by_id(lb.choice_value)
+				var tex := Assets.word_texture(it)
+				if tex:
+					lb.picture = tex
+					lb.queue_redraw()
 
 
 func _mascot_chirp(who: String) -> void:

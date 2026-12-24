@@ -8,6 +8,7 @@ var profile_id := ""
 var pack_id := "demo-new-year"
 var level := 1
 var theme_id := "vuon-may"
+var is_tet := false
 var muted := false
 var skip_learn := false
 var custom_packs: Dictionary = {}  # id -> pack Dictionary nạp từ file ngoài ngan-hang-tu.json
@@ -18,6 +19,11 @@ var _portrait := false
 
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		var location := JavaScriptBridge.get_interface("location")
+		is_tet = str(location.search).trim_prefix("?").split("&").has("theme=tet")
+	else:
+		is_tet = OS.get_cmdline_user_args().has("--theme=tet")
 	get_tree().root.size_changed.connect(_on_window_resized)
 	_on_window_resized()
 	load_external_word_bank()
@@ -48,8 +54,10 @@ func load_external_word_bank() -> void:
 		_http = HTTPRequest.new()
 		add_child(_http)
 		_http.request_completed.connect(_on_web_bank_loaded)
-		var url := "ngan-hang-tu.json?t=%d" % Time.get_unix_time_from_system()
-		var err := _http.request(url)
+		var document := JavaScriptBridge.get_interface("document")
+		var file := "ngan-hang-tu.json?t=%d" % Time.get_unix_time_from_system()
+		var bank_url: JavaScriptObject = JavaScriptBridge.create_object("URL", file, document.baseURI)
+		var err := _http.request(str(bank_url.href))
 		if err != OK:
 			_http.queue_free()
 	else:
@@ -77,6 +85,9 @@ func _apply_external_bundle_text(json_text: String) -> void:
 	if count > 0:
 		if not custom_pack_order.is_empty() and not custom_packs.has(pack_id):
 			pack_id = custom_pack_order[0]
+		for pid: String in custom_pack_order:
+			if custom_packs.has(pid):
+				Assets.preload_pack_images(custom_packs[pid] as Dictionary)
 		external_packs_loaded.emit()
 
 

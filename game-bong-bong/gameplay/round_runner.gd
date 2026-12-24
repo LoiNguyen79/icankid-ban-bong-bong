@@ -36,6 +36,7 @@ func _ready() -> void:
 		_font_extra = ThemeDB.fallback_font
 
 	_sky = SkyBg.new()
+	_sky.gameplay = true
 	add_child(_sky)
 
 	_mascot = TetheredMascot.new()

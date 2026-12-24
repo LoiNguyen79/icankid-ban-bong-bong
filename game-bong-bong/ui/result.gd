@@ -28,7 +28,9 @@ func _build_ui(res: Dictionary) -> void:
 
 	_card = PanelContainer.new()
 	_card.custom_minimum_size = Vector2(640, 560)
-	var sb := UiKit.pill_box(Color.WHITE, 28, Color("#E3F2FD"), 3, 6)
+	var paper := UiKit.TET_PAPER if Session.is_tet else Color.WHITE
+	var rim := UiKit.TET_GOLD if Session.is_tet else Color("#E3F2FD")
+	var sb := UiKit.pill_box(paper, 28, rim, 3, 6)
 	sb.content_margin_left = 28
 	sb.content_margin_right = 28
 	sb.content_margin_top = 18
@@ -40,7 +42,7 @@ func _build_ui(res: Dictionary) -> void:
 	body.alignment = BoxContainer.ALIGNMENT_CENTER
 	body.add_theme_constant_override("separation", 14)
 	_card.add_child(body)
-	body.add_child(UiKit.make_accent_bar(UiKit.PINK, 130.0, 6.0))
+	body.add_child(UiKit.make_accent_bar(UiKit.TET_RED if Session.is_tet else UiKit.PINK, 130.0, 6.0))
 
 	var title := UiKit.make_label("HOÀN THÀNH GIẢI CỨU!", 34, UiKit.NAVY, true)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -107,7 +109,7 @@ func _build_ui(res: Dictionary) -> void:
 	var btn_row := HBoxContainer.new()
 	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	btn_row.add_theme_constant_override("separation", 12)
-	var replay := UiKit.make_button("Chơi lại", UiKit.GREEN, Color.WHITE, 21, 24, 5)
+	var replay := UiKit.make_button("Chơi lại", UiKit.TET_RED if Session.is_tet else UiKit.GREEN, Color.WHITE, 21, 24, 5)
 	replay.pressed.connect(func() -> void: Router.go("run"))
 	var rank := UiKit.make_button("Xếp hạng", UiKit.PINK, Color.WHITE, 21, 24, 5)
 	rank.pressed.connect(func() -> void: Router.go("ranking"))
@@ -117,6 +119,7 @@ func _build_ui(res: Dictionary) -> void:
 	btn_row.add_child(rank)
 	btn_row.add_child(home)
 	body.add_child(btn_row)
+	UiKit.add_tet_frame_flowers(_card)
 
 
 func _apply_responsive_layout() -> void:

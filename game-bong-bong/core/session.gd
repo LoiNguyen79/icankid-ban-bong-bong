@@ -8,6 +8,7 @@ var profile_id := ""
 var pack_id := "demo-new-year"
 var level := 1
 var theme_id := "vuon-may"
+var is_tet := false
 var muted := false
 var skip_learn := false
 var custom_packs: Dictionary = {}  # id -> pack Dictionary nạp từ file ngoài ngan-hang-tu.json
@@ -18,6 +19,11 @@ var _portrait := false
 
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		var location := JavaScriptBridge.get_interface("location")
+		is_tet = str(location.search).trim_prefix("?").split("&").has("theme=tet")
+	else:
+		is_tet = OS.get_cmdline_user_args().has("--theme=tet")
 	get_tree().root.size_changed.connect(_on_window_resized)
 	_on_window_resized()
 	load_external_word_bank()

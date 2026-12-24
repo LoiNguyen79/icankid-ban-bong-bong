@@ -53,6 +53,8 @@ func _ready() -> void:
 
 
 func _build_ui() -> void:
+	var card_color := UiKit.TET_PAPER if Session.is_tet else Color.WHITE
+	var card_edge := UiKit.TET_GOLD if Session.is_tet else Color("#E3F2FD")
 	# 1. Cụm góc trên trái: Nút về sảnh + 2 Counter chuẩn UI Kit (icon tròn nổi bên trái)
 	_top_left = HBoxContainer.new()
 	_top_left.position = Vector2(18, 16)
@@ -77,7 +79,7 @@ func _build_ui() -> void:
 	_q_card = PanelContainer.new()
 	_q_card.position = Vector2(326, 10)
 	_q_card.custom_minimum_size = Vector2(628, 92)
-	var q_sb := UiKit.pill_box(Color.WHITE, 26, Color("#E3F2FD"), 3, 6)
+	var q_sb := UiKit.pill_box(card_color, 26, card_edge, 3, 6)
 	q_sb.content_margin_left = 20
 	q_sb.content_margin_right = 20
 	q_sb.content_margin_top = 8
@@ -103,6 +105,8 @@ func _build_ui() -> void:
 	_prompt_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_prompt_row.add_theme_constant_override("separation", 14)
 	q_v.add_child(_prompt_row)
+	UiKit.add_tet_ornament(_q_card, UiKit.TET_MAI, Vector2.ZERO, Vector2(36, 10), 64)
+	UiKit.add_tet_ornament(_q_card, UiKit.TET_DAO, Vector2.RIGHT, Vector2(-36, 10), 64, true)
 
 	# 3. Cụm góc trên phải: Nhãn Vòng + Nút Loa + Nút Tạm dừng Soft-3D chuẩn UI Kit (căn sát mép phải tuyệt đối)
 	_top_right = HBoxContainer.new()
@@ -181,7 +185,7 @@ func _build_ui() -> void:
 	# 4b. Góc dưới trái: Thẻ mô tả từ & tranh minh họa (gọn đẹp cạnh súng FPS giữa)
 	_hint_card = PanelContainer.new()
 	_hint_card.custom_minimum_size = Vector2(188, 156)
-	var hsb := UiKit.pill_box(Color.WHITE, 24, Color("#E3F2FD"), 3, 6)
+	var hsb := UiKit.pill_box(card_color, 24, card_edge, 3, 6)
 	hsb.content_margin_left = 12
 	hsb.content_margin_right = 12
 	hsb.content_margin_top = 10
@@ -194,6 +198,7 @@ func _build_ui() -> void:
 	_hint_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	_hint_box.add_theme_constant_override("separation", 6)
 	_hint_card.add_child(_hint_box)
+	UiKit.add_tet_ornament(_hint_card, UiKit.TET_BANH_CHUNG, Vector2.RIGHT, Vector2(-15, 6), 36)
 
 	# 4c. Góc dưới phải: Nút loa nghe lại to rõ Soft-3D (thuận tay ngón cái & chuột)
 	_replay_wrap = VBoxContainer.new()
@@ -219,7 +224,7 @@ func _build_ui() -> void:
 	_banner = PanelContainer.new()
 	_banner.custom_minimum_size = Vector2(560, 140)
 	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_banner.add_theme_stylebox_override("panel", UiKit.pill_box(Color.WHITE, 28, UiKit.GOLD, 5, 5))
+	_banner.add_theme_stylebox_override("panel", UiKit.pill_box(card_color, 28, UiKit.GOLD, 5, 5))
 	_banner_center.add_child(_banner)
 
 	var bv := VBoxContainer.new()
@@ -233,6 +238,7 @@ func _build_ui() -> void:
 	bv.add_child(_banner_title)
 	bv.add_child(_banner_sub)
 	_banner.add_child(bv)
+	UiKit.add_tet_frame_flowers(_banner)
 
 	# 6. Màn tạm dừng (căn CHÍNH GIỮA TUYỆT ĐỐI cho cả Desktop lẫn Mobile)
 	_pause_overlay = ColorRect.new()
@@ -248,7 +254,7 @@ func _build_ui() -> void:
 
 	_pause_card = PanelContainer.new()
 	_pause_card.custom_minimum_size = Vector2(400, 316)
-	var p_sb := UiKit.pill_box(Color.WHITE, 28, Color("#E3F2FD"), 3, 6)
+	var p_sb := UiKit.pill_box(card_color, 28, card_edge, 3, 6)
 	p_sb.content_margin_left = 28
 	p_sb.content_margin_right = 28
 	p_sb.content_margin_top = 18
@@ -260,7 +266,7 @@ func _build_ui() -> void:
 	pv.alignment = BoxContainer.ALIGNMENT_CENTER
 	pv.add_theme_constant_override("separation", 14)
 	_pause_card.add_child(pv)
-	pv.add_child(UiKit.make_accent_bar(UiKit.BLUE, 100.0, 6.0))
+	pv.add_child(UiKit.make_accent_bar(UiKit.TET_RED if Session.is_tet else UiKit.BLUE, 100.0, 6.0))
 	var p_title := UiKit.make_label("Tạm dừng", 34, UiKit.NAVY, true)
 	p_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pv.add_child(p_title)
@@ -280,6 +286,7 @@ func _build_ui() -> void:
 	pv.add_child(cont_btn)
 	pv.add_child(restart_btn)
 	pv.add_child(exit_btn)
+	UiKit.add_tet_frame_flowers(_pause_card)
 
 
 func _apply_responsive_layout() -> void:

@@ -218,7 +218,7 @@ func _ready() -> void:
 	# Lớp phủ xanh đậm trong suốt giống .phu (#00346bb0)
 	var dim := ColorRect.new()
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0.0, 0.20, 0.42, 0.68)
+	dim.color = Color(0.41, 0.10, 0.16, 0.42) if Session.is_tet else Color(0.0, 0.20, 0.42, 0.68)
 	add_child(dim)
 
 	_rows = Leaderboard.top(Session.pack_id, Session.level, 10)
@@ -236,9 +236,9 @@ func _build_modal() -> void:
 	_card = PanelContainer.new()
 	_card.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = COL_NAVY_BG
+	sb.bg_color = UiKit.TET_RED_DARK if Session.is_tet else COL_NAVY_BG
 	sb.set_corner_radius_all(32)
-	sb.border_color = Color.WHITE
+	sb.border_color = UiKit.TET_GOLD if Session.is_tet else Color.WHITE
 	sb.set_border_width_all(5)
 	sb.shadow_color = Color(0, 0.14, 0.30, 0.42)
 	sb.shadow_size = 24
@@ -264,6 +264,8 @@ func _build_modal() -> void:
 	_stage_host = PodiumStage.new()
 	(_stage_host as PodiumStage).setup(_rows)
 	_layout_root.add_child(_stage_host)
+	UiKit.add_tet_ornament(_stage_host, UiKit.TET_MAI, Vector2.ZERO, Vector2(49, 30), 94)
+	UiKit.add_tet_ornament(_stage_host, UiKit.TET_DAO, Vector2.RIGHT, Vector2(-49, 30), 94, true)
 
 	# 2. Đường viền vàng #FDB515 ngăn cách sân khấu & danh sách
 	_divider = ColorRect.new()

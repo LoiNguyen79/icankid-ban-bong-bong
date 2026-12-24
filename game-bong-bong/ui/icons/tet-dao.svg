@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="84" viewBox="0 0 144 84">
+  <defs>
+    <g id="flower">
+      <path d="M1-4C-10-19 9-24 7-8C24-16 27 3 11 4C23 16 8 23 3 11C-4 26-20 17-10 7C-27 9-26-9-10-8C-6-8-3-6 1-4Z" fill="#ff8aa8" stroke="#ad3b68" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-7-14Q-3-18 1-16M13-8Q19-11 20-5M11 11Q14 16 9 17M-13 12Q-14 16-9 17M-18-3Q-16-6-12-6" fill="none" stroke="#ffc9cc" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="0" cy="1" r="5" fill="#cc4f72"/>
+      <path d="M-1 1-5-4M1 0 3-5M1 1 6 3M-1 3-6 6" stroke="#ffe5a3" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <path d="M7 75Q35 72 61 48Q85 26 123 17M61 48Q51 34 53 19M78 35Q89 42 109 43M30 68Q32 54 26 43" fill="none" stroke="#672c37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 73Q35 70 61 46Q83 27 115 18" fill="none" stroke="#ad6558" stroke-width="2" stroke-linecap="round"/>
+  <path d="M41 60Q37 46 43 41Q51 49 41 60M90 28Q94 14 105 11Q105 23 90 28M92 42Q105 33 115 40Q108 49 92 42M21 70Q18 59 24 53Q29 63 21 70" fill="#6b9b57" stroke="#446548" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M42 57 43 45M93 27 102 16M98 42 111 41" stroke="#a6bd74" stroke-width="1.4" stroke-linecap="round"/>
+  <use href="#flower" transform="translate(30 42) rotate(-15) scale(.68)"/>
+  <use href="#flower" transform="translate(55 20) rotate(-8) scale(.76)"/>
+  <use href="#flower" transform="translate(118 19) rotate(17) scale(.78)"/>
+  <use href="#flower" transform="translate(79 37) rotate(-8) scale(.97)"/>
+  <path d="M110 46Q115 35 123 41Q129 47 118 51Q114 52 110 46Z" fill="#e9668c" stroke="#9c3f67" stroke-width="1.6"/>
+  <path d="M110 46 115 48 119 47" stroke="#557552" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+</svg>

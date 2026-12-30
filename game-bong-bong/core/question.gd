@@ -10,6 +10,19 @@ var item: Dictionary = {}
 var steps: Array[Dictionary] = []
 var tokens: Array[String] = []
 var blanks: Array[int] = []
+## Câu soạn sẵn (gói có "questions"): lời đọc đề và lời mẫu riêng, lựa chọn là mã hình hoặc chữ nguyên văn.
+var fixed := false
+var prompt: Dictionary = {}
+var model: Dictionary = {}
+var picture := ""
+
+
+func spoken_prompt() -> Dictionary:
+	return prompt if fixed else item
+
+
+func picture_item() -> Dictionary:
+	return {"image": picture} if fixed else item
 
 
 func answer(step: int) -> String:

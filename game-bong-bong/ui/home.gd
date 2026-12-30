@@ -32,6 +32,7 @@ var _mascot_choice := "fox"
 
 
 func _ready() -> void:
+	get_viewport().snap_2d_transforms_to_pixel = true  # chữ bám lưới điểm ảnh cho nét
 	Session.select_default_profile()
 	Session.external_packs_loaded.connect(_refresh_all)
 	Session.layout_changed.connect(func(_p: bool, _s: Vector2) -> void: _apply_responsive_layout())
@@ -484,11 +485,11 @@ func _open_lesson_modal() -> void:
 			continue
 		var d := pk as Dictionary
 		var pid := str(d.get("id", ""))
-		var txt := "Lớp %d · Unit %d · %s" % [int(d.get("grade", 1)), int(d.get("unit", 1)), str(d.get("title_vi", d.get("title", pid)))]
+		var txt := PackLoader.display_name(d)
 		var is_cur := pid == Session.pack_id
 		var btn := UiKit.make_button(txt, UiKit.GREEN if is_cur else UiKit.CREAM, Color.WHITE if is_cur else UiKit.DARK_NAVY, 20, 22, 5)
 		btn.pressed.connect(func() -> void:
-			Session.pack_id = pid
+			Session.choose_pack(d)
 			_lesson_modal.visible = false
 			_refresh_all())
 		_lesson_list.add_child(btn)
@@ -512,11 +513,7 @@ func _refresh_all() -> void:
 		Session.pack_id = str(current_pack.get("id", "demo-new-year"))
 
 	if not current_pack.is_empty():
-		_lesson_lbl.text = "Lớp %d · Unit %d · %s" % [
-			int(current_pack.get("grade", 1)),
-			int(current_pack.get("unit", 1)),
-			str(current_pack.get("title_vi", current_pack.get("title", "Năm mới"))),
-		]
+		_lesson_lbl.text = PackLoader.display_name(current_pack)
 
 	var p := SaveStore.profile(Session.profile_id)
 	_nick_lbl.text = str(p.get("nick", "Bin"))

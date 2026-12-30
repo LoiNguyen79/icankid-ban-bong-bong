@@ -4,6 +4,7 @@ extends Node2D
 
 const W := 1280.0
 const H := 720.0
+const ART_SCALE := 0.5  # các lớp nền lưu gấp đôi kích thước vẽ để nét trên màn hình lớn
 const TetCornerArt := preload("res://gameplay/tet_corner_art.gd")
 const TetPetals := preload("res://gameplay/tet_petals.gd")
 
@@ -154,8 +155,8 @@ func _draw() -> void:
 		var ctex: Texture2D = cfg[0]
 		if ctex:
 			var sc: float = float(cfg[3]) * (0.85 if portrait else 1.0)
-			var cw := ctex.get_width() * sc
-			var ch := ctex.get_height() * sc
+			var cw := ctex.get_width() * ART_SCALE * sc
+			var ch := ctex.get_height() * ART_SCALE * sc
 			var cx := fmod(vw * float(cfg[1]) + _t * float(cfg[4]), vw + cw + 100.0) - cw - 30.0
 			var cy := vh * float(cfg[2]) + sin(_t * 0.65 + i * 1.7) * 5.0
 			draw_texture_rect(ctex, Rect2(cx, cy, cw, ch), false, Color(cloud_tint, float(cfg[5])))
@@ -167,10 +168,10 @@ func _draw() -> void:
 
 	if _puff_left:
 		var lx := -8.0 + sin(_t * 0.45) * 12.0
-		draw_texture_rect(_puff_left, Rect2(lx, vh * 0.38 + cos(_t * 0.6) * 5.0, _puff_left.get_width(), _puff_left.get_height()), false, cloud_tint)
+		draw_texture_rect(_puff_left, Rect2(lx, vh * 0.38 + cos(_t * 0.6) * 5.0, _puff_left.get_width() * ART_SCALE, _puff_left.get_height() * ART_SCALE), false, cloud_tint)
 	if _puff_right:
-		var rx := vw - _puff_right.get_width() + 8.0 - sin(_t * 0.42) * 12.0
-		draw_texture_rect(_puff_right, Rect2(rx, vh * 0.33 + sin(_t * 0.55) * 5.0, _puff_right.get_width(), _puff_right.get_height()), false, cloud_tint)
+		var rx := vw - _puff_right.get_width() * ART_SCALE + 8.0 - sin(_t * 0.42) * 12.0
+		draw_texture_rect(_puff_right, Rect2(rx, vh * 0.33 + sin(_t * 0.55) * 5.0, _puff_right.get_width() * ART_SCALE, _puff_right.get_height() * ART_SCALE), false, cloud_tint)
 
 	# Layer 2: Dải mây xa trôi chậm sang trái
 	var back_tint := Color(0, 1, 0.60) if _spring_sky else tint
@@ -179,13 +180,13 @@ func _draw() -> void:
 	# Layer 3: Đảo Lâu Đài (trái) & Đảo Vòng Quay + Cầu Trượt (phải)
 	var isl_s := 0.72 if portrait else 0.92
 	if _castle_tex:
-		var cw := _castle_tex.get_width() * isl_s
-		var ch := _castle_tex.get_height() * isl_s
+		var cw := _castle_tex.get_width() * ART_SCALE * isl_s
+		var ch := _castle_tex.get_height() * ART_SCALE * isl_s
 		var cy := vh - ch - (36.0 if portrait else 26.0) + sin(_t * 0.85) * 4.5
 		draw_texture_rect(_castle_tex, Rect2(0.0, cy, cw, ch), false, tint)
 	if _ferris_tex:
-		var fw := _ferris_tex.get_width() * isl_s
-		var fh := _ferris_tex.get_height() * isl_s
+		var fw := _ferris_tex.get_width() * ART_SCALE * isl_s
+		var fh := _ferris_tex.get_height() * ART_SCALE * isl_s
 		var fy := vh - fh - (36.0 if portrait else 26.0) + sin(_t * 0.85 + 1.4) * 4.5
 		draw_texture_rect(_ferris_tex, Rect2(vw - fw, fy, fw, fh), false, tint)
 
@@ -213,8 +214,8 @@ func _draw() -> void:
 func _draw_scrolling_strip(tex: Texture2D, y_pos: float, offset_x: float, vw: float, tint: Color) -> void:
 	if tex == null:
 		return
-	var tw := float(tex.get_width())
-	var th := float(tex.get_height())
+	var tw := tex.get_width() * ART_SCALE
+	var th := tex.get_height() * ART_SCALE
 	var ox := fposmod(offset_x, tw)
 	var start_x := ox - tw
 	while start_x < vw:

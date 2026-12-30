@@ -10,6 +10,7 @@ func _ready() -> void:
 	_test_director()
 	_test_progress()
 	_test_school_progress()
+	_test_v5()
 	if _fails.is_empty():
 		print("PASS: Tat ca kiem tra Bong Bong Giai Cuu deu dat!")
 		get_tree().quit(0)
@@ -38,7 +39,9 @@ func _test_balance() -> void:
 
 func _test_packs() -> void:
 	var list := PackLoader.list_packs()
-	_check(list.size() >= 2, "Phai co it nhat 2 goi tu mau")
+	_check(list.size() == 4, "Danh sach chi hien 4 bai Hello 2027, dang co %d" % list.size())
+	for info: Dictionary in list:
+		_check(str(info["id"]).begins_with("hello-2027-"), "Bai an van hien: %s" % info["id"])
 	var p := PackLoader.load_pack("demo-new-year")
 	_check(not p.is_empty(), "Khong nap duoc demo-new-year")
 	_check(PackLoader.validate(p).is_empty(), "demo-new-year phai hop le")
@@ -133,3 +136,68 @@ func _test_school_progress() -> void:
 	badges = got_result.get("new_badges", [])
 	_check(not badges.has("perfect"), "Luot chua hoan thanh khong duoc huy hieu hoan hao")
 	Events.result_ready.disconnect(capture_result)
+
+
+## Bốn lượt Hello 2027 soạn sẵn: đủ câu, đủ hình, đủ tiếng, xáo bóng vẫn đúng đáp án gốc.
+func _test_v5() -> void:
+	var total := 0
+	var spell_steps := 0
+	for lvl in [1, 2]:
+		for turn in [1, 2]:
+			var pid := "hello-2027-l%d-%d" % [lvl, turn]
+			var pack := PackLoader.load_pack(pid)
+			_check(not pack.is_empty(), "Khong nap duoc %s" % pid)
+			if pack.is_empty():
+				continue
+			_check((pack["items"] as Array).size() == (12 if lvl == 1 else 16), "%s sai so tu lam quen" % pid)
+			for it: Dictionary in pack["items"]:
+				_check_media(pid, str(it["image"]), str(it["audio"]))
+			var raw := {}
+			for q: Dictionary in pack["questions"]:
+				raw["%s|%s|%s" % [q["round"], q["image"], q["steps"]]] = q
+			for random_seed in [1, 2, 3]:
+				var dir := RoundDirector.new().setup(pack, lvl, {}, random_seed)
+				_check(dir.question_count() == 28, "%s phai co 28 cau" % pid)
+				var used := {}
+				for r in dir.round_count():
+					for _i in int(dir.round_config(r)["count"]):
+						var q := dir.next_question(r)
+						var src := {}
+						for s: Dictionary in pack["questions"]:
+							if s["prompt"] == q.prompt and s["image"] == q.picture and s["round"] == r + 1 \
+									and Question.Kind[s["kind"]] == q.kind and not used.has(s["id"]):
+								src = s
+								break
+						_check(not src.is_empty(), "%s vong %d co cau khong thuoc bo V5" % [pid, r + 1])
+						if src.is_empty():
+							continue
+						used[src["id"]] = true
+						for i in q.steps.size():
+							var want: Dictionary = src["steps"][i]
+							_check(q.answer(i) == str(want["choices"][int(want["answer"])]), "%s sai dap an sau khi xao" % src["id"])
+							var a: Array = (q.steps[i]["choices"] as Array).duplicate()
+							var b: Array = (want["choices"] as Array).duplicate()
+							a.sort()
+							b.sort()
+							_check(a == b and a.size() == Balance.bubble_count(lvl), "%s sai bo lua chon" % src["id"])
+							if q.is_building():
+								_check(q.tokens[q.blanks[i]] == q.answer(i), "%s chu khong khop o trong" % src["id"])
+							elif q.kind == Question.Kind.LISTEN_IMAGE:
+								_check(q.answer(i) == q.picture, "%s hinh dich lech" % src["id"])
+								for img: String in a:
+									_check_media(pid, img, str(q.prompt["audio"]))
+						_check_media(pid, q.picture, str(q.model["audio"]))
+						_check(str(q.item.get("id", "")) != "", "%s thieu muc tu" % src["id"])
+						if random_seed == 1:
+							total += 1
+							spell_steps += q.steps.size() if q.is_building() else 0
+				_check(used.size() == 28, "%s phai dung moi cau dung mot lan" % pid)
+	_check(total == 112, "V5 phai co 112 cau, dang la %d" % total)
+	_check(spell_steps == 72, "V5 phai co 72 buoc ghep, dang la %d" % spell_steps)
+	_check(PackLoader.id_for_level("hello-2027-l1-2", 2) == "hello-2027-l2-2", "Doi level phai giu luot")
+	_check(PackLoader.id_for_level("demo-new-year", 2) == "demo-new-year", "Bai cu khong doi khi doi level")
+
+
+func _check_media(pid: String, image: String, audio: String) -> void:
+	_check(Assets.word_texture({"image": image}) != null, "%s thieu hinh %s" % [pid, image])
+	_check(ResourceLoader.exists("res://audio/words/%s.mp3" % audio), "%s thieu tieng %s" % [pid, audio])

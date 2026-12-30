@@ -4,6 +4,7 @@
   "packs": [
     {
       "id": "demo-new-year",
+      "hidden": true,
       "grade": 1,
       "unit": 1,
       "lesson": 1,
@@ -30,6 +31,7 @@
     },
     {
       "id": "demo-school-fun",
+      "hidden": true,
       "grade": 2,
       "unit": 2,
       "lesson": 1,

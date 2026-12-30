@@ -81,7 +81,7 @@ func _process(delta: float) -> void:
 	_update_pos(delta)
 	if _owl_t >= 0.0:
 		_owl_t += delta
-		var u := _owl_t / 1.5
+		var u := _owl_t / 2.2
 		if u >= 1.0:
 			_owl_t = -1.0
 			if _owl:
@@ -137,4 +137,4 @@ func _draw() -> void:
 		var p1 := Vector2(-30, 14).rotated(rot)
 		var p2 := Vector2(30, 14).rotated(rot)
 		draw_line(p1, p2, Color("#00A7C4"), 8.0, true)
-		draw_circle(belt_local, 6.5, Color("#FBB315"))
+		draw_circle(belt_local, 6.5, Color("#FBB315"), true, -1.0, true)

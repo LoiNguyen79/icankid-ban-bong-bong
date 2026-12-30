@@ -192,10 +192,10 @@ class PinkCloseButton extends Button:
 		var down := 3.0 if is_pressed() else 0.0
 		var c := Vector2(size.x * 0.5, size.y * 0.5 + down)
 		var rad := minf(size.x, size.y) * 0.5 - 2.0
-		draw_circle(Vector2(size.x * 0.5, size.y * 0.5 + 4.0), rad, Color(0, 0.34, 0.65, 0.28))
-		draw_circle(c, rad, Color.WHITE)
+		draw_circle(Vector2(size.x * 0.5, size.y * 0.5 + 4.0), rad, Color(0, 0.34, 0.65, 0.28), true, -1.0, true)
+		draw_circle(c, rad, Color.WHITE, true, -1.0, true)
 		var bg := Color("#ED2490").lightened(0.06) if is_hovered() else Color("#ED2490")
-		draw_circle(c, rad - 4.0, bg)
+		draw_circle(c, rad - 4.0, bg, true, -1.0, true)
 		var d := rad * 0.36
 		draw_line(c + Vector2(-d, -d), c + Vector2(d, d), Color.WHITE, 4.2, true)
 		draw_line(c + Vector2(d, -d), c + Vector2(-d, d), Color.WHITE, 4.2, true)
@@ -212,6 +212,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _ready() -> void:
+	get_viewport().snap_2d_transforms_to_pixel = true  # chữ bám lưới điểm ảnh cho nét
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(SkyBg.new())
 

@@ -61,7 +61,7 @@ func _process(delta: float) -> void:
 			_mascot_pivot.position = Vector2(sin(p * 1.3 - 0.5) * 6.0, sin(p * 1.45 - 0.55) * 7.0)
 			_mascot_pivot.rotation = sin(p * 1.25) * 0.11
 		else:
-			_mascot_pivot.position = Vector2(0.0, sin(p * 2.1) * 9.0)
+			_mascot_pivot.position = Vector2(0.0, sin(p * 1.5) * 9.0)
 			_mascot_pivot.rotation = sin(p * 1.4) * 0.05
 
 	# Từng quả bong bóng bồng bềnh độc lập + nghiêng nhẹ theo gió

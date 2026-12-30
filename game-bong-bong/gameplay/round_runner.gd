@@ -25,12 +25,14 @@ var _misses_on_step := 0
 var _busy := false
 var _bubbles: Array[BubbleItem] = []
 var _learn_bubbles: Array[BubbleItem] = []
+var _learn_page := 0
 var _float_texts: Array[Dictionary] = []
 var _t := 0.0
 var _font_extra: Font
 
 
 func _ready() -> void:
+	get_viewport().snap_2d_transforms_to_pixel = false  # tắt để bóng và mascot trôi mượt
 	_font_extra = load("res://ui/fonts/Baloo2-ExtraBold.ttf") as Font
 	if _font_extra == null:
 		_font_extra = ThemeDB.fallback_font
@@ -88,13 +90,19 @@ func _start_learn_phase() -> void:
 	if _hud and _hud.has_method("show_learn_bar"):
 		_hud.show_learn_bar(str(_pack.get("title_vi", _pack.get("title", "Làm quen từ mới"))))
 	var items := _director.all_items()
-	var count := mini(items.size(), 8)
+	# Nhiều từ thì chia đều thành các trang, mỗi trang tối đa 8 bóng
+	var pages := maxi(1, ceili(items.size() / 8.0))
+	var per_page := ceili(float(items.size()) / pages)
+	var first := _learn_page * per_page
+	var count := mini(items.size() - first, per_page)
+	if pages > 1 and _hud and _hud.has_method("show_learn_bar"):
+		_hud.show_learn_bar("%d/%d" % [_learn_page + 1, pages])
 	var vp := get_viewport_rect().size
 	var portrait := vp.y > vp.x
-	var cols := 2 if portrait else 4
+	var cols := 2 if portrait else (3 if count == 6 else 4)
 	var rows := ceili(float(count) / float(cols))
 	for i in count:
-		var it := items[i]
+		var it := items[first + i]
 		var b := BubbleItem.new()
 		var col_i := i % cols
 		var row_i := i / cols
@@ -105,14 +113,14 @@ func _start_learn_phase() -> void:
 			var y_step := 196.0
 			b.position = Vector2(x_start + col_i * x_step, y_start + row_i * y_step)
 		else:
-			b.position = Vector2(230.0 + col_i * 272.0, 278.0 + row_i * 208.0)
+			b.position = Vector2(640.0 + (col_i - (cols - 1) * 0.5) * 272.0, 278.0 + row_i * 208.0)
 		b.configure(i, BubbleItem.ContentMode.LEARN, str(it["id"]), str(it["text"]), Assets.word_texture(it), true, i, str(it.get("vi", "")))
 		if portrait:
 			b.radius = 74.0
 		_bubbles_root.add_child(b)
 		_learn_bubbles.append(b)
 	if not items.is_empty():
-		Assets.speak(items[0])
+		Assets.speak(items[first])
 
 
 func _start_round(idx: int) -> void:
@@ -162,8 +170,12 @@ func _next_question() -> void:
 	Events.question_shown.emit(_current_q)
 	if _hud and _hud.has_method("set_question"):
 		_hud.set_question(_current_q, _current_step, _question_in_round + 1, _round_total_questions)
-	Assets.speak(_current_q.item)
+	_speak_prompt()
 	_spawn_step_bubbles()
+
+
+func _speak_prompt() -> void:
+	Assets.speak(_current_q.spoken_prompt())
 
 
 func _spawn_step_bubbles() -> void:
@@ -179,7 +191,10 @@ func _spawn_step_bubbles() -> void:
 		var val := str(choices[i])
 		var label := val
 		var tex: Texture2D = null
-		if mode == BubbleItem.ContentMode.IMAGE or mode == BubbleItem.ContentMode.WORD:
+		if _current_q.fixed:
+			if mode == BubbleItem.ContentMode.IMAGE:
+				tex = Assets.word_texture({"image": val})
+		elif mode == BubbleItem.ContentMode.IMAGE or mode == BubbleItem.ContentMode.WORD:
 			var it := _director.item_by_id(val)
 			label = str(it.get("text", val))
 			if mode == BubbleItem.ContentMode.IMAGE:
@@ -190,7 +205,10 @@ func _spawn_step_bubbles() -> void:
 		var b := BubbleItem.new()
 		b.position = positions[i]
 		b.configure(i, mode, val, label, tex, i == answer_idx, i + _round_index)
-		if Session.is_portrait() and count >= 4:
+		if _current_q.fixed:
+			b.radius = 90.0
+			b.big_picture = true
+		elif Session.is_portrait() and count >= 4:
 			b.radius = 68.0
 		_bubbles_root.add_child(b)
 		_bubbles.append(b)
@@ -204,17 +222,28 @@ func _arc_positions(count: int) -> Array[Vector2]:
 	var cx := vp.x * 0.5
 	# Luôn neo chùm bong bóng CAO HẲN phía trên đầu mascot (cách tâm mascot >= 195-235px) để KHÔNG BAO GIỜ che mặt mascot!
 	var mascot_y := _mascot.position.y
+	var big := _current_q != null and _current_q.fixed
+	if portrait and big and count >= 4:
+		# Bốn bóng to xếp hai hàng, hàng dưới dang rộng hai bên đầu mascot
+		var low_y := maxf(474.0, mascot_y - 178.0)
+		var high_y := maxf(270.0, low_y - 206.0)
+		out.append(Vector2(cx - 106.0, high_y))
+		out.append(Vector2(cx + 106.0, high_y))
+		out.append(Vector2(cx - 206.0, low_y))
+		out.append(Vector2(cx + 206.0, low_y))
+		return out
 	if portrait:
-		var top_limit := 252.0
+		var top_limit := 270.0 if big else 252.0
 		var center_y := maxf(top_limit, mascot_y - 255.0)
 		var side_y := maxf(top_limit + 44.0, mascot_y - 198.0)
 		if count == 2:
 			out.append(Vector2(cx - 148.0, center_y + 18.0))
 			out.append(Vector2(cx + 148.0, center_y + 18.0))
 		elif count == 3:
-			out.append(Vector2(cx - 196.0, side_y))
+			var spread := 206.0 if big else 196.0
+			out.append(Vector2(cx - spread, side_y))
 			out.append(Vector2(cx, center_y))
-			out.append(Vector2(cx + 196.0, side_y))
+			out.append(Vector2(cx + spread, side_y))
 		else:
 			out.append(Vector2(cx - 216.0, side_y + 20.0))
 			out.append(Vector2(cx - 82.0, center_y))
@@ -222,7 +251,7 @@ func _arc_positions(count: int) -> Array[Vector2]:
 			out.append(Vector2(cx + 216.0, side_y + 20.0))
 		return out
 	# Desktop 1280x720: bong bóng luôn nằm trong vùng thoáng giữa thẻ câu hỏi (y=105) và đỉnh đầu mascot!
-	var d_top := 178.0
+	var d_top := 200.0 if big else 178.0
 	var d_center_y := maxf(d_top, mascot_y - 218.0)
 	var d_side_y := maxf(d_top + 28.0, mascot_y - 182.0)
 	if count == 2:
@@ -339,8 +368,15 @@ func _on_learn_bubble_hit(b: BubbleItem) -> void:
 		if not lb.popped:
 			remaining += 1
 	if remaining == 0:
+		var total := _director.all_items().size()
+		var per_page := ceili(float(total) / maxi(1, ceili(total / 8.0)))
 		get_tree().create_timer(0.85).timeout.connect(func() -> void:
-			if _phase == Phase.LEARN:
+			if _phase != Phase.LEARN:
+				return
+			_learn_page += 1
+			if _learn_page * per_page < total:
+				_start_learn_phase()
+			else:
 				_start_round(0))
 
 
@@ -378,9 +414,14 @@ func _resolve_shot(b: BubbleItem) -> void:
 			var remain_ratio := float(_round_total_questions - _question_in_round) / float(maxi(_round_total_questions, 1))
 			_mascot.set_target_altitude(remain_ratio * Balance.START_ALTITUDE)
 			Events.mascot_altitude_changed.emit(_mascot.target_altitude)
-			if ScoreKeeper.streak > 0 and ScoreKeeper.streak % 4 == 0:
+			var pause := 0.45
+			if _current_q.fixed:
+				# Đọc trọn lời mẫu rồi mới sang câu sau
+				Assets.speak(_current_q.model)
+				pause = maxf(pause, Assets.voice_length(_current_q.model) + 0.35)
+			elif ScoreKeeper.streak > 0 and ScoreKeeper.streak % 4 == 0:
 				Assets.speak_clip("great-job")
-			get_tree().create_timer(0.45).timeout.connect(func() -> void:
+			get_tree().create_timer(pause, false).timeout.connect(func() -> void:
 				if _phase == Phase.PLAYING:
 					_next_question())
 	else:
@@ -394,7 +435,7 @@ func _resolve_shot(b: BubbleItem) -> void:
 		Events.mascot_altitude_changed.emit(_mascot.target_altitude)
 		if _misses_on_step >= (2 if Session.level == 1 else 3):
 			_highlight_correct_bubble()
-			Assets.speak(_current_q.item)
+			_speak_prompt()
 		_busy = false
 
 
@@ -411,7 +452,7 @@ func _trigger_owl_assist() -> void:
 	Assets.sfx("owl_help")
 	_highlight_correct_bubble()
 	if _current_q:
-		Assets.speak(_current_q.item)
+		_speak_prompt()
 	var vp := get_viewport_rect().size
 	_spawn_float_text(Vector2(vp.x * 0.5, vp.y * 0.30), "Cô Cú hỗ trợ hạ thấp rồi!", Color("#0058A4"))
 	Events.owl_assisted.emit(_round_index)
@@ -452,7 +493,7 @@ func _on_result_ready(result: Dictionary) -> void:
 
 func _on_replay_audio() -> void:
 	if _phase == Phase.PLAYING and _current_q:
-		Assets.speak(_current_q.item)
+		_speak_prompt()
 
 
 func _on_word_texture_ready(_img_key: String) -> void:
@@ -465,7 +506,7 @@ func _on_word_texture_ready(_img_key: String) -> void:
 				var it := _director.item_by_id(b.choice_value)
 				var tex := Assets.word_texture(it)
 				if tex:
-					b.picture = tex
+					b.texture = tex
 					b.queue_redraw()
 	elif _phase == Phase.LEARN:
 		for lb in _learn_bubbles:
@@ -505,6 +546,8 @@ func _process(delta: float) -> void:
 		var drift := Balance.DRIFT_UP_LEVEL_1 if Session.level == 1 else Balance.DRIFT_UP_LEVEL_2
 		if _round_index == 3:
 			drift *= 1.25
+		if _current_q and _current_q.fixed and (_busy or Assets.is_speaking()):
+			drift = 0.0  # chờ nghe hết đề hoặc lời mẫu, mascot không bay lên
 		_mascot.target_altitude = minf(1.0, _mascot.target_altitude + drift * delta)
 		_sky.set_warning(_mascot.altitude)
 		Events.mascot_altitude_changed.emit(_mascot.altitude)

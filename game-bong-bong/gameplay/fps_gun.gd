@@ -78,7 +78,7 @@ func _draw() -> void:
 		var r := lerpf(7.5, 3.0, u)
 		var col := Color("#FFF6A8") if locked_target else Color.WHITE
 		col.a = lerpf(0.75, 0.32, u)
-		draw_circle(p, r, col)
+		draw_circle(p, r, col, true, -1.0, true)
 
 	# 2. Chuỗi bóng xà phòng cầu vồng thu nhỏ theo chiều sâu phối cảnh FPS (giống ảnh mẫu!)
 	for s in _shots:
@@ -101,7 +101,7 @@ func _draw() -> void:
 		draw_arc(aim_pos, cr_r, 0, TAU, 32, Color(1, 1, 1, 0.88), 3.0, true)
 		for dir_v in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
 			draw_line(aim_pos + dir_v * (cr_r - 5.0), aim_pos + dir_v * (cr_r + 9.0), Color(1, 1, 1, 0.9), 3.2, true)
-		draw_circle(aim_pos, 3.5, Color.WHITE)
+		draw_circle(aim_pos, 3.5, Color.WHITE, true, -1.0, true)
 
 	# 4. Súng bắn bong bóng FPS (hình gốc sắc nét xoay nghiêng theo hướng ngắm + giật nòng)
 	var bp := _base_pos()

@@ -193,6 +193,8 @@ func _build_ui() -> void:
 	_hint_card.add_theme_stylebox_override("panel", hsb)
 	_hint_card.visible = false
 	add_child(_hint_card)
+	# Chữ xuống dòng làm thẻ cao thêm sau khi bày: neo lại để không tràn mép dưới
+	_hint_card.minimum_size_changed.connect(func() -> void: _place_hint_card.call_deferred())
 
 	_hint_box = VBoxContainer.new()
 	_hint_box.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -332,6 +334,7 @@ func _apply_responsive_layout() -> void:
 		_replay_wrap.position = Vector2(vp.x - 120.0, vp.y - 142.0)
 		_banner.custom_minimum_size = Vector2(580, 140)
 		_pause_card.custom_minimum_size = Vector2(420, 320)
+	_place_hint_card.call_deferred()
 	_on_altitude_changed(_alt_last)
 
 
@@ -369,8 +372,13 @@ func set_question(q: Question, step_idx: int, q_num: int, q_total: int) -> void:
 	match q.kind:
 		Question.Kind.LISTEN_IMAGE, Question.Kind.IMAGE_WORD:
 			_prompt_row.add_theme_constant_override("separation", 12)
-			var l_msg := UiKit.make_label("Bắn đúng bong bóng nhé.", 25, UiKit.DARK_NAVY, true)
+			var ask := str(q.prompt.get("text", "")) if q.fixed and q.kind == Question.Kind.IMAGE_WORD else "Bắn đúng bong bóng nhé."
+			var l_msg := UiKit.make_label(ask, 25 if ask.length() <= 32 else 22, UiKit.DARK_NAVY, true)
 			l_msg.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			if ask.length() > 32:
+				l_msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				l_msg.custom_minimum_size = Vector2(440, 0)
+				l_msg.add_theme_constant_override("line_spacing", -8)
 			_prompt_row.add_child(l_msg)
 		Question.Kind.SPELL_LETTERS, Question.Kind.ORDER_WORDS:
 			var is_spell := (q.kind == Question.Kind.SPELL_LETTERS)
@@ -437,22 +445,36 @@ func set_question(q: Question, step_idx: int, q_num: int, q_total: int) -> void:
 		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_hint_box.add_child(sub)
 	else:
-		var tex := Assets.word_texture(q.item)
+		var tex := Assets.word_texture(q.picture_item())
+		var pic_side := 88.0
+		if q.fixed:
+			pic_side = 176.0 if q.kind == Question.Kind.IMAGE_WORD else 124.0
 		if tex:
 			var pic_wrap := CenterContainer.new()
 			var pic := TextureRect.new()
 			pic.texture = tex
-			pic.custom_minimum_size = Vector2(88, 88)
+			pic.custom_minimum_size = Vector2(pic_side, pic_side)
 			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			pic_wrap.add_child(pic)
 			_hint_box.add_child(pic_wrap)
-		if not vi_text.is_empty():
+		# Câu chọn chữ soạn sẵn không hiện nghĩa tiếng Việt để khỏi lộ đáp án
+		if not vi_text.is_empty() and not (q.fixed and q.kind == Question.Kind.IMAGE_WORD):
 			var desc := UiKit.make_label(vi_text, 21, UiKit.DARK_NAVY, true)
 			desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			desc.custom_minimum_size = Vector2(140, 0)
+			desc.custom_minimum_size = Vector2(190 if q.fixed else 140, 0)
 			_hint_box.add_child(desc)
+	_place_hint_card.call_deferred()
+
+
+## Thẻ hình tự giãn theo nội dung và luôn neo ở góc dưới bên trái.
+func _place_hint_card() -> void:
+	var vp := get_viewport().get_visible_rect().size
+	var portrait := vp.y > vp.x
+	_hint_card.size = Vector2.ZERO
+	_hint_card.size = _hint_card.get_combined_minimum_size()
+	_hint_card.position = Vector2(14.0 if portrait else 24.0, vp.y - (26.0 if portrait else 24.0) - _hint_card.size.y)
 
 
 func show_banner(title: String, sub: String, duration := 1.5) -> void:
@@ -505,4 +527,5 @@ func _clear_prompt() -> void:
 
 func _clear_hint() -> void:
 	for c in _hint_box.get_children():
+		_hint_box.remove_child(c)
 		c.queue_free()

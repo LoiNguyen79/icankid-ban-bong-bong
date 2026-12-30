@@ -5,7 +5,7 @@ signal external_packs_loaded
 signal layout_changed(is_portrait: bool, vp_size: Vector2)
 
 var profile_id := ""
-var pack_id := "demo-new-year"
+var pack_id := "hello-2027-l1-1"
 var level := 1
 var theme_id := "vuon-may"
 var is_tet := false
@@ -83,10 +83,10 @@ func _on_web_bank_loaded(result: int, response_code: int, _headers: PackedString
 func _apply_external_bundle_text(json_text: String) -> void:
 	var count := PackLoader.load_external_bundle_json(json_text)
 	if count > 0:
-		if not custom_pack_order.is_empty() and not custom_packs.has(pack_id):
+		if not custom_pack_order.is_empty() and PackLoader.load_pack(pack_id).is_empty():
 			pack_id = custom_pack_order[0]
 		for pid: String in custom_pack_order:
-			if custom_packs.has(pid):
+			if custom_packs.has(pid) and not bool(custom_packs[pid].get("hidden", false)):
 				Assets.preload_pack_images(custom_packs[pid] as Dictionary)
 		external_packs_loaded.emit()
 
@@ -104,9 +104,18 @@ func select_default_profile() -> void:
 	var p := SaveStore.profile(profile_id)
 	if p.has("level"):
 		level = clampi(int(p["level"]), 1, 2)
+		pack_id = PackLoader.id_for_level(pack_id, level)
+
+
+## Chọn bài; bài chia theo level thì đổi luôn mức độ của bé cho khớp.
+func choose_pack(info: Dictionary) -> void:
+	pack_id = str(info.get("id", ""))
+	if info.has("level"):
+		set_level(int(info["level"]))
 
 
 func set_level(new_level: int) -> void:
 	level = clampi(new_level, 1, 2)
+	pack_id = PackLoader.id_for_level(pack_id, level)
 	if profile_id != "":
 		SaveStore.set_level(profile_id, level)

@@ -87,6 +87,11 @@ func preload_pack_images(pack: Dictionary) -> void:
 	for raw: Variant in pack.get("items", []):
 		if raw is Dictionary:
 			word_texture(raw as Dictionary)
+	for q: Variant in pack.get("questions", []):
+		word_texture({"image": q["image"]})
+		if q["kind"] == "LISTEN_IMAGE":
+			for img: Variant in q["steps"][0]["choices"]:
+				word_texture({"image": img})
 
 
 func _decode_data_uri(uri: String) -> Texture2D:
@@ -210,6 +215,15 @@ func speak_clip(clip_name: String) -> void:
 	if stream:
 		_player.stream = stream
 		_player.play()
+
+
+func is_speaking() -> bool:
+	return _player.playing
+
+
+func voice_length(item: Dictionary) -> float:
+	var stream := _load(_voice_path(item)) as AudioStream
+	return stream.get_length() if stream and not Session.muted else 0.0
 
 
 func hush() -> void:

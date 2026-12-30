@@ -92,7 +92,17 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="game.icon.png" />
 <link rel="apple-touch-icon" href="game.apple-touch-icon.png"/>
-
+<style>#canvas{width:var(--rong,100%) !important;height:var(--cao,100%) !important}</style>
+<script>
+// Godot làm tròn xuống kích thước CSS nên khi màn hình phóng 125%, 138%... khung hình bị kéo lệch, chữ nhòe.
+// Đặt đúng kích thước để một điểm ảnh game bằng một điểm ảnh màn hình.
+addEventListener('DOMContentLoaded',function(){
+  var c=document.getElementById('canvas'),r=document.documentElement.style;
+  function khop(){r.setProperty('--rong',c.width/devicePixelRatio+'px');r.setProperty('--cao',c.height/devicePixelRatio+'px');}
+  new MutationObserver(khop).observe(c,{attributes:true,attributeFilter:['width','height','style']});
+  addEventListener('resize',khop);
+});
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -111,7 +121,7 @@ body {
 
 		<script src="game.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game","experimentalVK":true,"fileSizes":{"game.pck":17700024,"game.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game","experimentalVK":true,"fileSizes":{"game.pck":28864712,"game.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

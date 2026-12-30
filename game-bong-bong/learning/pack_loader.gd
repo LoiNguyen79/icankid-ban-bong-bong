@@ -20,15 +20,43 @@ static func list_packs() -> Array:
 		if Session.custom_packs.has(pid) and not seen.has(pid):
 			var p: Dictionary = Session.custom_packs[pid]
 			seen[pid] = true
-			result.append(_summary(p, true))
+			if not bool(p.get("hidden", false)):
+				result.append(_summary(p, true))
 	# 2. Các gói đóng gói sẵn dự phòng trong game
 	var data: Variant = _read_json(PACK_DIR + "index.json")
+	var by_level: Array = []
 	if data is Dictionary and data.get("packs") is Array:
 		for entry: Variant in data["packs"]:
 			if entry is Dictionary and not seen.has(str(entry.get("id", ""))):
 				seen[str(entry.get("id", ""))] = true
-				result.append(entry)
-	return result
+				if bool(entry.get("hidden", false)):
+					continue  # "hidden": true — giữ dữ liệu, không hiện trong Chọn bài học
+				if entry.has("level"):
+					by_level.append(entry)
+				else:
+					result.append(entry)
+	# Bài soạn sẵn theo level (Hello 2027) đứng đầu danh sách
+	return by_level + result
+
+
+## Tên bài hiện trên nút chọn bài.
+static func display_name(info: Dictionary) -> String:
+	var title := str(info.get("title_vi", info.get("title", info.get("id", ""))))
+	if info.has("level"):
+		return "%s · %s" % ["Lớp 1–2" if int(info["level"]) == 1 else "Lớp 3–5", title]
+	return "Lớp %d · Unit %d · %s" % [int(info.get("grade", 1)), int(info.get("unit", 1)), title]
+
+
+## Bài cùng tên, cùng lượt nhưng ở level khác; bài không chia level thì giữ nguyên.
+static func id_for_level(id: String, level: int) -> String:
+	var packs := list_packs()
+	for cur: Dictionary in packs:
+		if str(cur.get("id", "")) != id or not cur.has("level"):
+			continue
+		for other: Dictionary in packs:
+			if int(other.get("level", 0)) == level and other.get("title") == cur.get("title") and int(other.get("turn", 0)) == int(cur.get("turn", 0)):
+				return str(other["id"])
+	return id
 
 
 ## Nạp trọn bộ nhiều gói từ file ngoài ngan-hang-tu.json ({"packs": [...]}) hoặc 1 gói đơn.
@@ -137,8 +165,39 @@ static func validate(pack: Dictionary) -> PackedStringArray:
 				errors.append("%s: %s" % [label, problem])
 			else:
 				spell_count += 1
+	if pack.has("questions"):
+		errors.append_array(_validate_questions(pack))
+		return errors
 	if spell_count < mini(Balance.MIN_SPELL_ITEMS, list.size()):
 		errors.append("cần ít nhất %d mục có spell để chơi Vòng 3, đang có %d" % [Balance.MIN_SPELL_ITEMS, spell_count])
+	return errors
+
+
+static func _validate_questions(pack: Dictionary) -> PackedStringArray:
+	var errors := PackedStringArray()
+	if not (pack["questions"] is Array) or (pack["questions"] as Array).is_empty():
+		errors.append("questions phải là danh sách có câu hỏi")
+		return errors
+	for raw: Variant in pack["questions"]:
+		if not (raw is Dictionary):
+			errors.append("có câu hỏi không phải đối tượng")
+			continue
+		var q: Dictionary = raw
+		var label := "câu %s" % str(q.get("id", "?"))
+		if not ["LISTEN_IMAGE", "IMAGE_WORD", "SPELL_LETTERS"].has(str(q.get("kind", ""))):
+			errors.append("%s sai kind" % label)
+		if not (q.get("prompt") is Dictionary) or not (q.get("model") is Dictionary):
+			errors.append("%s thiếu lời đề hoặc lời mẫu" % label)
+		if not (q.get("steps") is Array) or (q["steps"] as Array).is_empty():
+			errors.append("%s thiếu bước bắn" % label)
+			continue
+		for step: Variant in q["steps"]:
+			if not (step is Dictionary) or not (step.get("choices") is Array) \
+					or int(step.get("answer", -1)) < 0 or int(step.get("answer", -1)) >= (step["choices"] as Array).size():
+				errors.append("%s có đáp án ngoài phạm vi" % label)
+		if str(q.get("kind", "")) == "SPELL_LETTERS" and (not (q.get("blanks") is Array) \
+				or (q["blanks"] as Array).size() != (q["steps"] as Array).size()):
+			errors.append("%s có số ô trống khác số bước" % label)
 	return errors
 
 
@@ -148,6 +207,8 @@ static func words(text: String) -> PackedStringArray:
 
 static func _normalize(raw: Dictionary) -> Dictionary:
 	var pack := raw.duplicate(true)
+	if pack.has("questions"):
+		return _link_question_items(pack)
 	if not pack.has("items") and pack.has("word_bank"):
 		pack["items"] = pack["word_bank"]
 	if pack.get("items") is Array:
@@ -164,6 +225,27 @@ static func _normalize(raw: Dictionary) -> Dictionary:
 				it["spell"] = _auto_spell(str(it.get("text", "")))
 			if not it.has("rounds"):
 				it["rounds"] = [1, 2, 3, 4]
+	return pack
+
+
+## Gắn mỗi câu với mục từ để thống kê từ cần ôn; câu không trùng từ nào thì dùng lời mẫu của chính câu.
+static func _link_question_items(pack: Dictionary) -> Dictionary:
+	var by_id := {}
+	if pack.get("items") is Array:
+		for it: Variant in pack["items"]:
+			if it is Dictionary:
+				by_id[str(it.get("id", ""))] = it
+	if pack["questions"] is Array:
+		for q: Variant in pack["questions"]:
+			if not (q is Dictionary) or not (q.get("model") is Dictionary):
+				continue
+			var key: Variant = q.get("item", "")
+			if key is Dictionary:
+				continue
+			q["item"] = by_id.get(str(key), {
+				"id": str(q.get("id", "")), "text": str(q["model"].get("text", "")), "vi": "",
+				"image": str(q.get("image", "")), "audio": str(q["model"].get("audio", "")),
+			})
 	return pack
 
 

@@ -34,7 +34,7 @@ function showTheme(tet){
 }
 const tet=new URLSearchParams(location.search).get("theme")!=="normal";
 showTheme(tet);
-f.src=tet?"game.html?v=19&theme=tet":"game.html?v=19";
+f.src=tet?"game.html?v=24&theme=tet":"game.html?v=24";
 window.addEventListener("message",event=>{
   if(event.origin!==location.origin || event.source!==f.contentWindow) return;
   if(event.data!=="icankid-theme-tet" && event.data!=="icankid-theme-normal") return;
@@ -45,6 +45,17 @@ window.addEventListener("message",event=>{
   history.replaceState(history.state,"",url);
   showTheme(active);
 });
+// Đặt khung game trùng lưới điểm ảnh màn hình để chữ không bị nhòe
+const stage=document.querySelector(".stage");
+stage.style.position="relative";
+function snap(){
+  stage.style.left=stage.style.top="0px";
+  const r=f.getBoundingClientRect(), d=devicePixelRatio, lech=v=>(Math.round(v*d)-v*d)/d;
+  stage.style.left=lech(r.left)+"px"; stage.style.top=lech(r.top)+"px";
+}
+addEventListener("resize",snap);
+stage.addEventListener("transitionend",snap);
+snap();
 f.onload=()=>f.focus();
 btn.onclick=()=>{
   const mob=document.body.classList.toggle("mobile-preview");

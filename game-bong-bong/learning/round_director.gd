@@ -12,6 +12,7 @@ var _wrong: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
 var _last_id := ""
 var _plans: Dictionary = {}  # round_index -> plan
+var _fixed: Array = []  # câu soạn sẵn của gói; rỗng thì tự ra câu từ ngân hàng từ
 
 
 func setup(pack: Dictionary, level: int, weak: Dictionary = {}, random_seed: int = -1) -> RoundDirector:
@@ -20,6 +21,7 @@ func setup(pack: Dictionary, level: int, weak: Dictionary = {}, random_seed: int
 		if raw is Dictionary:
 			_items.append(raw as Dictionary)
 	_rounds = _resolve_rounds(pack)
+	_fixed = pack.get("questions", [])
 	_level = clampi(level, 1, 2)
 	_weak = weak.duplicate()
 	_wrong.clear()
@@ -67,6 +69,8 @@ func next_question(round_index: int) -> Question:
 	var total := int(cfg.get("count", 0))
 	if total <= 0:
 		return null
+	if not _fixed.is_empty():
+		return _next_fixed(round_index, int(cfg.get("round_id", round_index + 1)))
 	var plan: Dictionary = _plans.get(round_index, {})
 	if plan.is_empty() or int(plan["n"]) >= total:
 		plan = _new_plan(round_index, cfg)
@@ -92,6 +96,42 @@ func next_question(round_index: int) -> Question:
 	plan["n"] = n + 1
 	_last_id = id
 	return _build(kind, item)
+
+
+## Câu soạn sẵn: chỉ đảo thứ tự câu trong vòng và vị trí bóng, nội dung giữ nguyên.
+func _next_fixed(round_index: int, round_id: int) -> Question:
+	if not _plans.has(round_index) or (_plans[round_index] as Array).is_empty():
+		var queue := _fixed.filter(func(q: Dictionary) -> bool: return int(q["round"]) == round_id)
+		for _try in 20:
+			_shuffle(queue)
+			var repeated := false
+			for i in range(1, queue.size()):
+				repeated = repeated or queue[i]["image"] == queue[i - 1]["image"]
+			if not repeated:
+				break
+		_plans[round_index] = queue
+	if (_plans[round_index] as Array).is_empty():
+		return null
+	var raw: Dictionary = (_plans[round_index] as Array).pop_front()
+	var q := Question.new()
+	q.fixed = true
+	q.kind = Question.Kind[str(raw["kind"])]
+	q.item = raw["item"]
+	q.prompt = raw["prompt"]
+	q.model = raw["model"]
+	q.picture = str(raw["image"])
+	for ch in str(raw.get("word", "")):
+		q.tokens.append(ch)
+	for b: Variant in raw.get("blanks", []):
+		q.blanks.append(int(b))
+	for s: Dictionary in raw["steps"]:
+		var answer := str(s["choices"][int(s["answer"])])
+		var choices: Array[String] = []
+		for c: Variant in s["choices"]:
+			choices.append(str(c))
+		_shuffle(choices)
+		q.steps.append({"choices": choices, "answer_index": choices.find(answer)})
+	return q
 
 
 func report(question: Question, correct: bool) -> void:

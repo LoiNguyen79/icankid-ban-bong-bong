@@ -1,7 +1,48 @@
 {
   "packs": [
     {
+      "id": "hello-2027-l1-1",
+      "grade": 1,
+      "unit": 0,
+      "lesson": 1,
+      "level": 1,
+      "turn": 1,
+      "title": "Hello 2027!",
+      "title_vi": "New Year Party · Lượt 1"
+    },
+    {
+      "id": "hello-2027-l1-2",
+      "grade": 1,
+      "unit": 0,
+      "lesson": 2,
+      "level": 1,
+      "turn": 2,
+      "title": "Hello 2027!",
+      "title_vi": "New Year Party · Lượt 2"
+    },
+    {
+      "id": "hello-2027-l2-1",
+      "grade": 3,
+      "unit": 0,
+      "lesson": 1,
+      "level": 2,
+      "turn": 1,
+      "title": "Hello 2027!",
+      "title_vi": "Let’s Celebrate! · Lượt 1"
+    },
+    {
+      "id": "hello-2027-l2-2",
+      "grade": 3,
+      "unit": 0,
+      "lesson": 2,
+      "level": 2,
+      "turn": 2,
+      "title": "Hello 2027!",
+      "title_vi": "Let’s Celebrate! · Lượt 2"
+    },
+    {
       "id": "demo-new-year",
+      "hidden": true,
       "grade": 1,
       "unit": 1,
       "lesson": 1,
@@ -10,6 +51,7 @@
     },
     {
       "id": "demo-school-fun",
+      "hidden": true,
       "grade": 2,
       "unit": 2,
       "lesson": 1,

@@ -24,6 +24,7 @@ var base_color := Color("#FFBC0A")
 var hovered := false
 var hinted := false
 var popped := false
+var big_picture := false  # hình soạn sẵn nhiều chi tiết: phóng gần kín quả bóng
 var float_phase := 0.0
 
 var _balloon_tex: Texture2D
@@ -135,7 +136,7 @@ func _draw() -> void:
 	if hinted or hovered:
 		var glow_r := radius + 12.0
 		var pulse := 0.7 + 0.3 * sin(_t * 8.0)
-		draw_circle(Vector2.ZERO, glow_r + 14.0, Color(1.0, 0.94, 0.45, 0.28 * pulse))
+		draw_circle(Vector2.ZERO, glow_r + 14.0, Color(1.0, 0.94, 0.45, 0.28 * pulse), true, -1.0, true)
 		draw_arc(Vector2.ZERO, glow_r, 0, TAU, 48, Color(1.0, 0.96, 0.72, 0.96), 6.0, true)
 		for d_vec in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
 			draw_line(d_vec * (glow_r - 12.0), d_vec * (glow_r + 14.0), Color(1, 0.98, 0.85, 0.98), 6.0, true)
@@ -146,7 +147,7 @@ func _draw() -> void:
 		var bh := bw * (580.0 / 512.0)
 		draw_texture_rect(_balloon_tex, Rect2(-bw * 0.5, -bh * 0.455, bw, bh), false)
 	else:
-		draw_circle(Vector2.ZERO, radius, base_color)
+		draw_circle(Vector2.ZERO, radius, base_color, true, -1.0, true)
 
 	# 3. Nội dung bên trong bong bóng
 	match content_mode:
@@ -163,9 +164,9 @@ func _draw() -> void:
 
 
 func _draw_image_content() -> void:
-	draw_circle(Vector2.ZERO, radius * 0.66, Color(1, 1, 1, 0.95))
+	draw_circle(Vector2.ZERO, radius * (0.88 if big_picture else 0.66), Color(1, 1, 1, 0.95), true, -1.0, true)
 	if texture:
-		var side := radius * 1.1
+		var side := radius * (1.36 if big_picture else 1.1)
 		draw_texture_rect(texture, Rect2(-side * 0.5, -side * 0.5, side, side), false)
 	else:
 		_draw_centered_text(display_text, 24, Color("#0E3A6C"), Vector2(0, 8), radius * 1.2)
@@ -173,6 +174,13 @@ func _draw_image_content() -> void:
 
 func _draw_word_content() -> void:
 	var pill_w := radius * 1.66
+	var cut := display_text.rfind(" ") if display_text.length() >= 10 else -1
+	if cut > 0:
+		# Cụm dài ("taking photos") xuống hai dòng để chữ vẫn to
+		_draw_pill(Rect2(-pill_w * 0.5, -36, pill_w, 72), Color(1, 1, 1, 0.96), Color(0, 0.18, 0.38, 0.14))
+		_draw_centered_text(display_text.substr(0, cut), 26, Color("#0E3A6C"), Vector2(0, -3), pill_w - 26.0)
+		_draw_centered_text(display_text.substr(cut + 1), 26, Color("#0E3A6C"), Vector2(0, 23), pill_w - 26.0)
+		return
 	var pill_h := 52.0
 	_draw_pill(Rect2(-pill_w * 0.5, -pill_h * 0.5, pill_w, pill_h), Color(1, 1, 1, 0.96), Color(0, 0.18, 0.38, 0.14))
 	var fsize := 30 if display_text.length() <= 7 else (24 if display_text.length() <= 11 else 19)
@@ -190,7 +198,7 @@ func _draw_letter_content() -> void:
 
 
 func _draw_learn_content() -> void:
-	draw_circle(Vector2(0, -10), radius * 0.52, Color(1, 1, 1, 0.95))
+	draw_circle(Vector2(0, -10), radius * 0.52, Color(1, 1, 1, 0.95), true, -1.0, true)
 	if texture:
 		var side := radius * 0.82
 		draw_texture_rect(texture, Rect2(-side * 0.5, -10 - side * 0.5, side, side), false)

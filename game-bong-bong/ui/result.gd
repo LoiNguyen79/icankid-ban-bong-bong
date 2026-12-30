@@ -7,6 +7,7 @@ var _fox: Control
 
 
 func _ready() -> void:
+	get_viewport().snap_2d_transforms_to_pixel = true  # chữ bám lưới điểm ảnh cho nét
 	var res := Router.last_result
 	_build_ui(res)
 	_apply_responsive_layout()
@@ -85,6 +86,9 @@ func _build_ui(res: Dictionary) -> void:
 		if raw is Dictionary:
 			items_map[str((raw as Dictionary).get("id", ""))] = raw
 
+	for q: Variant in pack.get("questions", []):
+		items_map[str(q["item"]["id"])] = q["item"]
+
 	if not weak.is_empty() or (total > 0 and correct == total):
 		var weak_lbl := UiKit.make_label("Từ bé cần ôn thêm (bấm loa để nghe lại):" if not weak.is_empty() else "Tuyệt vời! Bé bắn chính xác tất cả các từ!", 19, UiKit.NAVY, true)
 		weak_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -98,7 +102,8 @@ func _build_ui(res: Dictionary) -> void:
 		flow.add_theme_constant_override("v_separation", 8)
 		for wid: Variant in weak.slice(0, 6):
 			var it: Dictionary = items_map.get(str(wid), {"text": str(wid), "vi": "", "audio": str(wid)})
-			var chip := UiKit.make_button("%s (%s)" % [str(it.get("text", "")), str(it.get("vi", ""))], UiKit.SOFT_BLUE, UiKit.DARK_NAVY, 17, 18, 2)
+			var vi := str(it.get("vi", ""))
+			var chip := UiKit.make_button(str(it.get("text", "")) + ("" if vi.is_empty() else " (%s)" % vi), UiKit.SOFT_BLUE, UiKit.DARK_NAVY, 17, 18, 2)
 			chip.icon = Assets.icon("speaker")
 			chip.expand_icon = true
 			chip.pressed.connect(func() -> void: Assets.speak(it))

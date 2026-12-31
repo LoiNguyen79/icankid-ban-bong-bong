@@ -1,58 +1,4066 @@
 {
-  "version": 2,
-  "huong_dan": "1 FILE DUY NHAT cap nhat ca tu vung (Anh - Viet) va hinh anh! Truong 'image' ho tro: (1) link anh truc tiep https://..., (2) anh nhung data:image/png;base64,..., (3) duong dan anh 'images/ten-anh.png' trong thu muc web-bong-bong/images/, hoac (4) ten anh co san (gift, cake, lantern...). Sua file nay (hoac sua Excel mau-tu-vung-bong-bong.xlsx roi chay CAP-NHAT-TU-VUNG.bat), sau do git push la Render tu dong cap nhat ma KHONG can build lai Godot!",
-  "packs": [
+ "version": 3,
+ "huong_dan": "Tạo tự động từ bo-tu-bong-bong/bo-tu-ban-bong-bong.xlsx, đừng sửa tay file này.",
+ "packs": [
+  {
+   "id": "hello-2027-l1-1",
+   "grade": 1,
+   "unit": 0,
+   "lesson": 1,
+   "level": 1,
+   "turn": 1,
+   "label": "Lớp 1–2",
+   "title": "Hello 2027!",
+   "title_vi": "New Year Party · Lượt 1",
+   "items": [
     {
-      "id": "demo-new-year",
-      "hidden": true,
-      "grade": 1,
-      "unit": 1,
-      "lesson": 1,
-      "title": "New Year Festival",
-      "title_vi": "Năm mới",
-      "items": [
-        {"id": "gift", "text": "gift", "vi": "món quà", "image": "gift", "audio": "gift", "spell": "gift", "rounds": [1, 2, 3, 4]},
-        {"id": "cake", "text": "cake", "vi": "bánh kem", "image": "cake", "audio": "cake", "spell": "cake", "rounds": [1, 2, 3, 4]},
-        {"id": "party", "text": "party", "vi": "bữa tiệc", "image": "party", "audio": "party", "spell": "party", "rounds": [1, 2, 3, 4]},
-        {"id": "family", "text": "family", "vi": "gia đình", "image": "family", "audio": "family", "spell": "family", "rounds": [1, 2, 3, 4]},
-        {"id": "lantern", "text": "lantern", "vi": "đèn lồng", "image": "lantern", "audio": "lantern", "spell": null, "rounds": [1, 2, 4]},
-        {"id": "fireworks", "text": "fireworks", "vi": "pháo hoa", "image": "fireworks", "audio": "fireworks", "spell": null, "rounds": [1, 2, 4]},
-        {"id": "lion-dance", "text": "lion dance", "vi": "múa lân", "image": "lion-dance", "audio": "lion-dance", "spell": "lion", "rounds": [1, 2, 3, 4]},
-        {"id": "lucky-money", "text": "lucky money", "vi": "lì xì", "image": "lucky-money", "audio": "lucky-money", "spell": "lucky", "rounds": [1, 2, 3, 4]},
-        {"id": "peach-blossom", "text": "peach blossom", "vi": "hoa đào", "image": "peach-blossom", "audio": "peach-blossom", "spell": "peach", "rounds": [1, 2, 3, 4]},
-        {"id": "happy-new-year", "text": "Happy New Year", "vi": "Chúc mừng năm mới", "image": "happy-new-year", "audio": "happy-new-year", "spell": "*", "rounds": [1, 2, 4]}
-      ],
-      "rounds": [
-        {"round_id": 1, "mascot": "hedgehog", "mode": "LISTEN_IMAGE", "count": 8, "title": "Vòng 1: Giải cứu Nhím", "hint": "Nghe từ và bắn bong bóng có hình đúng!"},
-        {"round_id": 2, "mascot": "fox", "mode": "IMAGE_WORD", "count": 8, "title": "Vòng 2: Giải cứu Cáo", "hint": "Nhìn hình và bắn bong bóng có từ đúng!"},
-        {"round_id": 3, "mascot": "hippo", "mode": "SPELL_LETTERS", "count": 4, "title": "Vòng 3: Giải cứu Hà Mã", "hint": "Bắn đúng chữ cái còn thiếu để ghép từ!"},
-        {"round_id": 4, "mascot": "monkey", "mode": "MIXED_ORDER", "count": 8, "title": "Vòng 4: Giải cứu Khỉ", "hint": "Thử thách tổng hợp & ghép cụm từ!"}
-      ]
+     "id": "v5-balloon",
+     "text": "balloon",
+     "vi": "bóng bay",
+     "image": "IM07",
+     "audio": "AU07"
     },
     {
-      "id": "demo-school-fun",
-      "hidden": true,
-      "grade": 2,
-      "unit": 2,
-      "lesson": 1,
-      "title": "Happy Classroom",
-      "title_vi": "Lớp học vui vẻ",
-      "items": [
-        {"id": "book", "text": "book", "vi": "quyển sách", "image": "book", "audio": "book", "spell": "book", "rounds": [1, 2, 3, 4]},
-        {"id": "pen", "text": "pen", "vi": "cây bút mực", "image": "pen", "audio": "pen", "spell": "pen", "rounds": [1, 2, 3, 4]},
-        {"id": "ruler", "text": "ruler", "vi": "cây thước", "image": "ruler", "audio": "ruler", "spell": "ruler", "rounds": [1, 2, 3, 4]},
-        {"id": "bag", "text": "bag", "vi": "cặp sách", "image": "bag", "audio": "bag", "spell": "bag", "rounds": [1, 2, 3, 4]},
-        {"id": "desk", "text": "desk", "vi": "bàn học", "image": "desk", "audio": "desk", "spell": "desk", "rounds": [1, 2, 3, 4]},
-        {"id": "chair", "text": "chair", "vi": "cái ghế", "image": "chair", "audio": "chair", "spell": "chair", "rounds": [1, 2, 3, 4]},
-        {"id": "pencil", "text": "pencil", "vi": "bút chì", "image": "pencil", "audio": "pencil", "spell": "pencil", "rounds": [1, 2, 3, 4]},
-        {"id": "my-red-bag", "text": "my red bag", "vi": "cặp đỏ của em", "image": "bag", "audio": "my-red-bag", "spell": "*", "rounds": [2, 4]}
-      ],
-      "rounds": [
-        {"round_id": 1, "mascot": "hedgehog", "mode": "LISTEN_IMAGE", "count": 6, "title": "Vòng 1: Giải cứu Nhím", "hint": "Nghe từ và bắn bong bóng đúng!"},
-        {"round_id": 2, "mascot": "fox", "mode": "IMAGE_WORD", "count": 6, "title": "Vòng 2: Giải cứu Cáo", "hint": "Xem nghĩa và bắn từ tiếng Anh đúng!"},
-        {"round_id": 3, "mascot": "hippo", "mode": "SPELL_LETTERS", "count": 4, "title": "Vòng 3: Giải cứu Hà Mã", "hint": "Bắn đúng chữ cái còn thiếu!"},
-        {"round_id": 4, "mascot": "monkey", "mode": "MIXED_ORDER", "count": 6, "title": "Vòng 4: Giải cứu Khỉ", "hint": "Ôn tập tổng hợp & ghép cụm từ!"}
-      ]
+     "id": "v5-clock",
+     "text": "clock",
+     "vi": "đồng hồ",
+     "image": "IM02",
+     "audio": "AU02"
+    },
+    {
+     "id": "v5-drum",
+     "text": "drum",
+     "vi": "trống",
+     "image": "IM04",
+     "audio": "AU04"
+    },
+    {
+     "id": "v5-party-hat",
+     "text": "party hat",
+     "vi": "mũ dự tiệc",
+     "image": "IM08",
+     "audio": "AU08"
+    },
+    {
+     "id": "v5-party",
+     "text": "party",
+     "vi": "bữa tiệc",
+     "image": "IM09",
+     "audio": "AU09"
+    },
+    {
+     "id": "v5-fireworks",
+     "text": "fireworks",
+     "vi": "pháo hoa",
+     "image": "IM10",
+     "audio": "AU10"
+    },
+    {
+     "id": "v5-countdown",
+     "text": "countdown",
+     "vi": "đếm ngược",
+     "image": "IM11",
+     "audio": "AU11"
+    },
+    {
+     "id": "v5-music",
+     "text": "music",
+     "vi": "âm nhạc",
+     "image": "IM12",
+     "audio": "AU12"
+    },
+    {
+     "id": "v5-mask",
+     "text": "mask",
+     "vi": "mặt nạ",
+     "image": "IM78",
+     "audio": "AU110"
+    },
+    {
+     "id": "v5-flag",
+     "text": "flag",
+     "vi": "lá cờ",
+     "image": "IM79",
+     "audio": "AU111"
+    },
+    {
+     "id": "v5-horn",
+     "text": "horn",
+     "vi": "kèn tiệc",
+     "image": "IM80",
+     "audio": "AU112"
+    },
+    {
+     "id": "v5-ribbon",
+     "text": "ribbon",
+     "vi": "ruy băng",
+     "image": "IM16",
+     "audio": "AU16"
     }
-  ]
+   ],
+   "rounds": [
+    {
+     "round_id": 1,
+     "mascot": "hedgehog",
+     "mode": "LISTEN_IMAGE",
+     "count": 8,
+     "title": "Vòng 1: Giải cứu Nhím",
+     "hint": "Nghe và bắn bong bóng có hình đúng!"
+    },
+    {
+     "round_id": 2,
+     "mascot": "fox",
+     "mode": "IMAGE_WORD",
+     "count": 8,
+     "title": "Vòng 2: Giải cứu Cáo",
+     "hint": "Nhìn hình và bắn bong bóng có chữ đúng!"
+    },
+    {
+     "round_id": 3,
+     "mascot": "hippo",
+     "mode": "SPELL_LETTERS",
+     "count": 4,
+     "title": "Vòng 3: Giải cứu Hà Mã",
+     "hint": "Bắn chữ cái còn thiếu để ghép từ!"
+    },
+    {
+     "round_id": 4,
+     "mascot": "monkey",
+     "mode": "MIXED_ORDER",
+     "count": 8,
+     "title": "Vòng 4: Giải cứu Khỉ",
+     "hint": "Lúc nghe chọn hình, lúc nhìn hình chọn chữ!"
+    }
+   ],
+   "questions": [
+    {
+     "id": "L1T1-01",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "A balloon.",
+      "audio": "AU25"
+     },
+     "model": {
+      "text": "A balloon.",
+      "audio": "AU25"
+     },
+     "image": "IM07",
+     "steps": [
+      {
+       "choices": [
+        "IM08",
+        "IM07",
+        "IM79"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T1-02",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "It tells us the time.",
+      "audio": "AU26"
+     },
+     "model": {
+      "text": "Clock.",
+      "audio": "AU02"
+     },
+     "image": "IM02",
+     "steps": [
+      {
+       "choices": [
+        "IM02",
+        "IM80",
+        "IM04"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-clock"
+    },
+    {
+     "id": "L1T1-03",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Fireworks.",
+      "audio": "AU10"
+     },
+     "model": {
+      "text": "Fireworks.",
+      "audio": "AU10"
+     },
+     "image": "IM10",
+     "steps": [
+      {
+       "choices": [
+        "IM11",
+        "IM12",
+        "IM10"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-fireworks"
+    },
+    {
+     "id": "L1T1-04",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "A blue party hat.",
+      "audio": "AU27"
+     },
+     "model": {
+      "text": "A blue party hat.",
+      "audio": "AU27"
+     },
+     "image": "IM08",
+     "steps": [
+      {
+       "choices": [
+        "IM04",
+        "IM08",
+        "IM27"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T1-05",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "A mask.",
+      "audio": "AU120"
+     },
+     "model": {
+      "text": "A mask.",
+      "audio": "AU120"
+     },
+     "image": "IM78",
+     "steps": [
+      {
+       "choices": [
+        "IM79",
+        "IM16",
+        "IM78"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T1-06",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Find the music notes.",
+      "audio": "AU29"
+     },
+     "model": {
+      "text": "Music.",
+      "audio": "AU12"
+     },
+     "image": "IM12",
+     "steps": [
+      {
+       "choices": [
+        "IM12",
+        "IM04",
+        "IM02"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-music"
+    },
+    {
+     "id": "L1T1-07",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "A horn.",
+      "audio": "AU121"
+     },
+     "model": {
+      "text": "A horn.",
+      "audio": "AU121"
+     },
+     "image": "IM80",
+     "steps": [
+      {
+       "choices": [
+        "IM80",
+        "IM04",
+        "IM12"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T1-08",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Three, two, one!",
+      "audio": "AU31"
+     },
+     "model": {
+      "text": "Countdown.",
+      "audio": "AU11"
+     },
+     "image": "IM11",
+     "steps": [
+      {
+       "choices": [
+        "IM51",
+        "IM02",
+        "IM11"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-countdown"
+    },
+    {
+     "id": "L1T1-09",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Flag.",
+      "audio": "AU111"
+     },
+     "image": "IM79",
+     "steps": [
+      {
+       "choices": [
+        "flag",
+        "drum",
+        "ribbon"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-flag"
+    },
+    {
+     "id": "L1T1-10",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Drum.",
+      "audio": "AU04"
+     },
+     "image": "IM04",
+     "steps": [
+      {
+       "choices": [
+        "music",
+        "drum",
+        "clock"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": "v5-drum"
+    },
+    {
+     "id": "L1T1-11",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Party.",
+      "audio": "AU09"
+     },
+     "image": "IM09",
+     "steps": [
+      {
+       "choices": [
+        "clock",
+        "horn",
+        "party"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-party"
+    },
+    {
+     "id": "L1T1-12",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Ribbon.",
+      "audio": "AU16"
+     },
+     "image": "IM16",
+     "steps": [
+      {
+       "choices": [
+        "ribbon",
+        "drum",
+        "balloon"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-ribbon"
+    },
+    {
+     "id": "L1T1-13",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Balloon.",
+      "audio": "AU07"
+     },
+     "image": "IM07",
+     "steps": [
+      {
+       "choices": [
+        "party hat",
+        "balloon",
+        "ribbon"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": "v5-balloon"
+    },
+    {
+     "id": "L1T1-14",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Fireworks.",
+      "audio": "AU10"
+     },
+     "image": "IM10",
+     "steps": [
+      {
+       "choices": [
+        "countdown",
+        "music",
+        "fireworks"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-fireworks"
+    },
+    {
+     "id": "L1T1-15",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Clock.",
+      "audio": "AU02"
+     },
+     "image": "IM02",
+     "steps": [
+      {
+       "choices": [
+        "cloud",
+        "clock",
+        "clap"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": "v5-clock"
+    },
+    {
+     "id": "L1T1-16",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Mask.",
+      "audio": "AU110"
+     },
+     "image": "IM78",
+     "steps": [
+      {
+       "choices": [
+        "mask",
+        "party",
+        "flag"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-mask"
+    },
+    {
+     "id": "L1T1-17",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Mask.",
+      "audio": "AU110"
+     },
+     "image": "IM78",
+     "word": "mask",
+     "blanks": [
+      0,
+      1
+     ],
+     "steps": [
+      {
+       "choices": [
+        "m",
+        "n",
+        "w"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "o",
+        "a",
+        "i"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": "v5-mask"
+    },
+    {
+     "id": "L1T1-18",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Flag.",
+      "audio": "AU111"
+     },
+     "image": "IM79",
+     "word": "flag",
+     "blanks": [
+      1,
+      2
+     ],
+     "steps": [
+      {
+       "choices": [
+        "r",
+        "l",
+        "i"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "o",
+        "u",
+        "a"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-flag"
+    },
+    {
+     "id": "L1T1-19",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Horn.",
+      "audio": "AU112"
+     },
+     "image": "IM80",
+     "word": "horn",
+     "blanks": [
+      1,
+      2
+     ],
+     "steps": [
+      {
+       "choices": [
+        "i",
+        "u",
+        "o"
+       ],
+       "answer": 2
+      },
+      {
+       "choices": [
+        "r",
+        "l",
+        "n"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-horn"
+    },
+    {
+     "id": "L1T1-20",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Drum.",
+      "audio": "AU04"
+     },
+     "image": "IM04",
+     "word": "drum",
+     "blanks": [
+      1,
+      2
+     ],
+     "steps": [
+      {
+       "choices": [
+        "r",
+        "l",
+        "n"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "e",
+        "u",
+        "a"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": "v5-drum"
+    },
+    {
+     "id": "L1T1-21",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "A blue flag.",
+      "audio": "AU122"
+     },
+     "model": {
+      "text": "A blue flag.",
+      "audio": "AU122"
+     },
+     "image": "IM89",
+     "steps": [
+      {
+       "choices": [
+        "IM79",
+        "IM04",
+        "IM89"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T1-22",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Party hat.",
+      "audio": "AU08"
+     },
+     "image": "IM08",
+     "steps": [
+      {
+       "choices": [
+        "balloon",
+        "party hat",
+        "party"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": "v5-party-hat"
+    },
+    {
+     "id": "L1T1-23",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "A blue mask and a red flag.",
+      "audio": "AU123"
+     },
+     "model": {
+      "text": "A blue mask and a red flag.",
+      "audio": "AU123"
+     },
+     "image": "IM94",
+     "steps": [
+      {
+       "choices": [
+        "IM94",
+        "IM93",
+        "IM96"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T1-24",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Countdown.",
+      "audio": "AU11"
+     },
+     "image": "IM11",
+     "steps": [
+      {
+       "choices": [
+        "clock",
+        "fireworks",
+        "countdown"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-countdown"
+    },
+    {
+     "id": "L1T1-25",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "A red drum.",
+      "audio": "AU36"
+     },
+     "model": {
+      "text": "A red drum.",
+      "audio": "AU36"
+     },
+     "image": "IM25",
+     "steps": [
+      {
+       "choices": [
+        "IM79",
+        "IM25",
+        "IM04"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T1-26",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Music.",
+      "audio": "AU12"
+     },
+     "image": "IM12",
+     "steps": [
+      {
+       "choices": [
+        "music",
+        "horn",
+        "party"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-music"
+    },
+    {
+     "id": "L1T1-27",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "A yellow mask and a blue flag.",
+      "audio": "AU124"
+     },
+     "model": {
+      "text": "A yellow mask and a blue flag.",
+      "audio": "AU124"
+     },
+     "image": "IM95",
+     "steps": [
+      {
+       "choices": [
+        "IM93",
+        "IM96",
+        "IM95"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T1-28",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What colour is the mask?",
+      "audio": "AU125"
+     },
+     "model": {
+      "text": "Yellow.",
+      "audio": "AU39"
+     },
+     "image": "IM93",
+     "steps": [
+      {
+       "choices": [
+        "blue",
+        "yellow",
+        "red"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    }
+   ]
+  },
+  {
+   "id": "hello-2027-l1-2",
+   "grade": 1,
+   "unit": 0,
+   "lesson": 2,
+   "level": 1,
+   "turn": 2,
+   "label": "Lớp 1–2",
+   "title": "Hello 2027!",
+   "title_vi": "New Year Party · Lượt 2",
+   "items": [
+    {
+     "id": "v5-balloon",
+     "text": "balloon",
+     "vi": "bóng bay",
+     "image": "IM07",
+     "audio": "AU07"
+    },
+    {
+     "id": "v5-clock",
+     "text": "clock",
+     "vi": "đồng hồ",
+     "image": "IM02",
+     "audio": "AU02"
+    },
+    {
+     "id": "v5-drum",
+     "text": "drum",
+     "vi": "trống",
+     "image": "IM04",
+     "audio": "AU04"
+    },
+    {
+     "id": "v5-party-hat",
+     "text": "party hat",
+     "vi": "mũ dự tiệc",
+     "image": "IM08",
+     "audio": "AU08"
+    },
+    {
+     "id": "v5-party",
+     "text": "party",
+     "vi": "bữa tiệc",
+     "image": "IM09",
+     "audio": "AU09"
+    },
+    {
+     "id": "v5-fireworks",
+     "text": "fireworks",
+     "vi": "pháo hoa",
+     "image": "IM10",
+     "audio": "AU10"
+    },
+    {
+     "id": "v5-countdown",
+     "text": "countdown",
+     "vi": "đếm ngược",
+     "image": "IM11",
+     "audio": "AU11"
+    },
+    {
+     "id": "v5-music",
+     "text": "music",
+     "vi": "âm nhạc",
+     "image": "IM12",
+     "audio": "AU12"
+    },
+    {
+     "id": "v5-mask",
+     "text": "mask",
+     "vi": "mặt nạ",
+     "image": "IM78",
+     "audio": "AU110"
+    },
+    {
+     "id": "v5-flag",
+     "text": "flag",
+     "vi": "lá cờ",
+     "image": "IM79",
+     "audio": "AU111"
+    },
+    {
+     "id": "v5-horn",
+     "text": "horn",
+     "vi": "kèn tiệc",
+     "image": "IM80",
+     "audio": "AU112"
+    },
+    {
+     "id": "v5-ribbon",
+     "text": "ribbon",
+     "vi": "ruy băng",
+     "image": "IM16",
+     "audio": "AU16"
+    }
+   ],
+   "rounds": [
+    {
+     "round_id": 1,
+     "mascot": "hedgehog",
+     "mode": "LISTEN_IMAGE",
+     "count": 8,
+     "title": "Vòng 1: Giải cứu Nhím",
+     "hint": "Nghe và bắn bong bóng có hình đúng!"
+    },
+    {
+     "round_id": 2,
+     "mascot": "fox",
+     "mode": "IMAGE_WORD",
+     "count": 8,
+     "title": "Vòng 2: Giải cứu Cáo",
+     "hint": "Nhìn hình và bắn bong bóng có chữ đúng!"
+    },
+    {
+     "round_id": 3,
+     "mascot": "hippo",
+     "mode": "SPELL_LETTERS",
+     "count": 4,
+     "title": "Vòng 3: Giải cứu Hà Mã",
+     "hint": "Bắn chữ cái còn thiếu để ghép từ!"
+    },
+    {
+     "round_id": 4,
+     "mascot": "monkey",
+     "mode": "MIXED_ORDER",
+     "count": 8,
+     "title": "Vòng 4: Giải cứu Khỉ",
+     "hint": "Lúc nghe chọn hình, lúc nhìn hình chọn chữ!"
+    }
+   ],
+   "questions": [
+    {
+     "id": "L1T2-01",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Find the blue balloon.",
+      "audio": "AU40"
+     },
+     "model": {
+      "text": "A blue balloon.",
+      "audio": "AU106"
+     },
+     "image": "IM26",
+     "steps": [
+      {
+       "choices": [
+        "IM07",
+        "IM04",
+        "IM26"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-02",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "I see two flags.",
+      "audio": "AU126"
+     },
+     "model": {
+      "text": "I see two flags.",
+      "audio": "AU126"
+     },
+     "image": "IM90",
+     "steps": [
+      {
+       "choices": [
+        "IM30",
+        "IM90",
+        "IM91"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-03",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "A party hat.",
+      "audio": "AU42"
+     },
+     "model": {
+      "text": "A party hat.",
+      "audio": "AU42"
+     },
+     "image": "IM27",
+     "steps": [
+      {
+       "choices": [
+        "IM27",
+        "IM79",
+        "IM25"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-04",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "A yellow mask and a red flag.",
+      "audio": "AU127"
+     },
+     "model": {
+      "text": "A yellow mask and a red flag.",
+      "audio": "AU127"
+     },
+     "image": "IM93",
+     "steps": [
+      {
+       "choices": [
+        "IM94",
+        "IM95",
+        "IM93"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-05",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Find the blue drum.",
+      "audio": "AU44"
+     },
+     "model": {
+      "text": "A blue drum.",
+      "audio": "AU107"
+     },
+     "image": "IM04",
+     "steps": [
+      {
+       "choices": [
+        "IM04",
+        "IM25",
+        "IM26"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-06",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Two red balloons and one blue balloon.",
+      "audio": "AU45"
+     },
+     "model": {
+      "text": "Two red balloons and one blue balloon.",
+      "audio": "AU45"
+     },
+     "image": "IM59",
+     "steps": [
+      {
+       "choices": [
+        "IM31",
+        "IM59",
+        "IM72"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-07",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "A ribbon.",
+      "audio": "AU128"
+     },
+     "model": {
+      "text": "A ribbon.",
+      "audio": "AU128"
+     },
+     "image": "IM16",
+     "steps": [
+      {
+       "choices": [
+        "IM09",
+        "IM16",
+        "IM80"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-08",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Two party hats.",
+      "audio": "AU47"
+     },
+     "model": {
+      "text": "Two party hats.",
+      "audio": "AU47"
+     },
+     "image": "IM32",
+     "steps": [
+      {
+       "choices": [
+        "IM32",
+        "IM08",
+        "IM92"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-09",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Blue mask.",
+      "audio": "AU129"
+     },
+     "image": "IM88",
+     "steps": [
+      {
+       "choices": [
+        "yellow mask",
+        "blue mask",
+        "blue hat"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-10",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Blue flag.",
+      "audio": "AU130"
+     },
+     "image": "IM89",
+     "steps": [
+      {
+       "choices": [
+        "blue hat",
+        "red flag",
+        "blue flag"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-11",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Two balloons.",
+      "audio": "AU50"
+     },
+     "image": "IM30",
+     "steps": [
+      {
+       "choices": [
+        "two balloons",
+        "two flags",
+        "one balloon"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-12",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Hat.",
+      "audio": "AU51"
+     },
+     "image": "IM27",
+     "steps": [
+      {
+       "choices": [
+        "drum",
+        "hat",
+        "horn"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-13",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Three flags.",
+      "audio": "AU131"
+     },
+     "image": "IM91",
+     "steps": [
+      {
+       "choices": [
+        "two flags",
+        "three hats",
+        "three flags"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-14",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Drum.",
+      "audio": "AU04"
+     },
+     "image": "IM25",
+     "steps": [
+      {
+       "choices": [
+        "drum",
+        "horn",
+        "clock"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-drum"
+    },
+    {
+     "id": "L1T2-15",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Two masks.",
+      "audio": "AU132"
+     },
+     "image": "IM92",
+     "steps": [
+      {
+       "choices": [
+        "one mask",
+        "two hats",
+        "two masks"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-16",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Balloon.",
+      "audio": "AU07"
+     },
+     "image": "IM26",
+     "steps": [
+      {
+       "choices": [
+        "ball",
+        "balloon",
+        "banner"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": "v5-balloon"
+    },
+    {
+     "id": "L1T2-17",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Party.",
+      "audio": "AU09"
+     },
+     "image": "IM09",
+     "word": "party",
+     "blanks": [
+      1,
+      4
+     ],
+     "steps": [
+      {
+       "choices": [
+        "o",
+        "a",
+        "i"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "d",
+        "g",
+        "y"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-party"
+    },
+    {
+     "id": "L1T2-18",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Clock.",
+      "audio": "AU02"
+     },
+     "image": "IM02",
+     "word": "clock",
+     "blanks": [
+      1,
+      3
+     ],
+     "steps": [
+      {
+       "choices": [
+        "i",
+        "r",
+        "l"
+       ],
+       "answer": 2
+      },
+      {
+       "choices": [
+        "c",
+        "k",
+        "s"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-clock"
+    },
+    {
+     "id": "L1T2-19",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Ribbon.",
+      "audio": "AU16"
+     },
+     "image": "IM16",
+     "word": "ribbon",
+     "blanks": [
+      2,
+      3
+     ],
+     "steps": [
+      {
+       "choices": [
+        "b",
+        "d",
+        "p"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "p",
+        "b",
+        "d"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": "v5-ribbon"
+    },
+    {
+     "id": "L1T2-20",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Balloon.",
+      "audio": "AU07"
+     },
+     "image": "IM07",
+     "word": "balloon",
+     "blanks": [
+      2,
+      5
+     ],
+     "steps": [
+      {
+       "choices": [
+        "r",
+        "l",
+        "i"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "e",
+        "i",
+        "o"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-balloon"
+    },
+    {
+     "id": "L1T2-21",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "The children are at a party.",
+      "audio": "AU54"
+     },
+     "model": {
+      "text": "The children are at a party.",
+      "audio": "AU54"
+     },
+     "image": "IM09",
+     "steps": [
+      {
+       "choices": [
+        "IM09",
+        "IM12",
+        "IM02"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-22",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Two hats.",
+      "audio": "AU55"
+     },
+     "image": "IM32",
+     "steps": [
+      {
+       "choices": [
+        "one hat",
+        "two flags",
+        "two hats"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-23",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Find the red horn.",
+      "audio": "AU133"
+     },
+     "model": {
+      "text": "A red horn.",
+      "audio": "AU134"
+     },
+     "image": "IM97",
+     "steps": [
+      {
+       "choices": [
+        "IM25",
+        "IM97",
+        "IM80"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-24",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Two flags.",
+      "audio": "AU135"
+     },
+     "image": "IM90",
+     "steps": [
+      {
+       "choices": [
+        "two flags",
+        "three flags",
+        "two hats"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-25",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Four, three, two!",
+      "audio": "AU58"
+     },
+     "model": {
+      "text": "Four, three, two!",
+      "audio": "AU58"
+     },
+     "image": "IM50",
+     "steps": [
+      {
+       "choices": [
+        "IM73",
+        "IM74",
+        "IM50"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-26",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What colour is the flag?",
+      "audio": "AU136"
+     },
+     "model": {
+      "text": "Blue.",
+      "audio": "AU60"
+     },
+     "image": "IM95",
+     "steps": [
+      {
+       "choices": [
+        "yellow",
+        "blue",
+        "red"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-27",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Fireworks light up the sky.",
+      "audio": "AU61"
+     },
+     "model": {
+      "text": "Fireworks light up the sky.",
+      "audio": "AU61"
+     },
+     "image": "IM10",
+     "steps": [
+      {
+       "choices": [
+        "IM10",
+        "IM11",
+        "IM79"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L1T2-28",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "How many balloons can you see?",
+      "audio": "AU62"
+     },
+     "model": {
+      "text": "Two balloons.",
+      "audio": "AU50"
+     },
+     "image": "IM30",
+     "steps": [
+      {
+       "choices": [
+        "three",
+        "one",
+        "two"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    }
+   ]
+  },
+  {
+   "id": "hello-2027-l2-1",
+   "grade": 3,
+   "unit": 0,
+   "lesson": 1,
+   "level": 2,
+   "turn": 1,
+   "label": "Lớp 3–5",
+   "title": "Hello 2027!",
+   "title_vi": "Let’s Celebrate! · Lượt 1",
+   "items": [
+    {
+     "id": "v5-countdown",
+     "text": "countdown",
+     "vi": "đếm ngược",
+     "image": "IM11",
+     "audio": "AU11"
+    },
+    {
+     "id": "v5-midnight",
+     "text": "midnight",
+     "vi": "nửa đêm",
+     "image": "IM15",
+     "audio": "AU15"
+    },
+    {
+     "id": "v5-fireworks",
+     "text": "fireworks",
+     "vi": "pháo hoa",
+     "image": "IM10",
+     "audio": "AU10"
+    },
+    {
+     "id": "v5-calendar",
+     "text": "calendar",
+     "vi": "lịch",
+     "image": "IM13",
+     "audio": "AU13"
+    },
+    {
+     "id": "v5-confetti",
+     "text": "confetti",
+     "vi": "giấy màu tung trong lễ hội",
+     "image": "IM14",
+     "audio": "AU14"
+    },
+    {
+     "id": "v5-banner",
+     "text": "banner",
+     "vi": "biểu ngữ",
+     "image": "IM17",
+     "audio": "AU17"
+    },
+    {
+     "id": "v5-invitation",
+     "text": "invitation",
+     "vi": "thiệp mời",
+     "image": "IM60",
+     "audio": "AU23"
+    },
+    {
+     "id": "v5-trumpet",
+     "text": "trumpet",
+     "vi": "kèn trumpet",
+     "image": "IM18",
+     "audio": "AU18"
+    },
+    {
+     "id": "v5-streamer",
+     "text": "streamer",
+     "vi": "dây giấy trang trí",
+     "image": "IM81",
+     "audio": "AU113"
+    },
+    {
+     "id": "v5-sparkler",
+     "text": "sparkler",
+     "vi": "que pháo sáng",
+     "image": "IM82",
+     "audio": "AU114"
+    },
+    {
+     "id": "v5-decorations",
+     "text": "decorations",
+     "vi": "đồ trang trí",
+     "image": "IM83",
+     "audio": "AU115"
+    },
+    {
+     "id": "v5-parade",
+     "text": "parade",
+     "vi": "đoàn diễu hành",
+     "image": "IM84",
+     "audio": "AU116"
+    },
+    {
+     "id": "v5-make-a-wish",
+     "text": "make a wish",
+     "vi": "ước một điều",
+     "image": "IM85",
+     "audio": "AU117"
+    },
+    {
+     "id": "v5-take-photos",
+     "text": "take photos",
+     "vi": "chụp ảnh",
+     "image": "IM61",
+     "audio": "AU24"
+    },
+    {
+     "id": "v5-cheer",
+     "text": "cheer",
+     "vi": "reo hò cổ vũ",
+     "image": "IM86",
+     "audio": "AU118"
+    },
+    {
+     "id": "v5-celebrate",
+     "text": "celebrate",
+     "vi": "ăn mừng",
+     "image": "IM87",
+     "audio": "AU119"
+    }
+   ],
+   "rounds": [
+    {
+     "round_id": 1,
+     "mascot": "hedgehog",
+     "mode": "LISTEN_IMAGE",
+     "count": 8,
+     "title": "Vòng 1: Giải cứu Nhím",
+     "hint": "Nghe và bắn bong bóng có hình đúng!"
+    },
+    {
+     "round_id": 2,
+     "mascot": "fox",
+     "mode": "IMAGE_WORD",
+     "count": 8,
+     "title": "Vòng 2: Giải cứu Cáo",
+     "hint": "Nhìn hình và bắn bong bóng có chữ đúng!"
+    },
+    {
+     "round_id": 3,
+     "mascot": "hippo",
+     "mode": "SPELL_LETTERS",
+     "count": 4,
+     "title": "Vòng 3: Giải cứu Hà Mã",
+     "hint": "Bắn chữ cái còn thiếu để ghép từ!"
+    },
+    {
+     "round_id": 4,
+     "mascot": "monkey",
+     "mode": "MIXED_ORDER",
+     "count": 8,
+     "title": "Vòng 4: Giải cứu Khỉ",
+     "hint": "Lúc nghe chọn hình, lúc nhìn hình chọn chữ!"
+    }
+   ],
+   "questions": [
+    {
+     "id": "L2T1-01",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Confetti.",
+      "audio": "AU14"
+     },
+     "model": {
+      "text": "Confetti.",
+      "audio": "AU14"
+     },
+     "image": "IM14",
+     "steps": [
+      {
+       "choices": [
+        "IM10",
+        "IM16",
+        "IM17",
+        "IM14"
+       ],
+       "answer": 3
+      }
+     ],
+     "item": "v5-confetti"
+    },
+    {
+     "id": "L2T1-02",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "It's midnight.",
+      "audio": "AU64"
+     },
+     "model": {
+      "text": "It's midnight.",
+      "audio": "AU64"
+     },
+     "image": "IM15",
+     "steps": [
+      {
+       "choices": [
+        "IM36",
+        "IM15",
+        "IM34",
+        "IM35"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T1-03",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "An invitation to the party.",
+      "audio": "AU65"
+     },
+     "model": {
+      "text": "Invitation.",
+      "audio": "AU23"
+     },
+     "image": "IM60",
+     "steps": [
+      {
+       "choices": [
+        "IM17",
+        "IM16",
+        "IM60",
+        "IM13"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-invitation"
+    },
+    {
+     "id": "L2T1-04",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "A trumpet.",
+      "audio": "AU66"
+     },
+     "model": {
+      "text": "A trumpet.",
+      "audio": "AU66"
+     },
+     "image": "IM18",
+     "steps": [
+      {
+       "choices": [
+        "IM18",
+        "IM22",
+        "IM04",
+        "IM13"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T1-05",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "The girl in red is singing.",
+      "audio": "AU67"
+     },
+     "model": {
+      "text": "The girl in red is singing.",
+      "audio": "AU67"
+     },
+     "image": "IM52",
+     "steps": [
+      {
+       "choices": [
+        "IM55",
+        "IM52",
+        "IM53",
+        "IM54"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T1-06",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Count backwards from three.",
+      "audio": "AU68"
+     },
+     "model": {
+      "text": "Countdown.",
+      "audio": "AU11"
+     },
+     "image": "IM11",
+     "steps": [
+      {
+       "choices": [
+        "IM51",
+        "IM49",
+        "IM17",
+        "IM11"
+       ],
+       "answer": 3
+      }
+     ],
+     "item": "v5-countdown"
+    },
+    {
+     "id": "L2T1-07",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Find the first day of January.",
+      "audio": "AU69"
+     },
+     "model": {
+      "text": "Calendar.",
+      "audio": "AU13"
+     },
+     "image": "IM13",
+     "steps": [
+      {
+       "choices": [
+        "IM13",
+        "IM02",
+        "IM11",
+        "IM17"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-calendar"
+    },
+    {
+     "id": "L2T1-08",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "One red balloon and three blue balloons.",
+      "audio": "AU70"
+     },
+     "model": {
+      "text": "One red balloon and three blue balloons.",
+      "audio": "AU70"
+     },
+     "image": "IM57",
+     "steps": [
+      {
+       "choices": [
+        "IM58",
+        "IM46",
+        "IM57",
+        "IM56"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T1-09",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Streamer.",
+      "audio": "AU113"
+     },
+     "image": "IM81",
+     "steps": [
+      {
+       "choices": [
+        "streamer",
+        "banner",
+        "confetti",
+        "trumpet"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-streamer"
+    },
+    {
+     "id": "L2T1-10",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What does she use the camera to do?",
+      "audio": "AU71"
+     },
+     "model": {
+      "text": "Take photos.",
+      "audio": "AU24"
+     },
+     "image": "IM61",
+     "steps": [
+      {
+       "choices": [
+        "dance",
+        "clap",
+        "take photos",
+        "sing"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-take-photos"
+    },
+    {
+     "id": "L2T1-11",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Sparkler.",
+      "audio": "AU114"
+     },
+     "image": "IM82",
+     "steps": [
+      {
+       "choices": [
+        "trumpet",
+        "banner",
+        "calendar",
+        "sparkler"
+       ],
+       "answer": 3
+      }
+     ],
+     "item": "v5-sparkler"
+    },
+    {
+     "id": "L2T1-12",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Parade.",
+      "audio": "AU116"
+     },
+     "image": "IM84",
+     "steps": [
+      {
+       "choices": [
+        "confetti",
+        "parade",
+        "calendar",
+        "invitation"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": "v5-parade"
+    },
+    {
+     "id": "L2T1-13",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Decorations.",
+      "audio": "AU115"
+     },
+     "image": "IM83",
+     "steps": [
+      {
+       "choices": [
+        "calendar",
+        "trumpet",
+        "decorations",
+        "fireworks"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-decorations"
+    },
+    {
+     "id": "L2T1-14",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "Where is the hat?",
+      "audio": "AU72"
+     },
+     "model": {
+      "text": "On the box.",
+      "audio": "AU73"
+     },
+     "image": "IM37",
+     "steps": [
+      {
+       "choices": [
+        "behind",
+        "on",
+        "in",
+        "beside"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T1-15",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What is the child about to do?",
+      "audio": "AU137"
+     },
+     "model": {
+      "text": "Make a wish.",
+      "audio": "AU117"
+     },
+     "image": "IM85",
+     "steps": [
+      {
+       "choices": [
+        "make a wish",
+        "take photos",
+        "dance",
+        "sing"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-make-a-wish"
+    },
+    {
+     "id": "L2T1-16",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "How many red balloons can you see?",
+      "audio": "AU76"
+     },
+     "model": {
+      "text": "Three red balloons.",
+      "audio": "AU77"
+     },
+     "image": "IM56",
+     "steps": [
+      {
+       "choices": [
+        "four",
+        "two",
+        "one",
+        "three"
+       ],
+       "answer": 3
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T1-17",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Parade.",
+      "audio": "AU116"
+     },
+     "image": "IM84",
+     "word": "parade",
+     "blanks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "steps": [
+      {
+       "choices": [
+        "d",
+        "g",
+        "p",
+        "b"
+       ],
+       "answer": 2
+      },
+      {
+       "choices": [
+        "u",
+        "e",
+        "i",
+        "a"
+       ],
+       "answer": 3
+      },
+      {
+       "choices": [
+        "h",
+        "r",
+        "l",
+        "n"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "o",
+        "u",
+        "a",
+        "i"
+       ],
+       "answer": 2
+      },
+      {
+       "choices": [
+        "d",
+        "b",
+        "p",
+        "m"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "i",
+        "e",
+        "u",
+        "a"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": "v5-parade"
+    },
+    {
+     "id": "L2T1-18",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Banner.",
+      "audio": "AU17"
+     },
+     "image": "IM17",
+     "word": "banner",
+     "blanks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "steps": [
+      {
+       "choices": [
+        "d",
+        "p",
+        "h",
+        "b"
+       ],
+       "answer": 3
+      },
+      {
+       "choices": [
+        "a",
+        "e",
+        "i",
+        "o"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "r",
+        "k",
+        "n",
+        "m"
+       ],
+       "answer": 2
+      },
+      {
+       "choices": [
+        "m",
+        "r",
+        "l",
+        "n"
+       ],
+       "answer": 3
+      },
+      {
+       "choices": [
+        "i",
+        "e",
+        "u",
+        "a"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "n",
+        "p",
+        "r",
+        "l"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-banner"
+    },
+    {
+     "id": "L2T1-19",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Cheer.",
+      "audio": "AU118"
+     },
+     "image": "IM86",
+     "word": "cheer",
+     "blanks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "steps": [
+      {
+       "choices": [
+        "c",
+        "k",
+        "s",
+        "l"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "n",
+        "h",
+        "l",
+        "m"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "o",
+        "u",
+        "a",
+        "e"
+       ],
+       "answer": 3
+      },
+      {
+       "choices": [
+        "e",
+        "u",
+        "a",
+        "i"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "n",
+        "p",
+        "r",
+        "l"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-cheer"
+    },
+    {
+     "id": "L2T1-20",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Trumpet.",
+      "audio": "AU18"
+     },
+     "image": "IM18",
+     "word": "trumpet",
+     "blanks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "steps": [
+      {
+       "choices": [
+        "k",
+        "t",
+        "f",
+        "d"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "n",
+        "m",
+        "r",
+        "l"
+       ],
+       "answer": 2
+      },
+      {
+       "choices": [
+        "u",
+        "o",
+        "a",
+        "e"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "p",
+        "m",
+        "n",
+        "w"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "b",
+        "d",
+        "r",
+        "p"
+       ],
+       "answer": 3
+      },
+      {
+       "choices": [
+        "e",
+        "o",
+        "u",
+        "a"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "d",
+        "s",
+        "t",
+        "f"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-trumpet"
+    },
+    {
+     "id": "L2T1-21",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Cheer for the runner!",
+      "audio": "AU138"
+     },
+     "model": {
+      "text": "Cheer.",
+      "audio": "AU118"
+     },
+     "image": "IM86",
+     "steps": [
+      {
+       "choices": [
+        "IM48",
+        "IM86",
+        "IM20",
+        "IM19"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": "v5-cheer"
+    },
+    {
+     "id": "L2T1-22",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Calendar.",
+      "audio": "AU13"
+     },
+     "image": "IM13",
+     "steps": [
+      {
+       "choices": [
+        "camera",
+        "countdown",
+        "confetti",
+        "calendar"
+       ],
+       "answer": 3
+      }
+     ],
+     "item": "v5-calendar"
+    },
+    {
+     "id": "L2T1-23",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "The girl is blowing up a balloon.",
+      "audio": "AU79"
+     },
+     "model": {
+      "text": "The girl is blowing up a balloon.",
+      "audio": "AU79"
+     },
+     "image": "IM41",
+     "steps": [
+      {
+       "choices": [
+        "IM43",
+        "IM44",
+        "IM41",
+        "IM42"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T1-24",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Confetti.",
+      "audio": "AU14"
+     },
+     "image": "IM14",
+     "steps": [
+      {
+       "choices": [
+        "confetti",
+        "fireworks",
+        "streamer",
+        "banner"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-confetti"
+    },
+    {
+     "id": "L2T1-25",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Fireworks burst high in the sky.",
+      "audio": "AU139"
+     },
+     "model": {
+      "text": "Fireworks burst high in the sky.",
+      "audio": "AU139"
+     },
+     "image": "IM10",
+     "steps": [
+      {
+       "choices": [
+        "IM82",
+        "IM14",
+        "IM81",
+        "IM10"
+       ],
+       "answer": 3
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T1-26",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What time is it?",
+      "audio": "AU81"
+     },
+     "model": {
+      "text": "It's midnight.",
+      "audio": "AU64"
+     },
+     "image": "IM15",
+     "steps": [
+      {
+       "choices": [
+        "midnight",
+        "noon",
+        "6 p.m.",
+        "9 p.m."
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-midnight"
+    },
+    {
+     "id": "L2T1-27",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "It's eleven fifty-five at night.",
+      "audio": "AU82"
+     },
+     "model": {
+      "text": "It's eleven fifty-five at night.",
+      "audio": "AU82"
+     },
+     "image": "IM62",
+     "steps": [
+      {
+       "choices": [
+        "IM69",
+        "IM62",
+        "IM63",
+        "IM68"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T1-28",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What do the friends do together for New Year?",
+      "audio": "AU140"
+     },
+     "model": {
+      "text": "They celebrate.",
+      "audio": "AU141"
+     },
+     "image": "IM87",
+     "steps": [
+      {
+       "choices": [
+        "read",
+        "sleep",
+        "celebrate",
+        "take photos"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-celebrate"
+    }
+   ]
+  },
+  {
+   "id": "hello-2027-l2-2",
+   "grade": 3,
+   "unit": 0,
+   "lesson": 2,
+   "level": 2,
+   "turn": 2,
+   "label": "Lớp 3–5",
+   "title": "Hello 2027!",
+   "title_vi": "Let’s Celebrate! · Lượt 2",
+   "items": [
+    {
+     "id": "v5-countdown",
+     "text": "countdown",
+     "vi": "đếm ngược",
+     "image": "IM11",
+     "audio": "AU11"
+    },
+    {
+     "id": "v5-midnight",
+     "text": "midnight",
+     "vi": "nửa đêm",
+     "image": "IM15",
+     "audio": "AU15"
+    },
+    {
+     "id": "v5-fireworks",
+     "text": "fireworks",
+     "vi": "pháo hoa",
+     "image": "IM10",
+     "audio": "AU10"
+    },
+    {
+     "id": "v5-calendar",
+     "text": "calendar",
+     "vi": "lịch",
+     "image": "IM13",
+     "audio": "AU13"
+    },
+    {
+     "id": "v5-confetti",
+     "text": "confetti",
+     "vi": "giấy màu tung trong lễ hội",
+     "image": "IM14",
+     "audio": "AU14"
+    },
+    {
+     "id": "v5-banner",
+     "text": "banner",
+     "vi": "biểu ngữ",
+     "image": "IM17",
+     "audio": "AU17"
+    },
+    {
+     "id": "v5-invitation",
+     "text": "invitation",
+     "vi": "thiệp mời",
+     "image": "IM60",
+     "audio": "AU23"
+    },
+    {
+     "id": "v5-trumpet",
+     "text": "trumpet",
+     "vi": "kèn trumpet",
+     "image": "IM18",
+     "audio": "AU18"
+    },
+    {
+     "id": "v5-streamer",
+     "text": "streamer",
+     "vi": "dây giấy trang trí",
+     "image": "IM81",
+     "audio": "AU113"
+    },
+    {
+     "id": "v5-sparkler",
+     "text": "sparkler",
+     "vi": "que pháo sáng",
+     "image": "IM82",
+     "audio": "AU114"
+    },
+    {
+     "id": "v5-decorations",
+     "text": "decorations",
+     "vi": "đồ trang trí",
+     "image": "IM83",
+     "audio": "AU115"
+    },
+    {
+     "id": "v5-parade",
+     "text": "parade",
+     "vi": "đoàn diễu hành",
+     "image": "IM84",
+     "audio": "AU116"
+    },
+    {
+     "id": "v5-make-a-wish",
+     "text": "make a wish",
+     "vi": "ước một điều",
+     "image": "IM85",
+     "audio": "AU117"
+    },
+    {
+     "id": "v5-take-photos",
+     "text": "take photos",
+     "vi": "chụp ảnh",
+     "image": "IM61",
+     "audio": "AU24"
+    },
+    {
+     "id": "v5-cheer",
+     "text": "cheer",
+     "vi": "reo hò cổ vũ",
+     "image": "IM86",
+     "audio": "AU118"
+    },
+    {
+     "id": "v5-celebrate",
+     "text": "celebrate",
+     "vi": "ăn mừng",
+     "image": "IM87",
+     "audio": "AU119"
+    }
+   ],
+   "rounds": [
+    {
+     "round_id": 1,
+     "mascot": "hedgehog",
+     "mode": "LISTEN_IMAGE",
+     "count": 8,
+     "title": "Vòng 1: Giải cứu Nhím",
+     "hint": "Nghe và bắn bong bóng có hình đúng!"
+    },
+    {
+     "round_id": 2,
+     "mascot": "fox",
+     "mode": "IMAGE_WORD",
+     "count": 8,
+     "title": "Vòng 2: Giải cứu Cáo",
+     "hint": "Nhìn hình và bắn bong bóng có chữ đúng!"
+    },
+    {
+     "round_id": 3,
+     "mascot": "hippo",
+     "mode": "SPELL_LETTERS",
+     "count": 4,
+     "title": "Vòng 3: Giải cứu Hà Mã",
+     "hint": "Bắn chữ cái còn thiếu để ghép từ!"
+    },
+    {
+     "round_id": 4,
+     "mascot": "monkey",
+     "mode": "MIXED_ORDER",
+     "count": 8,
+     "title": "Vòng 4: Giải cứu Khỉ",
+     "hint": "Lúc nghe chọn hình, lúc nhìn hình chọn chữ!"
+    }
+   ],
+   "questions": [
+    {
+     "id": "L2T2-01",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "The boy in red is singing.",
+      "audio": "AU84"
+     },
+     "model": {
+      "text": "The boy in red is singing.",
+      "audio": "AU84"
+     },
+     "image": "IM55",
+     "steps": [
+      {
+       "choices": [
+        "IM55",
+        "IM52",
+        "IM70",
+        "IM71"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-02",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "It's nine o'clock at night.",
+      "audio": "AU85"
+     },
+     "model": {
+      "text": "It's nine o'clock at night.",
+      "audio": "AU85"
+     },
+     "image": "IM35",
+     "steps": [
+      {
+       "choices": [
+        "IM15",
+        "IM34",
+        "IM35",
+        "IM36"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-03",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Two red balloons and two blue balloons.",
+      "audio": "AU86"
+     },
+     "model": {
+      "text": "Two red balloons and two blue balloons.",
+      "audio": "AU86"
+     },
+     "image": "IM58",
+     "steps": [
+      {
+       "choices": [
+        "IM46",
+        "IM56",
+        "IM57",
+        "IM58"
+       ],
+       "answer": 3
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-04",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "The hat is beside the box.",
+      "audio": "AU87"
+     },
+     "model": {
+      "text": "The hat is beside the box.",
+      "audio": "AU87"
+     },
+     "image": "IM39",
+     "steps": [
+      {
+       "choices": [
+        "IM40",
+        "IM39",
+        "IM37",
+        "IM38"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-05",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "Count down from three to one.",
+      "audio": "AU88"
+     },
+     "model": {
+      "text": "Countdown.",
+      "audio": "AU11"
+     },
+     "image": "IM11",
+     "steps": [
+      {
+       "choices": [
+        "IM77",
+        "IM51",
+        "IM11",
+        "IM76"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-countdown"
+    },
+    {
+     "id": "L2T2-06",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "The child closes both eyes and makes a wish.",
+      "audio": "AU142"
+     },
+     "model": {
+      "text": "Make a wish.",
+      "audio": "AU117"
+     },
+     "image": "IM85",
+     "steps": [
+      {
+       "choices": [
+        "IM85",
+        "IM61",
+        "IM86",
+        "IM19"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-make-a-wish"
+    },
+    {
+     "id": "L2T2-07",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "She takes photos at the party.",
+      "audio": "AU143"
+     },
+     "model": {
+      "text": "She's taking photos.",
+      "audio": "AU144"
+     },
+     "image": "IM61",
+     "steps": [
+      {
+       "choices": [
+        "IM86",
+        "IM61",
+        "IM85",
+        "IM19"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-08",
+     "round": 1,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "The boy is holding a balloon by its string.",
+      "audio": "AU91"
+     },
+     "model": {
+      "text": "The boy is holding a balloon by its string.",
+      "audio": "AU91"
+     },
+     "image": "IM44",
+     "steps": [
+      {
+       "choices": [
+        "IM43",
+        "IM41",
+        "IM42",
+        "IM44"
+       ],
+       "answer": 3
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-09",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "Where is the hat?",
+      "audio": "AU72"
+     },
+     "model": {
+      "text": "In the box.",
+      "audio": "AU92"
+     },
+     "image": "IM38",
+     "steps": [
+      {
+       "choices": [
+        "beside",
+        "in",
+        "on",
+        "behind"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-10",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What time is it?",
+      "audio": "AU81"
+     },
+     "model": {
+      "text": "It's noon.",
+      "audio": "AU93"
+     },
+     "image": "IM34",
+     "steps": [
+      {
+       "choices": [
+        "midnight",
+        "9 p.m.",
+        "6 p.m.",
+        "noon"
+       ],
+       "answer": 3
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-11",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What is the child doing?",
+      "audio": "AU145"
+     },
+     "model": {
+      "text": "The child is cheering.",
+      "audio": "AU146"
+     },
+     "image": "IM86",
+     "steps": [
+      {
+       "choices": [
+        "cheering",
+        "dancing",
+        "singing",
+        "sleeping"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-12",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "How many blue balloons can you see?",
+      "audio": "AU94"
+     },
+     "model": {
+      "text": "Four blue balloons.",
+      "audio": "AU80"
+     },
+     "image": "IM75",
+     "steps": [
+      {
+       "choices": [
+        "five",
+        "two",
+        "four",
+        "three"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-13",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What is she doing?",
+      "audio": "AU74"
+     },
+     "model": {
+      "text": "She's taking photos.",
+      "audio": "AU144"
+     },
+     "image": "IM61",
+     "steps": [
+      {
+       "choices": [
+        "singing",
+        "dancing",
+        "clapping",
+        "taking photos"
+       ],
+       "answer": 3
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-14",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Banner.",
+      "audio": "AU17"
+     },
+     "image": "IM17",
+     "steps": [
+      {
+       "choices": [
+        "ribbon",
+        "countdown",
+        "banner",
+        "calendar"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-banner"
+    },
+    {
+     "id": "L2T2-15",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "Where is the hat?",
+      "audio": "AU72"
+     },
+     "model": {
+      "text": "Behind the box.",
+      "audio": "AU98"
+     },
+     "image": "IM40",
+     "steps": [
+      {
+       "choices": [
+        "on",
+        "behind",
+        "beside",
+        "in"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-16",
+     "round": 2,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What can you see?",
+      "audio": "AU32"
+     },
+     "model": {
+      "text": "Invitation.",
+      "audio": "AU23"
+     },
+     "image": "IM60",
+     "steps": [
+      {
+       "choices": [
+        "invitation",
+        "calendar",
+        "banner",
+        "countdown"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-invitation"
+    },
+    {
+     "id": "L2T2-17",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Calendar.",
+      "audio": "AU13"
+     },
+     "image": "IM13",
+     "word": "calendar",
+     "blanks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "steps": [
+      {
+       "choices": [
+        "k",
+        "s",
+        "h",
+        "c"
+       ],
+       "answer": 3
+      },
+      {
+       "choices": [
+        "a",
+        "e",
+        "i",
+        "o"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "r",
+        "k",
+        "l",
+        "i"
+       ],
+       "answer": 2
+      },
+      {
+       "choices": [
+        "o",
+        "u",
+        "a",
+        "e"
+       ],
+       "answer": 3
+      },
+      {
+       "choices": [
+        "p",
+        "n",
+        "m",
+        "r"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "p",
+        "r",
+        "d",
+        "b"
+       ],
+       "answer": 2
+      },
+      {
+       "choices": [
+        "a",
+        "i",
+        "o",
+        "u"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "s",
+        "r",
+        "l",
+        "n"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": "v5-calendar"
+    },
+    {
+     "id": "L2T2-18",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Confetti.",
+      "audio": "AU14"
+     },
+     "image": "IM14",
+     "word": "confetti",
+     "blanks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "steps": [
+      {
+       "choices": [
+        "c",
+        "k",
+        "s",
+        "l"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "u",
+        "o",
+        "e",
+        "i"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "m",
+        "r",
+        "l",
+        "n"
+       ],
+       "answer": 3
+      },
+      {
+       "choices": [
+        "f",
+        "v",
+        "t",
+        "m"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "i",
+        "o",
+        "e",
+        "a"
+       ],
+       "answer": 2
+      },
+      {
+       "choices": [
+        "f",
+        "d",
+        "p",
+        "t"
+       ],
+       "answer": 3
+      },
+      {
+       "choices": [
+        "r",
+        "t",
+        "f",
+        "d"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "a",
+        "e",
+        "i",
+        "u"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-confetti"
+    },
+    {
+     "id": "L2T2-19",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Streamer.",
+      "audio": "AU113"
+     },
+     "image": "IM81",
+     "word": "streamer",
+     "blanks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "steps": [
+      {
+       "choices": [
+        "m",
+        "s",
+        "k",
+        "l"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "d",
+        "l",
+        "t",
+        "f"
+       ],
+       "answer": 2
+      },
+      {
+       "choices": [
+        "r",
+        "l",
+        "n",
+        "m"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "o",
+        "e",
+        "a",
+        "i"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "i",
+        "o",
+        "u",
+        "a"
+       ],
+       "answer": 3
+      },
+      {
+       "choices": [
+        "m",
+        "n",
+        "w",
+        "s"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "a",
+        "i",
+        "e",
+        "u"
+       ],
+       "answer": 2
+      },
+      {
+       "choices": [
+        "l",
+        "n",
+        "w",
+        "r"
+       ],
+       "answer": 3
+      }
+     ],
+     "item": "v5-streamer"
+    },
+    {
+     "id": "L2T2-20",
+     "round": 3,
+     "kind": "SPELL_LETTERS",
+     "prompt": {
+      "text": "Spell the word.",
+      "audio": "AU33"
+     },
+     "model": {
+      "text": "Sparkler.",
+      "audio": "AU114"
+     },
+     "image": "IM82",
+     "word": "sparkler",
+     "blanks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "steps": [
+      {
+       "choices": [
+        "m",
+        "n",
+        "s",
+        "l"
+       ],
+       "answer": 2
+      },
+      {
+       "choices": [
+        "b",
+        "d",
+        "m",
+        "p"
+       ],
+       "answer": 3
+      },
+      {
+       "choices": [
+        "o",
+        "a",
+        "e",
+        "i"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "n",
+        "p",
+        "r",
+        "l"
+       ],
+       "answer": 2
+      },
+      {
+       "choices": [
+        "k",
+        "c",
+        "g",
+        "s"
+       ],
+       "answer": 0
+      },
+      {
+       "choices": [
+        "t",
+        "l",
+        "i",
+        "r"
+       ],
+       "answer": 1
+      },
+      {
+       "choices": [
+        "a",
+        "i",
+        "o",
+        "e"
+       ],
+       "answer": 3
+      },
+      {
+       "choices": [
+        "r",
+        "l",
+        "n",
+        "y"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": "v5-sparkler"
+    },
+    {
+     "id": "L2T2-21",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "The boy is blowing up a balloon.",
+      "audio": "AU99"
+     },
+     "model": {
+      "text": "The boy is blowing up a balloon.",
+      "audio": "AU99"
+     },
+     "image": "IM43",
+     "steps": [
+      {
+       "choices": [
+        "IM41",
+        "IM42",
+        "IM43",
+        "IM44"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-22",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What time is it?",
+      "audio": "AU81"
+     },
+     "model": {
+      "text": "It's six o'clock in the evening.",
+      "audio": "AU100"
+     },
+     "image": "IM36",
+     "steps": [
+      {
+       "choices": [
+        "6 p.m.",
+        "9 p.m.",
+        "midnight",
+        "noon"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-23",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "It's five minutes after midnight.",
+      "audio": "AU101"
+     },
+     "model": {
+      "text": "It's five minutes after midnight.",
+      "audio": "AU101"
+     },
+     "image": "IM63",
+     "steps": [
+      {
+       "choices": [
+        "IM62",
+        "IM68",
+        "IM69",
+        "IM63"
+       ],
+       "answer": 3
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-24",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What is she doing with the balloon?",
+      "audio": "AU96"
+     },
+     "model": {
+      "text": "She is holding it.",
+      "audio": "AU102"
+     },
+     "image": "IM42",
+     "steps": [
+      {
+       "choices": [
+        "catching",
+        "holding",
+        "blowing up",
+        "throwing"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-25",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "The parade is going down the street.",
+      "audio": "AU147"
+     },
+     "model": {
+      "text": "The parade is going down the street.",
+      "audio": "AU147"
+     },
+     "image": "IM84",
+     "steps": [
+      {
+       "choices": [
+        "IM84",
+        "IM83",
+        "IM61",
+        "IM15"
+       ],
+       "answer": 0
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-26",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What colour is the singer's shirt?",
+      "audio": "AU104"
+     },
+     "model": {
+      "text": "Blue.",
+      "audio": "AU60"
+     },
+     "image": "IM53",
+     "steps": [
+      {
+       "choices": [
+        "yellow",
+        "blue",
+        "red",
+        "green"
+       ],
+       "answer": 1
+      }
+     ],
+     "item": ""
+    },
+    {
+     "id": "L2T2-27",
+     "round": 4,
+     "kind": "LISTEN_IMAGE",
+     "prompt": {
+      "text": "They celebrate the new year together.",
+      "audio": "AU148"
+     },
+     "model": {
+      "text": "Celebrate.",
+      "audio": "AU119"
+     },
+     "image": "IM87",
+     "steps": [
+      {
+       "choices": [
+        "IM19",
+        "IM20",
+        "IM87",
+        "IM61"
+       ],
+       "answer": 2
+      }
+     ],
+     "item": "v5-celebrate"
+    },
+    {
+     "id": "L2T2-28",
+     "round": 4,
+     "kind": "IMAGE_WORD",
+     "prompt": {
+      "text": "What colour is the streamer?",
+      "audio": "AU149"
+     },
+     "model": {
+      "text": "Green.",
+      "audio": "AU150"
+     },
+     "image": "IM81",
+     "steps": [
+      {
+       "choices": [
+        "yellow",
+        "purple",
+        "red",
+        "green"
+       ],
+       "answer": 3
+      }
+     ],
+     "item": ""
+    }
+   ]
+  }
+ ]
 }

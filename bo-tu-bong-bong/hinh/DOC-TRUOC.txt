@@ -1,0 +1,1 @@
+Bỏ file hình của từ mới (PNG, JPG, WEBP) vào đây rồi ghi tên file vào cột Hình của sheet Từ vựng.

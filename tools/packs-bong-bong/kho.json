@@ -1,0 +1,325 @@
+{
+ "hinh": {
+  "IM02": "đồng hồ",
+  "IM04": "trống",
+  "IM07": "bóng bay",
+  "IM08": "mũ dự tiệc",
+  "IM09": "bữa tiệc",
+  "IM10": "pháo hoa",
+  "IM11": "đếm ngược",
+  "IM12": "âm nhạc",
+  "IM13": "lịch",
+  "IM14": "giấy màu tung trong lễ hội",
+  "IM15": "nửa đêm",
+  "IM16": "ruy băng",
+  "IM17": "biểu ngữ",
+  "IM18": "kèn trumpet",
+  "IM19": "nhảy múa",
+  "IM20": "vỗ tay",
+  "IM22": "máy ảnh",
+  "IM25": "trống đỏ",
+  "IM26": "bóng xanh",
+  "IM27": "mũ đỏ",
+  "IM30": "2 bóng đỏ",
+  "IM31": "3 bóng đỏ",
+  "IM32": "2 mũ xanh",
+  "IM34": "giữa trưa",
+  "IM35": "9 giờ tối",
+  "IM36": "6 giờ tối",
+  "IM37": "mũ trên hộp",
+  "IM38": "mũ trong hộp",
+  "IM39": "mũ cạnh hộp",
+  "IM40": "mũ sau hộp",
+  "IM41": "bé gái thổi bóng",
+  "IM42": "bé gái cầm bóng",
+  "IM43": "bé trai thổi bóng",
+  "IM44": "bé trai cầm bóng",
+  "IM46": "4 bóng xanh",
+  "IM48": "vẫy tay",
+  "IM49": "đếm từ 5",
+  "IM50": "đếm từ 4",
+  "IM51": "đếm lên",
+  "IM52": "bé gái áo đỏ hát",
+  "IM53": "bé gái áo xanh hát",
+  "IM54": "bé gái áo đỏ vỗ tay",
+  "IM55": "bé trai áo đỏ hát",
+  "IM56": "3 đỏ và 1 xanh",
+  "IM57": "1 đỏ và 3 xanh",
+  "IM58": "2 đỏ và 2 xanh",
+  "IM59": "2 đỏ và 1 xanh",
+  "IM60": "thiệp mời",
+  "IM61": "chụp ảnh",
+  "IM62": "23 giờ 55",
+  "IM63": "0 giờ 05",
+  "IM68": "0 giờ",
+  "IM69": "23 giờ 05",
+  "IM70": "bé trai áo xanh hát",
+  "IM71": "bé trai áo đỏ vỗ tay",
+  "IM72": "1 bóng đỏ, 2 xanh",
+  "IM73": "4 → 2 → 3",
+  "IM74": "3 → 4 → 2",
+  "IM75": "4 bóng xanh, 1 đỏ",
+  "IM76": "3 → 1 → 2",
+  "IM77": "2 → 3 → 1",
+  "IM78": "mặt nạ",
+  "IM79": "lá cờ",
+  "IM80": "kèn tiệc",
+  "IM81": "dây giấy trang trí",
+  "IM82": "que pháo sáng",
+  "IM83": "đồ trang trí",
+  "IM84": "đoàn diễu hành",
+  "IM85": "ước một điều",
+  "IM86": "reo hò cổ vũ",
+  "IM87": "ăn mừng",
+  "IM88": "mặt nạ xanh",
+  "IM89": "cờ xanh",
+  "IM90": "2 cờ đỏ",
+  "IM91": "3 cờ đỏ",
+  "IM92": "2 mặt nạ vàng",
+  "IM93": "mặt nạ vàng, cờ đỏ",
+  "IM94": "mặt nạ xanh, cờ đỏ",
+  "IM95": "mặt nạ vàng, cờ xanh",
+  "IM96": "mặt nạ xanh, cờ xanh",
+  "IM97": "kèn tiệc đỏ",
+  "gift": "món quà (hình cũ)",
+  "cake": "bánh kem (hình cũ)",
+  "party": "bữa tiệc (hình cũ)",
+  "family": "gia đình (hình cũ)",
+  "lantern": "đèn lồng (hình cũ)",
+  "fireworks": "pháo hoa (hình cũ)",
+  "lion-dance": "múa lân (hình cũ)",
+  "lucky-money": "lì xì (hình cũ)",
+  "peach-blossom": "hoa đào (hình cũ)",
+  "happy-new-year": "Chúc mừng năm mới (hình cũ)"
+ },
+ "tieng": {
+  "AU02": "Clock.",
+  "AU04": "Drum.",
+  "AU07": "Balloon.",
+  "AU08": "Party hat.",
+  "AU09": "Party.",
+  "AU10": "Fireworks.",
+  "AU11": "Countdown.",
+  "AU12": "Music.",
+  "AU13": "Calendar.",
+  "AU14": "Confetti.",
+  "AU15": "Midnight.",
+  "AU16": "Ribbon.",
+  "AU17": "Banner.",
+  "AU18": "Trumpet.",
+  "AU23": "Invitation.",
+  "AU24": "Take photos.",
+  "AU25": "A balloon.",
+  "AU26": "It tells us the time.",
+  "AU27": "A blue party hat.",
+  "AU29": "Find the music notes.",
+  "AU31": "Three, two, one!",
+  "AU32": "What can you see?",
+  "AU33": "Spell the word.",
+  "AU36": "A red drum.",
+  "AU39": "Yellow.",
+  "AU40": "Find the blue balloon.",
+  "AU42": "A party hat.",
+  "AU44": "Find the blue drum.",
+  "AU45": "Two red balloons and one blue balloon.",
+  "AU47": "Two party hats.",
+  "AU50": "Two balloons.",
+  "AU51": "Hat.",
+  "AU54": "The children are at a party.",
+  "AU55": "Two hats.",
+  "AU58": "Four, three, two!",
+  "AU60": "Blue.",
+  "AU61": "Fireworks light up the sky.",
+  "AU62": "How many balloons can you see?",
+  "AU64": "It's midnight.",
+  "AU65": "An invitation to the party.",
+  "AU66": "A trumpet.",
+  "AU67": "The girl in red is singing.",
+  "AU68": "Count backwards from three.",
+  "AU69": "Find the first day of January.",
+  "AU70": "One red balloon and three blue balloons.",
+  "AU71": "What does she use the camera to do?",
+  "AU72": "Where is the hat?",
+  "AU73": "On the box.",
+  "AU74": "What is she doing?",
+  "AU76": "How many red balloons can you see?",
+  "AU77": "Three red balloons.",
+  "AU79": "The girl is blowing up a balloon.",
+  "AU80": "Four blue balloons.",
+  "AU81": "What time is it?",
+  "AU82": "It's eleven fifty-five at night.",
+  "AU84": "The boy in red is singing.",
+  "AU85": "It's nine o'clock at night.",
+  "AU86": "Two red balloons and two blue balloons.",
+  "AU87": "The hat is beside the box.",
+  "AU88": "Count down from three to one.",
+  "AU91": "The boy is holding a balloon by its string.",
+  "AU92": "In the box.",
+  "AU93": "It's noon.",
+  "AU94": "How many blue balloons can you see?",
+  "AU96": "What is she doing with the balloon?",
+  "AU98": "Behind the box.",
+  "AU99": "The boy is blowing up a balloon.",
+  "AU100": "It's six o'clock in the evening.",
+  "AU101": "It's five minutes after midnight.",
+  "AU102": "She is holding it.",
+  "AU104": "What colour is the singer's shirt?",
+  "AU106": "A blue balloon.",
+  "AU107": "A blue drum.",
+  "AU110": "Mask.",
+  "AU111": "Flag.",
+  "AU112": "Horn.",
+  "AU113": "Streamer.",
+  "AU114": "Sparkler.",
+  "AU115": "Decorations.",
+  "AU116": "Parade.",
+  "AU117": "Make a wish.",
+  "AU118": "Cheer.",
+  "AU119": "Celebrate.",
+  "AU120": "A mask.",
+  "AU121": "A horn.",
+  "AU122": "A blue flag.",
+  "AU123": "A blue mask and a red flag.",
+  "AU124": "A yellow mask and a blue flag.",
+  "AU125": "What colour is the mask?",
+  "AU126": "I see two flags.",
+  "AU127": "A yellow mask and a red flag.",
+  "AU128": "A ribbon.",
+  "AU129": "Blue mask.",
+  "AU130": "Blue flag.",
+  "AU131": "Three flags.",
+  "AU132": "Two masks.",
+  "AU133": "Find the red horn.",
+  "AU134": "A red horn.",
+  "AU135": "Two flags.",
+  "AU136": "What colour is the flag?",
+  "AU137": "What is the child about to do?",
+  "AU138": "Cheer for the runner!",
+  "AU139": "Fireworks burst high in the sky.",
+  "AU140": "What do the friends do together for New Year?",
+  "AU141": "They celebrate.",
+  "AU142": "The child closes both eyes and makes a wish.",
+  "AU143": "She takes photos at the party.",
+  "AU144": "She's taking photos.",
+  "AU145": "What is the child doing?",
+  "AU146": "The child is cheering.",
+  "AU147": "The parade is going down the street.",
+  "AU148": "They celebrate the new year together.",
+  "AU149": "What colour is the streamer?",
+  "AU150": "Green.",
+  "gift": "gift",
+  "cake": "cake",
+  "party": "party",
+  "family": "family",
+  "lantern": "lantern",
+  "fireworks": "fireworks",
+  "lion-dance": "lion dance",
+  "lucky-money": "lucky money",
+  "peach-blossom": "peach blossom",
+  "happy-new-year": "Happy New Year"
+ },
+ "tu": {
+  "gift": {
+   "image": "gift"
+  },
+  "cake": {
+   "image": "cake"
+  },
+  "party": {
+   "image": "IM09"
+  },
+  "family": {
+   "image": "family"
+  },
+  "lantern": {
+   "image": "lantern"
+  },
+  "fireworks": {
+   "image": "IM10"
+  },
+  "lion dance": {
+   "image": "lion-dance"
+  },
+  "lucky money": {
+   "image": "lucky-money"
+  },
+  "peach blossom": {
+   "image": "peach-blossom"
+  },
+  "happy new year": {
+   "image": "happy-new-year"
+  },
+  "balloon": {
+   "image": "IM07"
+  },
+  "clock": {
+   "image": "IM02"
+  },
+  "drum": {
+   "image": "IM04"
+  },
+  "party hat": {
+   "image": "IM08"
+  },
+  "countdown": {
+   "image": "IM11"
+  },
+  "music": {
+   "image": "IM12"
+  },
+  "mask": {
+   "image": "IM78"
+  },
+  "flag": {
+   "image": "IM79"
+  },
+  "horn": {
+   "image": "IM80"
+  },
+  "ribbon": {
+   "image": "IM16"
+  },
+  "midnight": {
+   "image": "IM15"
+  },
+  "calendar": {
+   "image": "IM13"
+  },
+  "confetti": {
+   "image": "IM14"
+  },
+  "banner": {
+   "image": "IM17"
+  },
+  "invitation": {
+   "image": "IM60"
+  },
+  "trumpet": {
+   "image": "IM18"
+  },
+  "streamer": {
+   "image": "IM81"
+  },
+  "sparkler": {
+   "image": "IM82"
+  },
+  "decorations": {
+   "image": "IM83"
+  },
+  "parade": {
+   "image": "IM84"
+  },
+  "make a wish": {
+   "image": "IM85"
+  },
+  "take photos": {
+   "image": "IM61"
+  },
+  "cheer": {
+   "image": "IM86"
+  },
+  "celebrate": {
+   "image": "IM87"
+  }
+ }
+}

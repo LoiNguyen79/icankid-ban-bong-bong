@@ -42,6 +42,8 @@ static func list_packs() -> Array:
 ## Tên bài hiện trên nút chọn bài.
 static func display_name(info: Dictionary) -> String:
 	var title := str(info.get("title_vi", info.get("title", info.get("id", ""))))
+	if not str(info.get("label", "")).is_empty():
+		return "%s · %s" % [info["label"], title]
 	if info.has("level"):
 		return "%s · %s" % ["Lớp 1–2" if int(info["level"]) == 1 else "Lớp 3–5", title]
 	return "Lớp %d · Unit %d · %s" % [int(info.get("grade", 1)), int(info.get("unit", 1)), title]
@@ -285,7 +287,7 @@ static func _letters_only(word: String) -> String:
 
 
 static func _summary(pack: Dictionary, is_custom: bool) -> Dictionary:
-	return {
+	var info := {
 		"id": str(pack.get("id", "")),
 		"grade": int(pack.get("grade", 0)),
 		"unit": int(pack.get("unit", 0)),
@@ -294,6 +296,10 @@ static func _summary(pack: Dictionary, is_custom: bool) -> Dictionary:
 		"title_vi": str(pack.get("title_vi", "")),
 		"custom": is_custom,
 	}
+	for key: String in ["level", "turn", "label"]:
+		if pack.has(key):
+			info[key] = pack[key]
+	return info
 
 
 static func _save_custom_pack(pack: Dictionary) -> void:

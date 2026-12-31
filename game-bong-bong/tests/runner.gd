@@ -39,9 +39,10 @@ func _test_balance() -> void:
 
 func _test_packs() -> void:
 	var list := PackLoader.list_packs()
-	_check(list.size() == 4, "Danh sach chi hien 4 bai Hello 2027, dang co %d" % list.size())
+	_check(list.size() >= 4, "Danh sach phai co it nhat 4 bai Hello 2027, dang co %d" % list.size())
 	for info: Dictionary in list:
-		_check(str(info["id"]).begins_with("hello-2027-"), "Bai an van hien: %s" % info["id"])
+		_check(not str(info["id"]).begins_with("demo-"), "Bai an van hien: %s" % info["id"])
+		_check(not PackLoader.load_pack(str(info["id"])).is_empty(), "Bai khong nap duoc: %s" % info["id"])
 	var p := PackLoader.load_pack("demo-new-year")
 	_check(not p.is_empty(), "Khong nap duoc demo-new-year")
 	_check(PackLoader.validate(p).is_empty(), "demo-new-year phai hop le")

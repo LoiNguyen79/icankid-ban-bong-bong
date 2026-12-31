@@ -10,6 +10,7 @@ const SFX_DB := -4.0
 
 var _voice := ""
 var _next_word := {}
+var _tts_left := 0.0  # giây còn lại (ước lượng) của lời đọc bằng giọng máy
 var _player := AudioStreamPlayer.new()
 var _music := AudioStreamPlayer.new()
 var _sfx: Array[AudioStreamPlayer] = []
@@ -40,8 +41,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var target := -80.0 if Session.muted else (MUSIC_DUCKED_DB if _player.playing else MUSIC_DB)
+	var target := -80.0 if Session.muted else (MUSIC_DUCKED_DB if is_speaking() else MUSIC_DB)
 	_music.volume_db = move_toward(_music.volume_db, target, delta * 60.0)
+	if _tts_left > 0.0:
+		_tts_left -= delta
+		if _tts_left <= 0.0 and not _next_word.is_empty():
+			speak(_next_word)
 
 
 func set_muted(value: bool) -> void:
@@ -124,6 +129,7 @@ func _bytes_to_texture(bytes: PackedByteArray, hint := "") -> Texture2D:
 			err = img.load_webp_from_buffer(bytes)
 	if err != OK:
 		return null
+	img.generate_mipmaps()  # thu nhỏ vẫn mịn như hình đóng gói sẵn
 	return ImageTexture.create_from_image(img)
 
 
@@ -189,10 +195,11 @@ func _request_external_image(img_val: String) -> void:
 func speak(item: Dictionary, wait := false) -> void:
 	if Session.muted:
 		return
-	if wait and _player.playing:
+	if wait and is_speaking():
 		_next_word = item
 		return
 	_next_word = {}
+	_stop_tts()
 	var stream := _load(_voice_path(item)) as AudioStream
 	if stream:
 		_player.stream = stream
@@ -200,6 +207,8 @@ func speak(item: Dictionary, wait := false) -> void:
 	else:
 		var text := str(item.get("text", ""))
 		if not text.is_empty():
+			_player.stop()
+			_tts_left = _tts_length(text)
 			if OS.has_feature("web"):
 				var escaped := text.replace("\\", "\\\\").replace("'", "\\'")
 				JavaScriptBridge.eval("try{if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('%s');u.lang='en-US';u.rate=0.85;speechSynthesis.speak(u);}}catch(e){}" % escaped)
@@ -218,16 +227,33 @@ func speak_clip(clip_name: String) -> void:
 
 
 func is_speaking() -> bool:
-	return _player.playing
+	return _player.playing or _tts_left > 0.0
 
 
 func voice_length(item: Dictionary) -> float:
 	var stream := _load(_voice_path(item)) as AudioStream
-	return stream.get_length() if stream and not Session.muted else 0.0
+	if Session.muted:
+		return 0.0
+	return stream.get_length() if stream else _tts_length(str(item.get("text", "")))
+
+
+func _tts_length(text: String) -> float:
+	return 0.7 + text.length() * 0.085
+
+
+func _stop_tts() -> void:
+	if _tts_left <= 0.0:
+		return
+	_tts_left = 0.0
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("try{speechSynthesis.cancel()}catch(e){}")
+	else:
+		DisplayServer.tts_stop()
 
 
 func hush() -> void:
 	_next_word = {}
+	_stop_tts()
 	_player.stop()
 
 

@@ -9,6 +9,7 @@ var _shots := 0
 var _missed := {}
 var _result := {}
 var _spoken: Array[String] = []
+var _learn_ok := false  # màn Làm quen im lặng cho tới phát bắn đầu, bắn xong mới đọc
 
 
 func _ready() -> void:
@@ -49,7 +50,12 @@ func _loop() -> void:
 				await get_tree().create_timer(0.4).timeout
 				await _shot("lamquen%d" % _run._learn_page)
 			if not left.is_empty():
+				var first_shot := _run._learn_page == 0 and left.size() == _run._learn_bubbles.size()
+				var silent := not Assets.is_speaking()
 				_run._on_learn_bubble_hit(left[0])
+				if first_shot:
+					_learn_ok = silent and Assets.is_speaking()
+					print("LAM QUEN: im truoc khi ban=%s, doc sau khi ban=%s" % [silent, Assets.is_speaking()])
 		elif _run._phase == RoundRunner.Phase.PLAYING and not _run._busy and _run._current_q:
 			var q := _run._current_q
 			if not _seen.has(q):
@@ -67,4 +73,4 @@ func _loop() -> void:
 
 func _finish() -> void:
 	print("KET QUA %s: cau=%d dung=%d/%d sao=%d cuu=%d on=%s" % [Session.pack_id, _seen.size(), _result["correct"], _result["total"], _result["stars"], _result["rescued"], _result["weak"]])
-	get_tree().quit(0 if _seen.size() == 28 and _result["correct"] == 24 and _result["total"] == 28 else 1)
+	get_tree().quit(0 if _learn_ok and _seen.size() == 28 and _result["correct"] == 24 and _result["total"] == 28 else 1)

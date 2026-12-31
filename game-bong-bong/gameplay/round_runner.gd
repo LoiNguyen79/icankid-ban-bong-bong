@@ -119,8 +119,7 @@ func _start_learn_phase() -> void:
 			b.radius = 74.0
 		_bubbles_root.add_child(b)
 		_learn_bubbles.append(b)
-	if not items.is_empty():
-		Assets.speak(items[first])
+	# Không tự đọc: chỉ đọc từ khi bé bắn trúng bóng (_on_learn_bubble_hit)
 
 
 func _start_round(idx: int) -> void:
@@ -503,7 +502,7 @@ func _on_word_texture_ready(_img_key: String) -> void:
 			_hud.set_question(_current_q, _current_step, _question_in_round + 1, _round_total_questions)
 		for b in _bubbles:
 			if not b.popped and b.content_mode == BubbleItem.ContentMode.IMAGE:
-				var it := _director.item_by_id(b.choice_value)
+				var it := {"image": b.choice_value} if _current_q.fixed else _director.item_by_id(b.choice_value)
 				var tex := Assets.word_texture(it)
 				if tex:
 					b.texture = tex
